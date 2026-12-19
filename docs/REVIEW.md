@@ -17,7 +17,9 @@
 > | F9 prog1 魔数 / 未用数组 | P2 | 用 localparam 拼接 `{opcode,Rd,Rs,imm}` 编码并逐条注释；删除未用 `progMem`；修正文件头；单一数据源（不再有手写 hex） | [`rtl/prog1.sv`](../rtl/prog1.sv) |
 > | F10 注释 / 报告不一致 | P2 | 所有命名与注释重写；`decoder`/`pc`/`MULI` 注释错误已消除；README 明确记录原报告 `(40,40)→X2=80` 应为 `(70,−10)` 并解释 80 的来源 | [`README.md`](../README.md)、各 RTL 文件头 |
 >
-> **未改变 / 诚实说明**：Quartus 不在本机，故未重新跑 Quartus 的 126 LE 数字或 Fmax；Yosys 通用门统计见 `VERIFICATION.md`（相对原始 RTL：核心 634→**709**，其中首轮优化后为 726、程序压缩 17→16 条/PC 5→4 位后再省 17 gates；ALU 从 433→73，`$mul` 消失，触发器 37→**105**，无锁存器）。面积已 <1%，本提交优先正确性、时序、可靠性与程序紧凑性，而非追求最小门数。
+> **未改变 / 诚实说明**：Quartus 不在本机，故未重新跑 Quartus 的 126 LE 数字或 Fmax；Yosys 通用门统计见 `VERIFICATION.md`（相对原始 RTL：核心 634→**707**，其中首轮优化后为 726、程序压缩 17→16 条/PC 5→4 位后为 709、写总线门控/`led_we` 命名后为 707；ALU 从 433→73，`$mul` 消失，触发器 37→**105**，无锁存器）。面积已 <1%，本工作优先正确性、时序、可靠性与程序可维护性，而非追求最小门数。
+>
+> **后续工程化（方案 C，已落地）**：程序唯一真源改为 `prog/affine.asm`（符号 label + HOLD 符号目标），由 `tools/asm.py` 生成并校验 `rtl/prog1.sv` 与 `prog/affine.hex`；`tb/iss.py` 解析生成的 ROM 并与 RTL 的每提交 `TRACE` 逐指令比对（PC/opcode/Rd/we/wdata/led_we/LED/sw8/data），负向测试可定位被篡改的 ROM 指令；`ADDI = OUT` 的显示约定写入 README/decoder 注释，decoder 的 `is_addi` 重命名为 `led_we`。HOLD 目标现在是 `WAIT_Y`、`SHOW_X` 这类符号名，不再手写地址数字；PC16 重启指令已由方案 A 的 4 位 PC 回绕消除。详见 `VERIFICATION.md` §2.4–2.6。
 
 
 > 审查对象：<https://github.com/XingJiangFelix/picoMIPS_SystemVerilog>（默认分支 `main`，commit `262493c`，2022-05-05，Unlicense）

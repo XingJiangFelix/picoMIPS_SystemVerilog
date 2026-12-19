@@ -1,0 +1,1 @@
+﻿ASM SELFTEST PASS: selftest words match; affine.asm assembles to 16 words; error cases rejected.

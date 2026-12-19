@@ -155,21 +155,21 @@ Removed 7 unused modules.
 Cleaned up 0 empty switches.
 
 13.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 4 switch rules as full_case in process $rtl/picoMIPS.sv:217$proc$100 in module picoMIPS.
-Marked 2 switch rules as full_case in process $rtl/picoMIPS.sv:173$proc$94 in module picoMIPS.
-Marked 2 switch rules as full_case in process $rtl/picoMIPS.sv:155$proc$90 in module picoMIPS.
-Marked 2 switch rules as full_case in process $rtl/tick_gen.sv:25$proc$186 in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
-Marked 3 switch rules as full_case in process $rtl/sync_inputs.sv:44$proc$181 in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
-Marked 1 switch rules as full_case in process $rtl/sync_inputs.sv:26$proc$179 in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
+Marked 4 switch rules as full_case in process $rtl/picoMIPS.sv:223$proc$101 in module picoMIPS.
+Marked 2 switch rules as full_case in process $rtl/picoMIPS.sv:177$proc$95 in module picoMIPS.
+Marked 2 switch rules as full_case in process $rtl/picoMIPS.sv:159$proc$90 in module picoMIPS.
+Marked 2 switch rules as full_case in process $rtl/tick_gen.sv:25$proc$187 in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
+Marked 3 switch rules as full_case in process $rtl/sync_inputs.sv:44$proc$182 in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
+Marked 1 switch rules as full_case in process $rtl/sync_inputs.sv:26$proc$180 in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Marked 1 switch rules as full_case in process $rtl/reset_sync.sv:16$proc$67 in module reset_sync.
-Removed 1 dead cases from process $rtl/prog1.sv:65$proc$178 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
-Marked 1 switch rules as full_case in process $rtl/prog1.sv:65$proc$178 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
-Marked 2 switch rules as full_case in process $rtl/regs.sv:26$proc$155 in module $paramod\regs\W=32'00000000000000000000000000001011.
-Marked 2 switch rules as full_case in process $rtl/alu.sv:28$proc$146 in module $paramod\alu\W=32'00000000000000000000000000001011.
-Marked 3 switch rules as full_case in process $rtl/mul_unit.sv:100$proc$140 in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
-Marked 3 switch rules as full_case in process $rtl/mul_unit.sv:66$proc$130 in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
-Marked 2 switch rules as full_case in process $rtl/decoder.sv:21$proc$5 in module decoder.
-Marked 1 switch rules as full_case in process $rtl/pc.sv:22$proc$117 in module $paramod\pc\Psize=32'00000000000000000000000000000100.
+Removed 1 dead cases from process $rtl/prog1.sv:41$proc$179 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
+Marked 1 switch rules as full_case in process $rtl/prog1.sv:41$proc$179 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
+Marked 2 switch rules as full_case in process $rtl/regs.sv:26$proc$156 in module $paramod\regs\W=32'00000000000000000000000000001011.
+Marked 2 switch rules as full_case in process $rtl/alu.sv:28$proc$147 in module $paramod\alu\W=32'00000000000000000000000000001011.
+Marked 3 switch rules as full_case in process $rtl/mul_unit.sv:100$proc$141 in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
+Marked 3 switch rules as full_case in process $rtl/mul_unit.sv:66$proc$131 in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
+Marked 2 switch rules as full_case in process $rtl/decoder.sv:29$proc$5 in module decoder.
+Marked 1 switch rules as full_case in process $rtl/pc.sv:22$proc$118 in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Removed a total of 1 dead cases.
 
 13.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
@@ -186,175 +186,175 @@ Converted 1 switch.
 <suppressed ~29 debug messages>
 
 13.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\picoMIPS.$rtl/picoMIPS.sv:217$proc$100'.
-     1/9: $4\q_to_led$func$rtl/picoMIPS.sv:221$81.$result[7:0]$116
-     2/9: $3\q_to_led$func$rtl/picoMIPS.sv:221$81.$result[7:0]$114
-     3/9: $2\q_to_led$func$rtl/picoMIPS.sv:221$81.$result[7:0]$108
-     4/9: $2\q_to_led$func$rtl/picoMIPS.sv:221$81.t[15:0]$110
-     5/9: $2\q_to_led$func$rtl/picoMIPS.sv:221$81.q[10:0]$109
-     6/9: $1\q_to_led$func$rtl/picoMIPS.sv:221$81.t[15:0]$107
-     7/9: $1\q_to_led$func$rtl/picoMIPS.sv:221$81.q[10:0]$106
-     8/9: $1\q_to_led$func$rtl/picoMIPS.sv:221$81.$result[7:0]$105
+Creating decoders for process `\picoMIPS.$rtl/picoMIPS.sv:223$proc$101'.
+     1/9: $4\q_to_led$func$rtl/picoMIPS.sv:227$81.$result[7:0]$117
+     2/9: $3\q_to_led$func$rtl/picoMIPS.sv:227$81.$result[7:0]$115
+     3/9: $2\q_to_led$func$rtl/picoMIPS.sv:227$81.$result[7:0]$109
+     4/9: $2\q_to_led$func$rtl/picoMIPS.sv:227$81.t[15:0]$111
+     5/9: $2\q_to_led$func$rtl/picoMIPS.sv:227$81.q[10:0]$110
+     6/9: $1\q_to_led$func$rtl/picoMIPS.sv:227$81.t[15:0]$108
+     7/9: $1\q_to_led$func$rtl/picoMIPS.sv:227$81.q[10:0]$107
+     8/9: $1\q_to_led$func$rtl/picoMIPS.sv:227$81.$result[7:0]$106
      9/9: $0\LED[7:0]
-Creating decoders for process `\picoMIPS.$rtl/picoMIPS.sv:173$proc$94'.
+Creating decoders for process `\picoMIPS.$rtl/picoMIPS.sv:177$proc$95'.
      1/4: $2\pc_inc[0:0]
      2/4: $2\pc_ce[0:0]
      3/4: $1\pc_inc[0:0]
      4/4: $1\pc_ce[0:0]
-Creating decoders for process `\picoMIPS.$rtl/picoMIPS.sv:155$proc$90'.
+Creating decoders for process `\picoMIPS.$rtl/picoMIPS.sv:159$proc$90'.
      1/4: $2\reg_wdata[10:0]
      2/4: $2\reg_we[0:0]
      3/4: $1\reg_wdata[10:0]
      4/4: $1\reg_we[0:0]
-Creating decoders for process `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.$rtl/tick_gen.sv:25$proc$186'.
+Creating decoders for process `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.$rtl/tick_gen.sv:25$proc$187'.
      1/1: $0\cnt[22:0]
-Creating decoders for process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$181'.
+Creating decoders for process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$182'.
      1/2: $0\db_cnt[18:0]
      2/2: $0\sw8_state[0:0]
-Creating decoders for process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$179'.
+Creating decoders for process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$180'.
      1/2: $0\sync_ff2[8:0]
      2/2: $0\sync_ff1[8:0]
 Creating decoders for process `\reset_sync.$rtl/reset_sync.sv:16$proc$67'.
      1/1: $0\sync_ff[1:0]
-Creating decoders for process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:65$proc$178'.
+Creating decoders for process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:41$proc$179'.
      1/1: $1\I[14:0]
-Creating decoders for process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
-     1/11: $2$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$175
-     2/11: $2$memwr$\regfile$rtl/regs.sv:31$154_DATA[10:0]$174
-     3/11: $2$memwr$\regfile$rtl/regs.sv:31$154_ADDR[1:0]$173
-     4/11: $1$fordecl_block$37.i[31:0]$165
-     5/11: $1$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$169
-     6/11: $1$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$168
-     7/11: $1$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$167
-     8/11: $1$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$166
-     9/11: $1$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$172
-    10/11: $1$memwr$\regfile$rtl/regs.sv:31$154_DATA[10:0]$171
-    11/11: $1$memwr$\regfile$rtl/regs.sv:31$154_ADDR[1:0]$170
-Creating decoders for process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$146'.
+Creating decoders for process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
+     1/11: $2$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$176
+     2/11: $2$memwr$\regfile$rtl/regs.sv:31$155_DATA[10:0]$175
+     3/11: $2$memwr$\regfile$rtl/regs.sv:31$155_ADDR[1:0]$174
+     4/11: $1$fordecl_block$37.i[31:0]$166
+     5/11: $1$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$170
+     6/11: $1$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$169
+     7/11: $1$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$168
+     8/11: $1$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$167
+     9/11: $1$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$173
+    10/11: $1$memwr$\regfile$rtl/regs.sv:31$155_DATA[10:0]$172
+    11/11: $1$memwr$\regfile$rtl/regs.sv:31$155_ADDR[1:0]$171
+Creating decoders for process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$147'.
      1/2: $2\result[10:0]
      2/2: $1\result[10:0]
-Creating decoders for process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$140'.
+Creating decoders for process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$141'.
      1/3: $2\result[10:0]
      2/3: $1\result[10:0]
      3/3: $1\prod_s[18:0]
-Creating decoders for process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
+Creating decoders for process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
      1/6: $0\sign_q[0:0]
      2/6: $0\cnt[2:0]
      3/6: $0\mplier[7:0]
      4/6: $0\mcand[17:0]
      5/6: $0\acc[17:0]
      6/6: $0\busy_q[0:0]
-Creating decoders for process `\decoder.$rtl/decoder.sv:21$proc$5'.
+Creating decoders for process `\decoder.$rtl/decoder.sv:29$proc$5'.
      1/7: $2\pc_inc[0:0]
      2/7: $1\wr_sw[0:0]
      3/7: $1\reg_we[0:0]
-     4/7: $1\is_addi[0:0]
+     4/7: $1\led_we[0:0]
      5/7: $1\is_mul[0:0]
      6/7: $1\op_b_imm[0:0]
      7/7: $1\pc_inc[0:0]
-Creating decoders for process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$117'.
+Creating decoders for process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$118'.
      1/1: $0\pc_out[3:0]
 
 13.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\picoMIPS.\pc_inc' from process `\picoMIPS.$rtl/picoMIPS.sv:173$proc$94'.
-No latch inferred for signal `\picoMIPS.\pc_ce' from process `\picoMIPS.$rtl/picoMIPS.sv:173$proc$94'.
-No latch inferred for signal `\picoMIPS.\reg_we' from process `\picoMIPS.$rtl/picoMIPS.sv:155$proc$90'.
-No latch inferred for signal `\picoMIPS.\reg_wdata' from process `\picoMIPS.$rtl/picoMIPS.sv:155$proc$90'.
-No latch inferred for signal `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.\I' from process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:65$proc$178'.
-No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\result' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$146'.
-No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\sum' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$146'.
-No latch inferred for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\result' from process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$140'.
-No latch inferred for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\prod_s' from process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$140'.
-No latch inferred for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\rounded' from process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$140'.
-No latch inferred for signal `\decoder.\pc_inc' from process `\decoder.$rtl/decoder.sv:21$proc$5'.
-No latch inferred for signal `\decoder.\reg_we' from process `\decoder.$rtl/decoder.sv:21$proc$5'.
-No latch inferred for signal `\decoder.\op_b_imm' from process `\decoder.$rtl/decoder.sv:21$proc$5'.
-No latch inferred for signal `\decoder.\wr_sw' from process `\decoder.$rtl/decoder.sv:21$proc$5'.
-No latch inferred for signal `\decoder.\is_mul' from process `\decoder.$rtl/decoder.sv:21$proc$5'.
-No latch inferred for signal `\decoder.\is_addi' from process `\decoder.$rtl/decoder.sv:21$proc$5'.
+No latch inferred for signal `\picoMIPS.\pc_inc' from process `\picoMIPS.$rtl/picoMIPS.sv:177$proc$95'.
+No latch inferred for signal `\picoMIPS.\pc_ce' from process `\picoMIPS.$rtl/picoMIPS.sv:177$proc$95'.
+No latch inferred for signal `\picoMIPS.\reg_we' from process `\picoMIPS.$rtl/picoMIPS.sv:159$proc$90'.
+No latch inferred for signal `\picoMIPS.\reg_wdata' from process `\picoMIPS.$rtl/picoMIPS.sv:159$proc$90'.
+No latch inferred for signal `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.\I' from process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:41$proc$179'.
+No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\result' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$147'.
+No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\sum' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$147'.
+No latch inferred for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\result' from process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$141'.
+No latch inferred for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\prod_s' from process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$141'.
+No latch inferred for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\rounded' from process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$141'.
+No latch inferred for signal `\decoder.\pc_inc' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\reg_we' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\op_b_imm' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\wr_sw' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\is_mul' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\led_we' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
 
 13.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\picoMIPS.\LED' using process `\picoMIPS.$rtl/picoMIPS.sv:217$proc$100'.
-  created $dff cell `$procdff$482' with positive edge clock.
-Creating register for signal `\picoMIPS.\q_to_led$func$rtl/picoMIPS.sv:221$81.$result' using process `\picoMIPS.$rtl/picoMIPS.sv:217$proc$100'.
+Creating register for signal `\picoMIPS.\LED' using process `\picoMIPS.$rtl/picoMIPS.sv:223$proc$101'.
   created $dff cell `$procdff$483' with positive edge clock.
-Creating register for signal `\picoMIPS.\q_to_led$func$rtl/picoMIPS.sv:221$81.q' using process `\picoMIPS.$rtl/picoMIPS.sv:217$proc$100'.
+Creating register for signal `\picoMIPS.\q_to_led$func$rtl/picoMIPS.sv:227$81.$result' using process `\picoMIPS.$rtl/picoMIPS.sv:223$proc$101'.
   created $dff cell `$procdff$484' with positive edge clock.
-Creating register for signal `\picoMIPS.\q_to_led$func$rtl/picoMIPS.sv:221$81.t' using process `\picoMIPS.$rtl/picoMIPS.sv:217$proc$100'.
+Creating register for signal `\picoMIPS.\q_to_led$func$rtl/picoMIPS.sv:227$81.q' using process `\picoMIPS.$rtl/picoMIPS.sv:223$proc$101'.
   created $dff cell `$procdff$485' with positive edge clock.
-Creating register for signal `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.\cnt' using process `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.$rtl/tick_gen.sv:25$proc$186'.
+Creating register for signal `\picoMIPS.\q_to_led$func$rtl/picoMIPS.sv:227$81.t' using process `\picoMIPS.$rtl/picoMIPS.sv:223$proc$101'.
   created $dff cell `$procdff$486' with positive edge clock.
-Creating register for signal `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.\db_cnt' using process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$181'.
+Creating register for signal `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.\cnt' using process `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.$rtl/tick_gen.sv:25$proc$187'.
   created $dff cell `$procdff$487' with positive edge clock.
-Creating register for signal `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.\sw8_state' using process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$181'.
+Creating register for signal `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.\db_cnt' using process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$182'.
   created $dff cell `$procdff$488' with positive edge clock.
-Creating register for signal `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.\sync_ff1' using process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$179'.
+Creating register for signal `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.\sw8_state' using process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$182'.
   created $dff cell `$procdff$489' with positive edge clock.
-Creating register for signal `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.\sync_ff2' using process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$179'.
+Creating register for signal `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.\sync_ff1' using process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$180'.
   created $dff cell `$procdff$490' with positive edge clock.
+Creating register for signal `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.\sync_ff2' using process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$180'.
+  created $dff cell `$procdff$491' with positive edge clock.
 Creating register for signal `\reset_sync.\sync_ff' using process `\reset_sync.$rtl/reset_sync.sv:16$proc$67'.
-  created $adff cell `$procdff$495' with positive edge clock and positive level reset.
-Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$fordecl_block$37.i' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
-  created $dff cell `$procdff$496' with positive edge clock.
-Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:29$150_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
+  created $adff cell `$procdff$496' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$fordecl_block$37.i' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
   created $dff cell `$procdff$497' with positive edge clock.
-Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:29$151_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
+Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:29$151_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
   created $dff cell `$procdff$498' with positive edge clock.
-Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:29$152_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
+Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:29$152_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
   created $dff cell `$procdff$499' with positive edge clock.
-Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:29$153_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
+Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:29$153_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
   created $dff cell `$procdff$500' with positive edge clock.
-Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:31$154_ADDR' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
+Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:29$154_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
   created $dff cell `$procdff$501' with positive edge clock.
-Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:31$154_DATA' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
+Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:31$155_ADDR' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
   created $dff cell `$procdff$502' with positive edge clock.
-Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:31$154_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
+Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:31$155_DATA' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
   created $dff cell `$procdff$503' with positive edge clock.
-Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\busy_q' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
+Creating register for signal `$paramod\regs\W=32'00000000000000000000000000001011.$memwr$\regfile$rtl/regs.sv:31$155_EN' using process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
   created $dff cell `$procdff$504' with positive edge clock.
-Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\acc' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
+Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\busy_q' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
   created $dff cell `$procdff$505' with positive edge clock.
-Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\mcand' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
+Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\acc' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
   created $dff cell `$procdff$506' with positive edge clock.
-Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\mplier' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
+Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\mcand' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
   created $dff cell `$procdff$507' with positive edge clock.
-Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\cnt' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
+Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\mplier' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
   created $dff cell `$procdff$508' with positive edge clock.
-Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\sign_q' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
+Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\cnt' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
   created $dff cell `$procdff$509' with positive edge clock.
-Creating register for signal `$paramod\pc\Psize=32'00000000000000000000000000000100.\pc_out' using process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$117'.
+Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\sign_q' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
   created $dff cell `$procdff$510' with positive edge clock.
+Creating register for signal `$paramod\pc\Psize=32'00000000000000000000000000000100.\pc_out' using process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$118'.
+  created $dff cell `$procdff$511' with positive edge clock.
 
 13.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 13.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 4 empty switches in `\picoMIPS.$rtl/picoMIPS.sv:217$proc$100'.
-Removing empty process `picoMIPS.$rtl/picoMIPS.sv:217$proc$100'.
-Found and cleaned up 2 empty switches in `\picoMIPS.$rtl/picoMIPS.sv:173$proc$94'.
-Removing empty process `picoMIPS.$rtl/picoMIPS.sv:173$proc$94'.
-Found and cleaned up 2 empty switches in `\picoMIPS.$rtl/picoMIPS.sv:155$proc$90'.
-Removing empty process `picoMIPS.$rtl/picoMIPS.sv:155$proc$90'.
-Found and cleaned up 2 empty switches in `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.$rtl/tick_gen.sv:25$proc$186'.
-Removing empty process `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.$rtl/tick_gen.sv:25$proc$186'.
-Found and cleaned up 3 empty switches in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$181'.
-Removing empty process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$181'.
-Found and cleaned up 1 empty switch in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$179'.
-Removing empty process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$179'.
+Found and cleaned up 4 empty switches in `\picoMIPS.$rtl/picoMIPS.sv:223$proc$101'.
+Removing empty process `picoMIPS.$rtl/picoMIPS.sv:223$proc$101'.
+Found and cleaned up 2 empty switches in `\picoMIPS.$rtl/picoMIPS.sv:177$proc$95'.
+Removing empty process `picoMIPS.$rtl/picoMIPS.sv:177$proc$95'.
+Found and cleaned up 2 empty switches in `\picoMIPS.$rtl/picoMIPS.sv:159$proc$90'.
+Removing empty process `picoMIPS.$rtl/picoMIPS.sv:159$proc$90'.
+Found and cleaned up 2 empty switches in `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.$rtl/tick_gen.sv:25$proc$187'.
+Removing empty process `$paramod\tick_gen\DIV=32'00000000010011000100101101000000.$rtl/tick_gen.sv:25$proc$187'.
+Found and cleaned up 3 empty switches in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$182'.
+Removing empty process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:44$proc$182'.
+Found and cleaned up 1 empty switch in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$180'.
+Removing empty process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$180'.
 Removing empty process `reset_sync.$rtl/reset_sync.sv:16$proc$67'.
-Found and cleaned up 1 empty switch in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:65$proc$178'.
-Removing empty process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:65$proc$178'.
-Found and cleaned up 2 empty switches in `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
-Removing empty process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
-Found and cleaned up 2 empty switches in `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$146'.
-Removing empty process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$146'.
-Found and cleaned up 3 empty switches in `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$140'.
-Removing empty process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$140'.
-Found and cleaned up 4 empty switches in `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
-Removing empty process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
-Found and cleaned up 2 empty switches in `\decoder.$rtl/decoder.sv:21$proc$5'.
-Removing empty process `decoder.$rtl/decoder.sv:21$proc$5'.
-Found and cleaned up 2 empty switches in `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$117'.
-Removing empty process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$117'.
+Found and cleaned up 1 empty switch in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:41$proc$179'.
+Removing empty process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:41$proc$179'.
+Found and cleaned up 2 empty switches in `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
+Removing empty process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$156'.
+Found and cleaned up 2 empty switches in `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$147'.
+Removing empty process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$147'.
+Found and cleaned up 3 empty switches in `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$141'.
+Removing empty process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$141'.
+Found and cleaned up 4 empty switches in `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
+Removing empty process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$131'.
+Found and cleaned up 2 empty switches in `\decoder.$rtl/decoder.sv:29$proc$5'.
+Removing empty process `decoder.$rtl/decoder.sv:29$proc$5'.
+Found and cleaned up 2 empty switches in `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$118'.
+Removing empty process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$118'.
 Cleaned up 30 empty switches.
 
 13.12. Executing OPT_EXPR pass (perform const folding).
@@ -414,17 +414,17 @@ Found and reported 0 problems.
 
         +----------Local Count, excluding submodules.
         | 
-      144 wires
-      714 wire bits
+      145 wires
+      715 wire bits
        39 public wires
       203 public wire bits
         6 ports
        20 port bits
-       52 cells
+       53 cells
         1   $add
         4   $dff
         1   $gt
-        7   $logic_and
+        8   $logic_and
         6   $logic_not
         1   $lt
        32   $mux
@@ -595,10 +595,10 @@ Found and reported 0 problems.
 
         +----------Count including submodules.
         | 
-      195 picoMIPS4test
+      196 picoMIPS4test
        17 $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
         7 $paramod\tick_gen\DIV=32'00000000010011000100101101000000
-       52 picoMIPS
+       53 picoMIPS
         2   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
         6   $paramod\alu\W=32'00000000000000000000000000001011
        52   $paramod\mul_unit\W=32'00000000000000000000000000001011
@@ -609,8 +609,8 @@ Found and reported 0 problems.
 
         +----------Count including submodules.
         | 
-      463 wires
-     2701 wire bits
+      464 wires
+     2702 wire bits
       117 public wires
       636 public wire bits
        58 ports
@@ -618,13 +618,13 @@ Found and reported 0 problems.
         2 memories
       284 memory bits
         - processes
-      195 cells
+      196 cells
        10   $add
         1   $adff
        24   $dff
        16   $eq
         3   $gt
-        9   $logic_and
+       10   $logic_and
        16   $logic_not
         3   $lt
         1   $meminit
@@ -778,11 +778,11 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 45 cells of `\picoMIPS'.
+Computing hashes of 46 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
-Computing hashes of 42 cells of `\picoMIPS'.
+Computing hashes of 43 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
-Computing hashes of 39 cells of `\picoMIPS'.
+Computing hashes of 40 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 <suppressed ~18 debug messages>
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -831,15 +831,15 @@ Running muxtree optimizer on module \picoMIPS..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 1/2 on $mux $procmux$271.
-    dead port 1/2 on $mux $procmux$277.
-    dead port 2/2 on $mux $procmux$214.
-    dead port 2/2 on $mux $procmux$211.
-    dead port 2/2 on $mux $procmux$205.
-    dead port 2/2 on $mux $procmux$202.
-    dead port 1/2 on $mux $procmux$200.
-    dead port 1/2 on $mux $procmux$259.
-    dead port 1/2 on $mux $procmux$253.
+    dead port 1/2 on $mux $procmux$272.
+    dead port 1/2 on $mux $procmux$278.
+    dead port 2/2 on $mux $procmux$215.
+    dead port 2/2 on $mux $procmux$212.
+    dead port 2/2 on $mux $procmux$206.
+    dead port 2/2 on $mux $procmux$203.
+    dead port 1/2 on $mux $procmux$201.
+    dead port 1/2 on $mux $procmux$260.
+    dead port 1/2 on $mux $procmux$254.
 Running muxtree optimizer on module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -858,28 +858,28 @@ Running muxtree optimizer on module $paramod\regs\W=32'0000000000000000000000000
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 2/2 on $mux $procmux$332.
-    dead port 2/2 on $mux $procmux$326.
-    dead port 2/2 on $mux $procmux$320.
+    dead port 2/2 on $mux $procmux$333.
+    dead port 2/2 on $mux $procmux$327.
+    dead port 2/2 on $mux $procmux$321.
 Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 1/2 on $mux $procmux$362.
+    dead port 1/2 on $mux $procmux$363.
 Running muxtree optimizer on module $paramod\mul_unit\W=32'00000000000000000000000000001011..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port A of cell $procmux$432: \busy_q -> 1'0
-      Replacing known input bits on port A of cell $procmux$430: \busy_q -> 1'1
-      Replacing known input bits on port A of cell $rtl/mul_unit.sv:51$ternary$123: \a -> { 1'0 \a [9:0] }
-      Replacing known input bits on port A of cell $rtl/mul_unit.sv:53$ternary$126: \coeff -> { 1'0 \coeff [6:0] }
+      Replacing known input bits on port A of cell $procmux$433: \busy_q -> 1'0
+      Replacing known input bits on port A of cell $procmux$431: \busy_q -> 1'1
+      Replacing known input bits on port A of cell $rtl/mul_unit.sv:51$ternary$124: \a -> { 1'0 \a [9:0] }
+      Replacing known input bits on port A of cell $rtl/mul_unit.sv:53$ternary$127: \coeff -> { 1'0 \coeff [6:0] }
   Analyzing evaluation results.
-    dead port 1/2 on $mux $procmux$371.
+    dead port 1/2 on $mux $procmux$372.
 Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-    dead port 2/2 on $mux $procmux$444.
+    dead port 2/2 on $mux $procmux$445.
 Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
@@ -895,37 +895,37 @@ Removed 15 multiplexer ports.
   Optimizing cells in module \reset_sync.
   Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
-    Consolidated identical input bits for $mux cell $procmux$347:
-      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157
-      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0]
-      New connections: $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [10:1] = { $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] $0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157 [0] }
-    Consolidated identical input bits for $mux cell $procmux$344:
+    Consolidated identical input bits for $mux cell $procmux$348:
       Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158
       New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0]
       New connections: $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [10:1] = { $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] $0$memwr$\regfile$rtl/regs.sv:29$151_EN[10:0]$158 [0] }
-    Consolidated identical input bits for $mux cell $procmux$341:
+    Consolidated identical input bits for $mux cell $procmux$345:
       Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159
       New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0]
       New connections: $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [10:1] = { $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] $0$memwr$\regfile$rtl/regs.sv:29$152_EN[10:0]$159 [0] }
-    Consolidated identical input bits for $mux cell $procmux$338:
+    Consolidated identical input bits for $mux cell $procmux$342:
       Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160
       New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0]
       New connections: $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [10:1] = { $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] $0$memwr$\regfile$rtl/regs.sv:29$153_EN[10:0]$160 [0] }
-    Consolidated identical input bits for $mux cell $procmux$317:
-      Old ports: A=11'00000000000, B=11'11111111111, Y=$procmux$317_Y
-      New ports: A=1'0, B=1'1, Y=$procmux$317_Y [0]
-      New connections: $procmux$317_Y [10:1] = { $procmux$317_Y [0] $procmux$317_Y [0] $procmux$317_Y [0] $procmux$317_Y [0] $procmux$317_Y [0] $procmux$317_Y [0] $procmux$317_Y [0] $procmux$317_Y [0] $procmux$317_Y [0] $procmux$317_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$339:
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0]
+      New connections: $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [10:1] = { $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] $0$memwr$\regfile$rtl/regs.sv:29$154_EN[10:0]$161 [0] }
+    Consolidated identical input bits for $mux cell $procmux$318:
+      Old ports: A=11'00000000000, B=11'11111111111, Y=$procmux$318_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$318_Y [0]
+      New connections: $procmux$318_Y [10:1] = { $procmux$318_Y [0] $procmux$318_Y [0] $procmux$318_Y [0] $procmux$318_Y [0] $procmux$318_Y [0] $procmux$318_Y [0] $procmux$318_Y [0] $procmux$318_Y [0] $procmux$318_Y [0] $procmux$318_Y [0] }
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
-    Consolidated identical input bits for $mux cell $procmux$350:
-      Old ports: A=11'00000000000, B=$2$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$175, Y=$0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163
-      New ports: A=1'0, B=$procmux$317_Y [0], Y=$0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0]
-      New connections: $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [10:1] = { $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] }
+    Consolidated identical input bits for $mux cell $procmux$351:
+      Old ports: A=11'00000000000, B=$2$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$176, Y=$0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164
+      New ports: A=1'0, B=$procmux$318_Y [0], Y=$0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0]
+      New connections: $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [10:1] = { $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] }
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-    New ctrl vector for $pmux cell $procmux$455: $auto$opt_reduce.cc:137:opt_pmux$517
-    New ctrl vector for $pmux cell $procmux$471: $auto$opt_reduce.cc:137:opt_pmux$519
+    New ctrl vector for $pmux cell $procmux$456: $auto$opt_reduce.cc:137:opt_pmux$518
+    New ctrl vector for $pmux cell $procmux$472: $auto$opt_reduce.cc:137:opt_pmux$520
   Optimizing cells in module \decoder.
   Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 8 changes.
@@ -935,7 +935,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 30 cells of `\picoMIPS'.
+Computing hashes of 31 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -1065,7 +1065,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 30 cells of `\picoMIPS'.
+Computing hashes of 31 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -1175,7 +1175,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 30 cells of `\picoMIPS'.
+Computing hashes of 31 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -1270,7 +1270,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 30 cells of `\picoMIPS'.
+Computing hashes of 31 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -1302,29 +1302,29 @@ Finding duplicate cells in `$paramod\pc\Psize=32'0000000000000000000000000000010
 Removed a total of 0 cells.
 
 16.8.6. Executing OPT_DFF pass (perform DFF optimizations).
-Adding SRST signal on $procdff$482 ($dff) from module picoMIPS (D = $procmux$244_Y, Q = \LED, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:337:slice$520 ($sdff) from module picoMIPS (D = $3\q_to_led$func$rtl/picoMIPS.sv:221$81.$result[7:0]$114, Q = \LED).
-Adding SRST signal on $procdff$486 ($dff) from module $paramod\tick_gen\DIV=32'00000000010011000100101101000000 (D = $rtl/tick_gen.sv:31$add$189_Y, Q = \cnt, rval = 23'00000000000000000000000).
-Adding SRST signal on $procdff$490 ($dff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = \sync_ff1, Q = \sync_ff2, rval = 9'000000000).
-Adding SRST signal on $procdff$489 ($dff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = \sw_in, Q = \sync_ff1, rval = 9'000000000).
-Adding SRST signal on $procdff$487 ($dff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = $rtl/sync_inputs.sv:54$add$185_Y, Q = \db_cnt, rval = 19'0000000000000000000).
-Adding SRST signal on $procdff$488 ($dff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = $procmux$304_Y, Q = \sw8_state, rval = 1'0).
-Adding EN signal on $auto$ff.cc:337:slice$534 ($sdff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = \sync_ff2 [8], Q = \sw8_state).
-Adding SRST signal on $procdff$506 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$413_Y [10:0], Q = \mcand [10:0], rval = 11'00000000000).
-Adding SRST signal on $procdff$506 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$410_Y [17:11], Q = \mcand [17:11], rval = 7'0000000).
-Adding EN signal on $auto$ff.cc:337:slice$541 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = \mcand [16:10], Q = \mcand [17:11]).
-Adding EN signal on $auto$ff.cc:337:slice$540 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$413_Y [10:0], Q = \mcand [10:0]).
-Adding SRST signal on $procdff$505 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$421_Y, Q = \acc, rval = 18'000000000000000000).
-Adding EN signal on $auto$ff.cc:337:slice$558 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = \acc_next, Q = \acc).
-Adding SRST signal on $procdff$509 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$380_Y, Q = \sign_q, rval = 1'0).
-Adding EN signal on $auto$ff.cc:337:slice$568 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = \sign_in, Q = \sign_q).
-Adding SRST signal on $procdff$508 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$388_Y, Q = \cnt, rval = 3'000).
-Adding EN signal on $auto$ff.cc:337:slice$570 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $rtl/mul_unit.sv:88$add$137_Y, Q = \cnt).
-Adding SRST signal on $procdff$507 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$402_Y, Q = \mplier, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:337:slice$580 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$402_Y, Q = \mplier).
-Adding SRST signal on $procdff$504 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$435_Y, Q = \busy_q, rval = 1'0).
-Adding SRST signal on $procdff$510 ($dff) from module $paramod\pc\Psize=32'00000000000000000000000000000100 (D = $procmux$477_Y, Q = \pc_out, rval = 4'0000).
-Adding EN signal on $auto$ff.cc:337:slice$589 ($sdff) from module $paramod\pc\Psize=32'00000000000000000000000000000100 (D = $rtl/pc.sv:26$ternary$120_Y, Q = \pc_out).
+Adding SRST signal on $procdff$483 ($dff) from module picoMIPS (D = $procmux$245_Y, Q = \LED, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$521 ($sdff) from module picoMIPS (D = $3\q_to_led$func$rtl/picoMIPS.sv:227$81.$result[7:0]$115, Q = \LED).
+Adding SRST signal on $procdff$487 ($dff) from module $paramod\tick_gen\DIV=32'00000000010011000100101101000000 (D = $rtl/tick_gen.sv:31$add$190_Y, Q = \cnt, rval = 23'00000000000000000000000).
+Adding SRST signal on $procdff$491 ($dff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = \sync_ff1, Q = \sync_ff2, rval = 9'000000000).
+Adding SRST signal on $procdff$490 ($dff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = \sw_in, Q = \sync_ff1, rval = 9'000000000).
+Adding SRST signal on $procdff$488 ($dff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = $rtl/sync_inputs.sv:54$add$186_Y, Q = \db_cnt, rval = 19'0000000000000000000).
+Adding SRST signal on $procdff$489 ($dff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = $procmux$305_Y, Q = \sw8_state, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$535 ($sdff) from module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011 (D = \sync_ff2 [8], Q = \sw8_state).
+Adding SRST signal on $procdff$507 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$414_Y [10:0], Q = \mcand [10:0], rval = 11'00000000000).
+Adding SRST signal on $procdff$507 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$411_Y [17:11], Q = \mcand [17:11], rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$542 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = \mcand [16:10], Q = \mcand [17:11]).
+Adding EN signal on $auto$ff.cc:337:slice$541 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$414_Y [10:0], Q = \mcand [10:0]).
+Adding SRST signal on $procdff$506 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$422_Y, Q = \acc, rval = 18'000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$559 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = \acc_next, Q = \acc).
+Adding SRST signal on $procdff$510 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$381_Y, Q = \sign_q, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$569 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = \sign_in, Q = \sign_q).
+Adding SRST signal on $procdff$509 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$389_Y, Q = \cnt, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$571 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $rtl/mul_unit.sv:88$add$138_Y, Q = \cnt).
+Adding SRST signal on $procdff$508 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$403_Y, Q = \mplier, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$581 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$403_Y, Q = \mplier).
+Adding SRST signal on $procdff$505 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$436_Y, Q = \busy_q, rval = 1'0).
+Adding SRST signal on $procdff$511 ($dff) from module $paramod\pc\Psize=32'00000000000000000000000000000100 (D = $procmux$478_Y, Q = \pc_out, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$590 ($sdff) from module $paramod\pc\Psize=32'00000000000000000000000000000100 (D = $rtl/pc.sv:26$ternary$121_Y, Q = \pc_out).
 
 16.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \picoMIPS4test..
@@ -1419,7 +1419,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 28 cells of `\picoMIPS'.
+Computing hashes of 29 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -1549,7 +1549,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 28 cells of `\picoMIPS'.
+Computing hashes of 29 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -1611,43 +1611,43 @@ Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 16.8.23. Finished fast OPT passes. (There is nothing left to do.)
 
 16.9. Executing WREDUCE pass (reducing word size of cells).
-Converting cell picoMIPS.$rtl/picoMIPS.sv:204$add$111 ($add) from unsigned to signed.
-Removed top 5 bits (of 16) from port A of cell picoMIPS.$rtl/picoMIPS.sv:204$add$111 ($add).
-Removed top 13 bits (of 16) from port B of cell picoMIPS.$rtl/picoMIPS.sv:204$add$111 ($add).
-Removed top 4 bits (of 16) from port Y of cell picoMIPS.$rtl/picoMIPS.sv:204$add$111 ($add).
-Removed top 6 bits (of 16) from port A of cell picoMIPS.$rtl/picoMIPS.sv:205$gt$113 ($gt).
-Removed top 8 bits (of 16) from port B of cell picoMIPS.$rtl/picoMIPS.sv:205$gt$113 ($gt).
-Removed top 6 bits (of 16) from port A of cell picoMIPS.$rtl/picoMIPS.sv:207$lt$115 ($lt).
-Removed top 8 bits (of 16) from port B of cell picoMIPS.$rtl/picoMIPS.sv:207$lt$115 ($lt).
-Removed top 28 address bits (of 32) from memory init port $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$auto$mem.cc:349:emit$194 ($auto$proc_rom.cc:155:do_switch$192).
-Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$514 (regfile).
-Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$511 (regfile).
+Converting cell picoMIPS.$rtl/picoMIPS.sv:208$add$112 ($add) from unsigned to signed.
+Removed top 5 bits (of 16) from port A of cell picoMIPS.$rtl/picoMIPS.sv:208$add$112 ($add).
+Removed top 13 bits (of 16) from port B of cell picoMIPS.$rtl/picoMIPS.sv:208$add$112 ($add).
+Removed top 4 bits (of 16) from port Y of cell picoMIPS.$rtl/picoMIPS.sv:208$add$112 ($add).
+Removed top 6 bits (of 16) from port A of cell picoMIPS.$rtl/picoMIPS.sv:209$gt$114 ($gt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS.$rtl/picoMIPS.sv:209$gt$114 ($gt).
+Removed top 6 bits (of 16) from port A of cell picoMIPS.$rtl/picoMIPS.sv:211$lt$116 ($lt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS.$rtl/picoMIPS.sv:211$lt$116 ($lt).
+Removed top 28 address bits (of 32) from memory init port $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$auto$mem.cc:349:emit$195 ($auto$proc_rom.cc:155:do_switch$193).
+Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$515 (regfile).
 Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$512 (regfile).
 Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$513 (regfile).
-Converting cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$147 ($add) from unsigned to signed.
-Removed top 1 bits (of 12) from port A of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$147 ($add).
-Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$147 ($add).
-Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:30$gt$148 ($gt).
-Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:32$lt$149 ($lt).
-Removed top 10 bits (of 11) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:51$add$122 ($add).
-Removed top 7 bits (of 8) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:52$add$125 ($add).
-Removed top 2 bits (of 3) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:88$add$137 ($add).
-Converting cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:102$neg$141 ($neg) from signed to unsigned.
-Removed top 1 bits (of 19) from port A of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:102$neg$141 ($neg).
-Removed top 11 bits (of 19) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:106$add$142 ($add).
-Removed top 7 bits (of 19) from port A of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:108$gt$144 ($gt).
-Removed top 8 bits (of 19) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:108$gt$144 ($gt).
-Removed top 7 bits (of 19) from port A of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:110$lt$145 ($lt).
-Removed top 8 bits (of 19) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:110$lt$145 ($lt).
-Removed top 7 bits (of 18) from mux cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$413 ($mux).
-Removed top 7 bits (of 18) from mux cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$410 ($mux).
-Removed top 7 bits (of 18) from mux cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$408 ($mux).
-Removed top 7 bits (of 18) from wire $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$408_Y.
-Removed top 7 bits (of 18) from wire $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$413_Y.
-Removed top 7 bits (of 18) from wire $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$410_Y.
-Removed top 2 bits (of 3) from port B of cell decoder.$procmux$458_CMP0 ($eq).
-Removed top 1 bits (of 3) from port B of cell decoder.$procmux$472_CMP0 ($eq).
+Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$514 (regfile).
+Converting cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$148 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$148 ($add).
+Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$148 ($add).
+Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:30$gt$149 ($gt).
+Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:32$lt$150 ($lt).
+Removed top 10 bits (of 11) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:51$add$123 ($add).
+Removed top 7 bits (of 8) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:52$add$126 ($add).
+Removed top 2 bits (of 3) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:88$add$138 ($add).
+Converting cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:102$neg$142 ($neg) from signed to unsigned.
+Removed top 1 bits (of 19) from port A of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:102$neg$142 ($neg).
+Removed top 11 bits (of 19) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:106$add$143 ($add).
+Removed top 7 bits (of 19) from port A of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:108$gt$145 ($gt).
+Removed top 8 bits (of 19) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:108$gt$145 ($gt).
+Removed top 7 bits (of 19) from port A of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:110$lt$146 ($lt).
+Removed top 8 bits (of 19) from port B of cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:110$lt$146 ($lt).
+Removed top 7 bits (of 18) from mux cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$414 ($mux).
+Removed top 7 bits (of 18) from mux cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$411 ($mux).
+Removed top 7 bits (of 18) from mux cell $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$409 ($mux).
+Removed top 7 bits (of 18) from wire $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$409_Y.
+Removed top 7 bits (of 18) from wire $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$414_Y.
+Removed top 7 bits (of 18) from wire $paramod\mul_unit\W=32'00000000000000000000000000001011.$procmux$411_Y.
+Removed top 2 bits (of 3) from port B of cell decoder.$procmux$459_CMP0 ($eq).
 Removed top 1 bits (of 3) from port B of cell decoder.$procmux$473_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell decoder.$procmux$474_CMP0 ($eq).
 
 16.10. Executing PEEPOPT pass (run peephole optimizers).
 
@@ -1670,23 +1670,23 @@ Removed 0 unused cells and 3 unused wires.
 Extracting $alu and $macc cells in module picoMIPS4test:
   created 0 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module picoMIPS:
-  creating $macc model for $rtl/picoMIPS.sv:204$add$111 ($add).
-  creating $alu model for $macc $rtl/picoMIPS.sv:204$add$111.
-  creating $alu model for $rtl/picoMIPS.sv:207$lt$115 ($lt): new $alu
-  creating $alu model for $rtl/picoMIPS.sv:205$gt$113 ($gt): new $alu
-  creating $alu cell for $rtl/picoMIPS.sv:205$gt$113: $auto$alumacc.cc:578:replace_alu$596
-  creating $alu cell for $rtl/picoMIPS.sv:207$lt$115: $auto$alumacc.cc:578:replace_alu$609
-  creating $alu cell for $rtl/picoMIPS.sv:204$add$111: $auto$alumacc.cc:578:replace_alu$616
+  creating $macc model for $rtl/picoMIPS.sv:208$add$112 ($add).
+  creating $alu model for $macc $rtl/picoMIPS.sv:208$add$112.
+  creating $alu model for $rtl/picoMIPS.sv:211$lt$116 ($lt): new $alu
+  creating $alu model for $rtl/picoMIPS.sv:209$gt$114 ($gt): new $alu
+  creating $alu cell for $rtl/picoMIPS.sv:209$gt$114: $auto$alumacc.cc:578:replace_alu$597
+  creating $alu cell for $rtl/picoMIPS.sv:211$lt$116: $auto$alumacc.cc:578:replace_alu$610
+  creating $alu cell for $rtl/picoMIPS.sv:208$add$112: $auto$alumacc.cc:578:replace_alu$617
   created 3 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000:
-  creating $macc model for $rtl/tick_gen.sv:31$add$189 ($add).
-  creating $alu model for $macc $rtl/tick_gen.sv:31$add$189.
-  creating $alu cell for $rtl/tick_gen.sv:31$add$189: $auto$alumacc.cc:578:replace_alu$619
+  creating $macc model for $rtl/tick_gen.sv:31$add$190 ($add).
+  creating $alu model for $macc $rtl/tick_gen.sv:31$add$190.
+  creating $alu cell for $rtl/tick_gen.sv:31$add$190: $auto$alumacc.cc:578:replace_alu$620
   created 1 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011:
-  creating $macc model for $rtl/sync_inputs.sv:54$add$185 ($add).
-  creating $alu model for $macc $rtl/sync_inputs.sv:54$add$185.
-  creating $alu cell for $rtl/sync_inputs.sv:54$add$185: $auto$alumacc.cc:578:replace_alu$622
+  creating $macc model for $rtl/sync_inputs.sv:54$add$186 ($add).
+  creating $alu model for $macc $rtl/sync_inputs.sv:54$add$186.
+  creating $alu cell for $rtl/sync_inputs.sv:54$add$186: $auto$alumacc.cc:578:replace_alu$623
   created 1 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module reset_sync:
   created 0 $alu and 0 $macc cells.
@@ -1695,44 +1695,44 @@ Extracting $alu and $macc cells in module $paramod$edc311f381db9fd0d0674c91f0acc
 Extracting $alu and $macc cells in module $paramod\regs\W=32'00000000000000000000000000001011:
   created 0 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module $paramod\alu\W=32'00000000000000000000000000001011:
-  creating $macc model for $rtl/alu.sv:29$add$147 ($add).
-  creating $alu model for $macc $rtl/alu.sv:29$add$147.
-  creating $alu model for $rtl/alu.sv:32$lt$149 ($lt): new $alu
-  creating $alu model for $rtl/alu.sv:30$gt$148 ($gt): new $alu
-  creating $alu cell for $rtl/alu.sv:30$gt$148: $auto$alumacc.cc:578:replace_alu$627
-  creating $alu cell for $rtl/alu.sv:32$lt$149: $auto$alumacc.cc:578:replace_alu$640
-  creating $alu cell for $rtl/alu.sv:29$add$147: $auto$alumacc.cc:578:replace_alu$647
+  creating $macc model for $rtl/alu.sv:29$add$148 ($add).
+  creating $alu model for $macc $rtl/alu.sv:29$add$148.
+  creating $alu model for $rtl/alu.sv:32$lt$150 ($lt): new $alu
+  creating $alu model for $rtl/alu.sv:30$gt$149 ($gt): new $alu
+  creating $alu cell for $rtl/alu.sv:30$gt$149: $auto$alumacc.cc:578:replace_alu$628
+  creating $alu cell for $rtl/alu.sv:32$lt$150: $auto$alumacc.cc:578:replace_alu$641
+  creating $alu cell for $rtl/alu.sv:29$add$148: $auto$alumacc.cc:578:replace_alu$648
   created 3 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011:
-  creating $macc model for $rtl/mul_unit.sv:106$add$142 ($add).
-  creating $macc model for $rtl/mul_unit.sv:102$neg$141 ($neg).
-  creating $macc model for $rtl/mul_unit.sv:88$add$137 ($add).
-  creating $macc model for $rtl/mul_unit.sv:63$add$129 ($add).
-  creating $macc model for $rtl/mul_unit.sv:52$add$125 ($add).
-  creating $macc model for $rtl/mul_unit.sv:51$add$122 ($add).
-  creating $alu model for $macc $rtl/mul_unit.sv:51$add$122.
-  creating $alu model for $macc $rtl/mul_unit.sv:52$add$125.
-  creating $alu model for $macc $rtl/mul_unit.sv:63$add$129.
-  creating $alu model for $macc $rtl/mul_unit.sv:88$add$137.
-  creating $alu model for $macc $rtl/mul_unit.sv:102$neg$141.
-  creating $alu model for $macc $rtl/mul_unit.sv:106$add$142.
-  creating $alu model for $rtl/mul_unit.sv:110$lt$145 ($lt): new $alu
-  creating $alu model for $rtl/mul_unit.sv:108$gt$144 ($gt): new $alu
-  creating $alu cell for $rtl/mul_unit.sv:108$gt$144: $auto$alumacc.cc:578:replace_alu$652
-  creating $alu cell for $rtl/mul_unit.sv:110$lt$145: $auto$alumacc.cc:578:replace_alu$665
-  creating $alu cell for $rtl/mul_unit.sv:106$add$142: $auto$alumacc.cc:578:replace_alu$672
-  creating $alu cell for $rtl/mul_unit.sv:102$neg$141: $auto$alumacc.cc:578:replace_alu$675
-  creating $alu cell for $rtl/mul_unit.sv:88$add$137: $auto$alumacc.cc:578:replace_alu$678
-  creating $alu cell for $rtl/mul_unit.sv:63$add$129: $auto$alumacc.cc:578:replace_alu$681
-  creating $alu cell for $rtl/mul_unit.sv:52$add$125: $auto$alumacc.cc:578:replace_alu$684
-  creating $alu cell for $rtl/mul_unit.sv:51$add$122: $auto$alumacc.cc:578:replace_alu$687
+  creating $macc model for $rtl/mul_unit.sv:106$add$143 ($add).
+  creating $macc model for $rtl/mul_unit.sv:102$neg$142 ($neg).
+  creating $macc model for $rtl/mul_unit.sv:88$add$138 ($add).
+  creating $macc model for $rtl/mul_unit.sv:63$add$130 ($add).
+  creating $macc model for $rtl/mul_unit.sv:52$add$126 ($add).
+  creating $macc model for $rtl/mul_unit.sv:51$add$123 ($add).
+  creating $alu model for $macc $rtl/mul_unit.sv:51$add$123.
+  creating $alu model for $macc $rtl/mul_unit.sv:52$add$126.
+  creating $alu model for $macc $rtl/mul_unit.sv:63$add$130.
+  creating $alu model for $macc $rtl/mul_unit.sv:88$add$138.
+  creating $alu model for $macc $rtl/mul_unit.sv:102$neg$142.
+  creating $alu model for $macc $rtl/mul_unit.sv:106$add$143.
+  creating $alu model for $rtl/mul_unit.sv:110$lt$146 ($lt): new $alu
+  creating $alu model for $rtl/mul_unit.sv:108$gt$145 ($gt): new $alu
+  creating $alu cell for $rtl/mul_unit.sv:108$gt$145: $auto$alumacc.cc:578:replace_alu$653
+  creating $alu cell for $rtl/mul_unit.sv:110$lt$146: $auto$alumacc.cc:578:replace_alu$666
+  creating $alu cell for $rtl/mul_unit.sv:106$add$143: $auto$alumacc.cc:578:replace_alu$673
+  creating $alu cell for $rtl/mul_unit.sv:102$neg$142: $auto$alumacc.cc:578:replace_alu$676
+  creating $alu cell for $rtl/mul_unit.sv:88$add$138: $auto$alumacc.cc:578:replace_alu$679
+  creating $alu cell for $rtl/mul_unit.sv:63$add$130: $auto$alumacc.cc:578:replace_alu$682
+  creating $alu cell for $rtl/mul_unit.sv:52$add$126: $auto$alumacc.cc:578:replace_alu$685
+  creating $alu cell for $rtl/mul_unit.sv:51$add$123: $auto$alumacc.cc:578:replace_alu$688
   created 8 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module decoder:
   created 0 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module $paramod\pc\Psize=32'00000000000000000000000000000100:
-  creating $macc model for $rtl/pc.sv:26$add$119 ($add).
-  creating $alu model for $macc $rtl/pc.sv:26$add$119.
-  creating $alu cell for $rtl/pc.sv:26$add$119: $auto$alumacc.cc:578:replace_alu$690
+  creating $macc model for $rtl/pc.sv:26$add$120 ($add).
+  creating $alu model for $macc $rtl/pc.sv:26$add$120.
+  creating $alu cell for $rtl/pc.sv:26$add$120: $auto$alumacc.cc:578:replace_alu$691
   created 1 $alu and 0 $macc cells.
 
 16.13. Executing SHARE pass (SAT-based resource sharing).
@@ -1760,7 +1760,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 35 cells of `\picoMIPS'.
+Computing hashes of 36 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -1853,7 +1853,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 35 cells of `\picoMIPS'.
+Computing hashes of 36 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -1978,7 +1978,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 34 cells of `\picoMIPS'.
+Computing hashes of 35 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 5 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -2057,9 +2057,9 @@ Performed a total of 6 transformations.
 16.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
 
 16.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
-Checking read port `$auto$proc_rom.cc:155:do_switch$192'[0] in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1':
+Checking read port `$auto$proc_rom.cc:155:do_switch$193'[0] in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1':
     no output FF found.
-Checking read port address `$auto$proc_rom.cc:155:do_switch$192'[0] in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1':
+Checking read port address `$auto$proc_rom.cc:155:do_switch$193'[0] in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1':
     no address FF found.
 Checking read port `\regfile'[0] in module `$paramod\regs\W=32'00000000000000000000000000001011':
     no output FF found.
@@ -2199,13 +2199,13 @@ Finding unused cells or wires in module $paramod\alu\W=32'0000000000000000000000
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
 Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
-Removed 27 unused cells and 44 unused wires.
+Removed 27 unused cells and 45 unused wires.
 <suppressed ~32 debug messages>
 
 16.17.5. Finished fast OPT passes.
 
 16.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
-Mapping memory $auto$proc_rom.cc:155:do_switch$192 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1:
+Mapping memory $auto$proc_rom.cc:155:do_switch$193 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1:
   created 16 $dff cells and 0 static cells of width 15.
   read interface: 0 $dff and 15 $mux cells.
   write interface: 0 write mux blocks.
@@ -2290,7 +2290,7 @@ Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58
 Running muxtree optimizer on module $paramod\regs\W=32'00000000000000000000000000001011..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port B of cell $auto$memory_share.cc:454:consolidate_wr_using_sat$706: $0$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$163 [0] -> 1'1
+      Replacing known input bits on port B of cell $auto$memory_share.cc:454:consolidate_wr_using_sat$707: $0$memwr$\regfile$rtl/regs.sv:31$155_EN[10:0]$164 [0] -> 1'1
   Analyzing evaluation results.
 Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
   Creating internal representation of mux trees.
@@ -2318,64 +2318,64 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
   Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][6]$800:
-      Old ports: A=15'011110101100000, B=15'001101100000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780
-      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [14:10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [8:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [4:0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] 2'11 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] 2'10 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] 5'00000 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][5]$797:
-      Old ports: A=15'100000000001010, B=15'011100011000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778
-      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [1] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [14:7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [5:2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [1] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [1] 2'00 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][4]$794:
-      Old ports: A=15'001101100000000, B=15'010101000010100, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [14:9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [7:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [1:0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [8] 6'101000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] 3'000 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$791:
-      Old ports: A=15'011100001100000, B=15'011110101000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775
-      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [14:9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [7:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [4:0] } = { 4'0111 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] 8'00100000 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$788:
-      Old ports: A=15'000010000000000, B=15'100000010000101, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [14:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [9:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] 5'00000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] 4'0000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] 1'0 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$785:
-      Old ports: A=15'100000010000010, B=15'100000000000011, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [14:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [6:1] } = 13'1000000000001
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$782:
-      Old ports: A=15'100000000000000, B=15'000000000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771
-      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [14]
-      New connections: $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [13:0] = 14'00000000000000
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][7]$803:
-      Old ports: A=15'010101011101100, B=15'100000010001111, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [14:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 2'01 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 3'011 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][3][6]$801:
+      Old ports: A=15'011110101100000, B=15'001101100000000, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [9] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [5] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [14:10] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [8:6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [4:0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [5] 2'11 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [5] 2'10 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [5] 5'00000 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][3][5]$798:
+      Old ports: A=15'100000000001010, B=15'011100011000000, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [14:7] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [5:2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [1] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] 3'000 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][3][4]$795:
+      Old ports: A=15'001101100000000, B=15'010101000010100, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [2] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [14:9] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [7:3] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [1:0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [8] 6'101000 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [2] 3'000 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][3][3]$792:
+      Old ports: A=15'011100001100000, B=15'011110101000000, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [5] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [14:9] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [7:6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [4:0] } = { 4'0111 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [8] 8'00100000 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][3][2]$789:
+      Old ports: A=15'000010000000000, B=15'100000010000101, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [10] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [14:11] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [9:1] } = { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [0] 5'00000 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [0] 4'0000 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][3][1]$786:
+      Old ports: A=15'100000010000010, B=15'100000000000011, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$b$773
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$b$773 [7] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$b$773 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$b$773 [14:8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$b$773 [6:1] } = 13'1000000000001
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][3][0]$783:
+      Old ports: A=15'100000000000000, B=15'000000000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$a$772
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$a$772 [14]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$a$772 [13:0] = 14'00000000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][3][7]$804:
+      Old ports: A=15'010101011101100, B=15'100000010001111, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [14:6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [0] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [5] 2'01 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [5] 3'011 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [0] }
   Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$779:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769
-      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [9] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] 2'00 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [11:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [14:12] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [7:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [4:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$776:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [8] 2'11 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [8] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [1] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [13:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [9:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [2:1] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [5:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [2:1] 1'0 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$773:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [10] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [14:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] 1'0 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$770:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [14] 3'000 }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [7] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [1:0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [13:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [6:2] } = 11'00000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$780:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781, B=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [9] 1'1 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$a$781 [5] 2'00 }, B={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [5] 1'1 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][3]$b$782 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [11:8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [14:12] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [7:6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [4:3] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [0] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$777:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778, B=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [8] 2'11 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [8] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$a$778 [2] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][2]$b$779 [1] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [13:11] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [9:8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [2:1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [14] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [10] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [7] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [5:3] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [2:1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$774:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775, B=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [10] 3'000 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$a$775 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [8] 1'1 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][1]$b$776 [5] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [10] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [6:5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [14:11] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [9] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [7] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [0] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [0] 2'00 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$771:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$a$772, B=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$b$773, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$a$772 [14] 3'000 }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$b$773 [7] 1'1 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][2][0]$b$773 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766 [14] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766 [7] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766 [13:8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766 [6:2] } = 11'00000000000
   Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$767:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$b$763
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [13:11] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [9:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [2:1] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [2:1] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [11:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$b$763 [13:0]
-      New connections: $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$b$763 [14] = $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$b$763 [1]
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$764:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [14] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [7] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [8:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [2:0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [13:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [4:3] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [6] 3'000 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$768:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769, B=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$b$764
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [13:11] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [9:8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [2:1] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$a$769 [2:1] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [11:8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [2] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [0] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][1]$b$770 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$b$764 [13:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$b$764 [14] = $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$b$764 [1]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$765:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766, B=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767, Y=$memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766 [14] 2'00 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766 [7] 3'000 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$a$766 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [0] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [10] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [8] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [0] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [6:5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][1][0]$b$767 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [14] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [10] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [8:5] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [2:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [13:11] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [9] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [4:3] } = { $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [6] $memory$auto$proc_rom.cc:155:do_switch$193$rdmux[0][0][0]$a$763 [6] 3'000 }
   Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
@@ -2556,10 +2556,10 @@ Removed a total of 0 cells.
 16.19.14. Executing OPT_SHARE pass.
 
 16.19.15. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $memory\regfile[0]$806 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[0][1][0]$y$847, Q = \regfile[0]).
-Adding EN signal on $memory\regfile[1]$808 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[1][1][0]$y$859, Q = \regfile[1]).
-Adding EN signal on $memory\regfile[2]$810 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[2][1][0]$y$871, Q = \regfile[2]).
-Adding EN signal on $memory\regfile[3]$812 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[3]).
+Adding EN signal on $memory\regfile[0]$807 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[0][1][0]$y$848, Q = \regfile[0]).
+Adding EN signal on $memory\regfile[1]$809 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[1][1][0]$y$860, Q = \regfile[1]).
+Adding EN signal on $memory\regfile[2]$811 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[2][1][0]$y$872, Q = \regfile[2]).
+Adding EN signal on $memory\regfile[3]$813 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$705, Q = \regfile[3]).
 
 16.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \picoMIPS4test..
@@ -2689,9 +2689,9 @@ Removed a total of 0 cells.
 16.19.22. Executing OPT_SHARE pass.
 
 16.19.23. Executing OPT_DFF pass (perform DFF optimizations).
-Adding SRST signal on $auto$ff.cc:337:slice$882 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[0], rval = 11'00000000000).
-Adding SRST signal on $auto$ff.cc:337:slice$885 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[1], rval = 11'00000000000).
-Adding SRST signal on $auto$ff.cc:337:slice$888 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[2], rval = 11'00000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$883 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$705, Q = \regfile[0], rval = 11'00000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$886 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$705, Q = \regfile[1], rval = 11'00000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$889 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$705, Q = \regfile[2], rval = 11'00000000000).
 
 16.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \picoMIPS4test..
@@ -3066,13 +3066,13 @@ Removed 150 unused cells and 1086 unused wires.
 16.22. Executing ABC pass (technology mapping using ABC).
 
 16.22.1. Summary of detected clock domains:
-  153 cells in clk=\clk, en=$auto$simplemap.cc:271:simplemap_eqne$1067 [0], arst={ }, srst=!\reset_n
+  153 cells in clk=\clk, en=$auto$simplemap.cc:271:simplemap_eqne$1068 [0], arst={ }, srst=!\reset_n
   6 cells in clk=\clk, en={ }, arst={ }, srst=!\reset_n
-  163 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$549, arst={ }, srst=$auto$simple.cc:254:combine_resets$544
-  126 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$556, arst={ }, srst=!\reset_n
+  163 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$550, arst={ }, srst=$auto$simple.cc:254:combine_resets$545
+  126 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$557, arst={ }, srst=!\reset_n
 
 16.22.2. Extracting gate netlist of module `$paramod\mul_unit\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simplemap.cc:271:simplemap_eqne$1067 [0], synchronously reset by !\reset_n
+Found matching posedge clock domain: \clk, enabled by $auto$simplemap.cc:271:simplemap_eqne$1068 [0], synchronously reset by !\reset_n
 
 16.22.2.1. Executed ABC.
 Extracted 152 gates and 177 wires to a netlist network with 23 inputs and 13 outputs.
@@ -3141,7 +3141,7 @@ ABC RESULTS:          output signals:        4
 Removing temp directory.
 
 16.22.4. Extracting gate netlist of module `$paramod\mul_unit\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$549, synchronously reset by $auto$simple.cc:254:combine_resets$544
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$550, synchronously reset by $auto$simple.cc:254:combine_resets$545
 
 16.22.4.1. Executed ABC.
 Extracted 135 gates and 179 wires to a netlist network with 43 inputs and 24 outputs.
@@ -3177,13 +3177,13 @@ ABC RESULTS:          output signals:       24
 Removing temp directory.
 
 16.22.5. Extracting gate netlist of module `$paramod\mul_unit\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$556, synchronously reset by !\reset_n
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$557, synchronously reset by !\reset_n
 
 16.22.6. Summary of detected clock domains:
-  27 cells in clk=\clk, en=$memory\regfile$wren[3][1][0]$y$879, arst={ }, srst={ }
-  48 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$883, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3176 [1]
-  16 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$886, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3183 [1]
-  48 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$889, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3190 [1]
+  27 cells in clk=\clk, en=$memory\regfile$wren[3][1][0]$y$880, arst={ }, srst={ }
+  48 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$884, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3177 [1]
+  16 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$887, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3184 [1]
+  48 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$890, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3191 [1]
 
 16.22.6.1. Executed ABC.
 Extracted 107 gates and 149 wires to a netlist network with 41 inputs and 31 outputs.
@@ -3220,7 +3220,7 @@ ABC RESULTS:          output signals:       31
 Removing temp directory.
 
 16.22.7. Extracting gate netlist of module `$paramod\regs\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $memory\regfile$wren[3][1][0]$y$879
+Found matching posedge clock domain: \clk, enabled by $memory\regfile$wren[3][1][0]$y$880
 
 16.22.7.1. Executed ABC.
 Extracted 16 gates and 36 wires to a netlist network with 19 inputs and 15 outputs.
@@ -3252,7 +3252,7 @@ ABC RESULTS:          output signals:       15
 Removing temp directory.
 
 16.22.8. Extracting gate netlist of module `$paramod\regs\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$883, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3176 [1]
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$884, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3177 [1]
 
 16.22.8.1. Executed ABC.
 Extracted 37 gates and 79 wires to a netlist network with 41 inputs and 26 outputs.
@@ -3285,7 +3285,7 @@ ABC RESULTS:          output signals:       26
 Removing temp directory.
 
 16.22.9. Extracting gate netlist of module `$paramod\regs\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$886, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3183 [1]
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$887, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3184 [1]
 
 16.22.9.1. Executed ABC.
 Extracted 5 gates and 11 wires to a netlist network with 5 inputs and 4 outputs.
@@ -3318,7 +3318,7 @@ ABC RESULTS:          output signals:        4
 Removing temp directory.
 
 16.22.10. Extracting gate netlist of module `$paramod\regs\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$889, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3190 [1]
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$890, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3191 [1]
 
 16.22.11. Summary of detected clock domains:
   137 cells in clk=\clk, en=\led_update, arst={ }, srst=!\reset_n
@@ -3359,9 +3359,9 @@ Removing temp directory.
 Found matching posedge clock domain: \clk, enabled by \led_update, synchronously reset by !\reset_n
 
 16.22.13. Summary of detected clock domains:
-  21 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$538, arst={ }, srst=!\reset_n
+  21 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$539, arst={ }, srst=!\reset_n
   19 cells in clk=\clk, en={ }, arst={ }, srst=!\reset_n
-  89 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$532
+  89 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$533
 
 16.22.13.1. Executed ABC.
 Extracted 123 gates and 183 wires to a netlist network with 58 inputs and 35 outputs.
@@ -3384,13 +3384,12 @@ ABC: + &put
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 16.22.13.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:       12
-ABC RESULTS:            ANDNOT cells:        7
-ABC RESULTS:               MUX cells:       18
-ABC RESULTS:              NAND cells:       41
-ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               AND cells:       21
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:               MUX cells:       23
+ABC RESULTS:              NAND cells:       26
+ABC RESULTS:               NOR cells:        3
 ABC RESULTS:                OR cells:       10
-ABC RESULTS:             ORNOT cells:        1
 ABC RESULTS:              XNOR cells:        7
 ABC RESULTS:        internal signals:       90
 ABC RESULTS:           input signals:       58
@@ -3398,7 +3397,7 @@ ABC RESULTS:          output signals:       35
 Removing temp directory.
 
 16.22.14. Extracting gate netlist of module `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$538, synchronously reset by !\reset_n
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$539, synchronously reset by !\reset_n
 
 16.22.14.1. Executed ABC.
 Extracted 20 gates and 40 wires to a netlist network with 20 inputs and 2 outputs.
@@ -3460,10 +3459,10 @@ ABC RESULTS:          output signals:        1
 Removing temp directory.
 
 16.22.16. Extracting gate netlist of module `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$532
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$533
 
 16.22.17. Summary of detected clock domains:
-  119 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$525
+  119 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$526
 
 16.22.17.1. Executed ABC.
 Extracted 70 gates and 92 wires to a netlist network with 22 inputs and 38 outputs.
@@ -3498,7 +3497,7 @@ ABC RESULTS:          output signals:       38
 Removing temp directory.
 
 16.22.18. Extracting gate netlist of module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$525
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$526
 
 16.22.19. Summary of detected clock domains:
   117 cells in clk={ }, en={ }, arst={ }, srst={ }
@@ -3732,7 +3731,7 @@ Finding identical cells in module `\picoMIPS4test'.
 Computing hashes of 4 cells of `\picoMIPS4test'.
 Finding duplicate cells in `\picoMIPS4test'.
 Finding identical cells in module `\picoMIPS'.
-Computing hashes of 111 cells of `\picoMIPS'.
+Computing hashes of 109 cells of `\picoMIPS'.
 Finding duplicate cells in `\picoMIPS'.
 Finding identical cells in module `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
 Computing hashes of 85 cells of `$paramod\tick_gen\DIV=32'00000000010011000100101101000000'.
@@ -3834,19 +3833,18 @@ Removed 0 unused modules.
 
         +----------Local Count, excluding submodules.
         | 
-       98 wires
-      237 wire bits
+       96 wires
+      235 wire bits
        35 public wires
       167 public wire bits
         6 ports
        20 port bits
-      105 cells
-        7   $_ANDNOT_
-       12   $_AND_
-       18   $_MUX_
-       41   $_NAND_
-        1   $_NOR_
-        1   $_ORNOT_
+      103 cells
+        5   $_ANDNOT_
+       21   $_AND_
+       23   $_MUX_
+       26   $_NAND_
+        3   $_NOR_
        10   $_OR_
         8   $_SDFFE_PN0P_
         7   $_XNOR_
@@ -4039,10 +4037,10 @@ Removed 0 unused modules.
 
         +----------Count including submodules.
         | 
-      910 picoMIPS4test
+      908 picoMIPS4test
       114 $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
        85 $paramod\tick_gen\DIV=32'00000000010011000100101101000000
-      105 picoMIPS
+      103 picoMIPS
        45   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
        73   $paramod\alu\W=32'00000000000000000000000000001011
       322   $paramod\mul_unit\W=32'00000000000000000000000000001011
@@ -4053,8 +4051,8 @@ Removed 0 unused modules.
 
         +----------Count including submodules.
         | 
-      689 wires
-     1333 wire bits
+      687 wires
+     1331 wire bits
       116 public wires
       632 public wire bits
        58 ports
@@ -4062,16 +4060,16 @@ Removed 0 unused modules.
         - memories
         - memory bits
         - processes
-      910 cells
-       29   $_ANDNOT_
-      150   $_AND_
+      908 cells
+       27   $_ANDNOT_
+      159   $_AND_
        11   $_DFFE_PP_
         2   $_DFF_PN0_
-      107   $_MUX_
-      179   $_NAND_
-       26   $_NOR_
+      112   $_MUX_
+      164   $_NAND_
+       28   $_NOR_
        27   $_NOT_
-       26   $_ORNOT_
+       25   $_ORNOT_
        51   $_OR_
        33   $_SDFFCE_PN0P_
        33   $_SDFFE_PN0P_
@@ -4136,19 +4134,18 @@ Found and reported 0 problems.
 
         +----------Local Count, excluding submodules.
         | 
-       98 wires
-      237 wire bits
+       96 wires
+      235 wire bits
        35 public wires
       167 public wire bits
         6 ports
        20 port bits
-      105 cells
-        7   $_ANDNOT_
-       12   $_AND_
-       18   $_MUX_
-       41   $_NAND_
-        1   $_NOR_
-        1   $_ORNOT_
+      103 cells
+        5   $_ANDNOT_
+       21   $_AND_
+       23   $_MUX_
+       26   $_NAND_
+        3   $_NOR_
        10   $_OR_
         8   $_SDFFE_PN0P_
         7   $_XNOR_
@@ -4341,10 +4338,10 @@ Found and reported 0 problems.
 
         +----------Count including submodules.
         | 
-      910 picoMIPS4test
+      908 picoMIPS4test
       114 $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
        85 $paramod\tick_gen\DIV=32'00000000010011000100101101000000
-      105 picoMIPS
+      103 picoMIPS
        45   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
        73   $paramod\alu\W=32'00000000000000000000000000001011
       322   $paramod\mul_unit\W=32'00000000000000000000000000001011
@@ -4355,8 +4352,8 @@ Found and reported 0 problems.
 
         +----------Count including submodules.
         | 
-      689 wires
-     1333 wire bits
+      687 wires
+     1331 wire bits
       116 public wires
       632 public wire bits
        58 ports
@@ -4364,16 +4361,16 @@ Found and reported 0 problems.
         - memories
         - memory bits
         - processes
-      910 cells
-       29   $_ANDNOT_
-      150   $_AND_
+      908 cells
+       27   $_ANDNOT_
+      159   $_AND_
        11   $_DFFE_PP_
         2   $_DFF_PN0_
-      107   $_MUX_
-      179   $_NAND_
-       26   $_NOR_
+      112   $_MUX_
+      164   $_NAND_
+       28   $_NOR_
        27   $_NOT_
-       26   $_ORNOT_
+       25   $_ORNOT_
        51   $_OR_
        33   $_SDFFCE_PN0P_
        33   $_SDFFE_PN0P_
@@ -4388,6 +4385,6 @@ Found and reported 0 problems.
         1   picoMIPS
         1   reset_sync
 
-End of script. Logfile hash: 3a0ef4cc1b, time: 1.03s, user: 1.03s, system: 0.00s
+End of script. Logfile hash: 474bacceb9, time: 1.07s, user: 1.07s, system: 0.00s
 Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
-Time spent: 76% 1x abc (0 sec), 5% 1x techmap (0 sec), ...
+Time spent: 77% 1x abc (0 sec), 5% 1x techmap (0 sec), ...

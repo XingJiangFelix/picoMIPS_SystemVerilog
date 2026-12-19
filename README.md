@@ -23,14 +23,14 @@ This repository has been **reviewed, hardened and re-verified**. The original co
 | F6 | Combinational 8×8 multiplier on the single-cycle path; multiplier toggled every cycle | 8-step shift-add `mul_unit.sv` (160 ns at 50 MHz, invisible at 10 Hz); single-cycle path now only 11-bit saturating add; no `$mul`, ALU 433 → 73 generic cells |
 | F7 | No testbench, Quartus files, constraints or CI in `main`; old `master` TB was non-self-checking with inconsistent timing/comments | Self-checking core + board-level TBs, golden model, one-command verification script, logs and reports (see below) |
 | F8 | Redundant ALU double decode, dead default, fake `n` parameterisation, dead `alucodes.sv` macros | Clean `alu.sv` saturating adder, truly `W`-parameterised `mul_unit.sv`, `alucodes.sv` removed |
-| F9 | Hand-written 15-bit magic numbers, unused 32×16 `progMem`, stale 2012 file header, inconsistent `master` `prog.hex` | `prog1.sv` built from named `localparam` fields with per-instruction comments; unused array removed; single source of truth |
+| F9 | Hand-written 15-bit magic numbers, unused 32×16 `progMem`, stale 2012 file header, inconsistent `master` `prog.hex` | Program source of truth is now `prog/affine.asm` (symbolic labels, `.word`, Q0.7 coefficients); `tools/asm.py` generates `rtl/prog1.sv` (named localparams + comments) and `prog/affine.hex`, with `--check` in regression; unused array removed |
 | F10 | Wrong comments (`top 2 bits`, `sync reset`, `MULI` operand), thin README, report vector `(40,40)→(80,−10)` | All RTL rewritten with comments; this README; erratum documented below |
 
 ### Follow-up: 16-instruction program in a 4-bit PC
 
-The program was then tightened from 17 to **16 instructions**, which exactly fills a **4-bit PC** (`Psize = 4`, 16-entry ROM). The former PC16 `HOLD a=0 -> 0` restart instruction is gone: the last instruction, PC15 `HOLD a=1 -> 15`, holds y2 while SW8 is high, and when SW8 is released the 4-bit PC simply increments and wraps `15 -> 0`, landing back at the idle `HOLD` at PC0. All HOLD targets (0, 2, 3, 5, 10, 15) fit in four bits; ISA, LED values and the user-facing switch sequence are unchanged. Measured effect (same testbenches, unchanged): 17 → 16 instruction executions per pair (HOLD wait cycles not counted), ROM 17/32 → 16/16 entries used, Yosys core 726 → **709** generic cells (`prog1` 58 → 45, `pc` 18 → 14), FFs 106 → **105**, top 927 → **910**; all 24 core + 6 top trials and Verilator `-Wall` still pass.
+The program was then tightened from 17 to **16 instructions**, which exactly fills a **4-bit PC** (`Psize = 4`, 16-entry ROM). The former PC16 `HOLD a=0 -> 0` restart instruction is gone: the last instruction, PC15 `HOLD a=1 -> 15`, holds y2 while SW8 is high, and when SW8 is released the 4-bit PC simply increments and wraps `15 -> 0`, landing back at the idle `HOLD` at PC0. All HOLD targets (0, 2, 3, 5, 10, 15) fit in four bits; ISA, LED values and the user-facing switch sequence are unchanged. Measured effect (same testbenches, unchanged): 17 → 16 instruction executions per pair (HOLD wait cycles not counted), ROM 17/32 → 16/16 entries used, Yosys core 726 → **709** generic cells (`prog1` 58 → 45, `pc` 18 → 14), FFs 106 → **105**, top 927 → **910**; all 24 core + 6 top trials and Verilator `-Wall` still pass. A final small RTL cleanup (drive `reg_wdata` only when `reg_we=1`, and rename the decoder's ADDI strobe to `led_we`) trims another 2 gates: core **707**, top **908**, with identical behaviour.
 
-Trade-off, stated honestly: versus the original RTL, Yosys generic gate count for the core rises 634 → **709** (11-bit register file, saturating adder, 49 flip-flops in the iterative multiplier, plus synchronisers in the top; partly offset by the 16-entry ROM and 4-bit PC). Quartus was not available here, so the original 126 LE / <1% figure and Fmax were **not** re-measured; see [`docs/VERIFICATION.md`](docs/VERIFICATION.md) §4 and §6.
+Trade-off, stated honestly: versus the original RTL, Yosys generic gate count for the core rises 634 → **707** (11-bit register file, saturating adder, 49 flip-flops in the iterative multiplier, plus synchronisers in the top; partly offset by the 16-entry ROM and 4-bit PC). Quartus was not available here, so the original 126 LE / <1% figure and Fmax were **not** re-measured; see [`docs/VERIFICATION.md`](docs/VERIFICATION.md) §4 and §6.
 
 ---
 
@@ -50,12 +50,19 @@ rtl/
   tick_gen.sv       50 MHz -> 10 Hz single-cycle tick
   sync_inputs.sv    2-FF synchronizers + SW8 debounce
   reset_sync.sv     async-assert / sync-deassert reset bridge
+tools/
+  asm.py               tiny assembler: prog/affine.asm -> rtl/prog1.sv + prog/affine.hex
+                       (labels, .word, Q0.7 coefficients; --check, --selftest)
+prog/
+  affine.asm           assembly source of truth (symbolic labels for every HOLD target)
+  affine.hex           generated 15-bit words (address = line index), cross-checked by ISS
 tb/
-  tb_picoMIPS.sv       self-checking core testbench (24 trials)
+  tb_picoMIPS.sv       self-checking core testbench (24 trials) + per-commit TRACE for the ISS
   tb_picoMIPS4test.sv  self-checking board-level testbench (6 trials + glitch test)
   golden_model.py      exhaustive 65,536-pair golden model / statistics
+  iss.py               instruction-set simulator: decodes rtl/prog1.sv and checks every trace
 sim/
-  run_verification.ps1  one-command reproduction (Icarus + Verilator + Yosys + Python)
+  run_verification.ps1  one-command reproduction (asm + Icarus + ISS + Verilator + Yosys + Python)
   yosys_core.ys, yosys_top.ys
 docs/
   REVIEW.md             accepted review report + resolution table
@@ -107,6 +114,39 @@ External behaviour is unchanged for the demo program, except that results are no
 
 The 16 instructions occupy **all 16 addresses** of the 4-bit PC; there is no unused ROM slot and no separate restart HOLD. A full x1,y1 → x2,y2 pair commits 16 instructions (1.6 s of instruction ticks at 10 Hz, excluding HOLD wait ticks and user think/press time).
 
+### Assembler and generated ROM
+
+[`rtl/prog1.sv`](rtl/prog1.sv) and [`prog/affine.hex`](prog/affine.hex) are **generated** from [`prog/affine.asm`](prog/affine.asm) by [`tools/asm.py`](tools/asm.py); do not edit them by hand. Every HOLD target is a symbolic label (`WAIT_X`, `RELEASE_X`, `WAIT_Y`, `RELEASE_Y`, `SHOW_X`, `SHOW_Y`), so inserting/removing an instruction no longer requires renumbering hand-written targets.
+
+```
+prog/affine.asm
+   WAIT_X:     HOLD 0, WAIT_X       ; hold while SW8=0
+   LOAD_X:     INPUT %0
+   ...
+   OUTPUT_X:   ADDI %2, %2, 20      ; ADDI = OUT: LED <- x2
+   ...
+   SHOW_Y:     HOLD 1, SHOW_Y       ; release -> 4-bit PC wraps 15 -> 0
+```
+
+```powershell
+# regenerate both artifacts after editing prog/affine.asm
+python tools/asm.py prog/affine.asm --sv rtl/prog1.sv --hex prog/affine.hex
+# regression guard: fail if the generated files are stale
+python tools/asm.py prog/affine.asm --sv rtl/prog1.sv --hex prog/affine.hex --check
+# assembler self-test (labels, forward/backward refs, .word, Q0.7, negative imm, error cases)
+python tools/asm.py --selftest
+```
+
+Assembler syntax: `label:` (may share a line with an instruction), `.word <15-bit value>` for raw words, `INPUT %d`, `ADD %d,%s`, `ADDI %d,%s,imm` (signed integer), `MULI %d,%s,coeff` (`0.75`, `0.5`, `-0.5`, … in Q0.7, or raw `0xNN`), `HOLD a,target` (`a∈{0,1}`, target label or address), `;`/`#` comments. It rejects undefined/duplicate labels, unknown mnemonics, bad register numbers, out-of-range immediates, PC overflow (>16 words) and HOLD targets outside the 4-bit PC. The generated `rtl/prog1.sv` keeps one named `localparam` per instruction (e.g. `I_WAIT_X`, `I_OUTPUT_X`) and a readable address `case`; `prog/affine.hex` contains the same 16 words, and `tb/iss.py --hex` verifies the two agree word-for-word.
+
+### Output convention: ADDI is the output instruction
+
+The core has **no separate `OUT` instruction**. Instead, `ADDI` doubles as the architectural output: the decoder asserts `led_we` only for `ADDI`, and the core registers `LED <= sat8(round(result))` when that ADDI commits. The program is written under this convention — `OUTPUT_X` (`ADDI %2,%2,20`) and `OUTPUT_Y` (`ADDI %2,%2,-20`) are the final steps of x2 and y2 respectively. Consequences, stated explicitly:
+
+- inserting an `ADDI` in the middle of a computation will refresh `LED` with that intermediate value;
+- if the last operation of an output is changed to `ADD`/`MULI`, `LED` will **not** update for it;
+- adding a dedicated `OUT Rd` on a free opcode (e.g. `101`) would decouple display from arithmetic, at the cost of one extra instruction per output (16 → 18 instructions) and a slightly larger decoder. For this compact course demo the convention is kept and documented here and in [`rtl/decoder.sv`](rtl/decoder.sv) / [`rtl/picoMIPS.sv`](rtl/picoMIPS.sv) (`led_we` strobe), rather than paying two extra instructions. `tb/iss.py` checks the convention on every commit via the `led_we` trace field.
+
 ---
 
 ## Using it on the DE0 board
@@ -148,11 +188,13 @@ Latest results (raw logs in [`docs/logs/`](docs/logs/)):
 
 | Check | Result |
 |---|---|
-| Core simulation `tb/tb_picoMIPS.sv` | **24 trials, 0 errors** — rounding, saturation, HOLD dwell, wrap, SW8-high-at-reset, reset-during-multiply recovery |
+| Assembler `tools/asm.py` | `ASM SELFTEST PASS` (labels, `.word`, Q0.7, negative imm, error cases); `ASM CHECK PASS`: `rtl/prog1.sv` and `prog/affine.hex` match `prog/affine.asm` (16 words, 16/16 addresses) |
+| Core simulation `tb/tb_picoMIPS.sv` | **24 trials, 0 errors** — rounding, saturation, HOLD dwell, wrap, SW8-high-at-reset, reset-during-multiply recovery; emits a per-commit `TRACE` |
+| Per-instruction ISS `tb/iss.py` | decodes the generated `rtl/prog1.sv` + checks `prog/affine.hex`; **matched 582 RTL commits across 78 resets, 0 mismatches** (PC, opcode, Rd, we, wdata, led_we, LED after every commit, HOLD branch via sw8). Negative test: corrupting `OUTPUT_X` imm 20→21 is caught at trace line 20 / PC 9 (`wdata mismatch: RTL=280, ISS=284`, `led mismatch: RTL=70, ISS=71`) |
 | Board-level simulation `tb/tb_picoMIPS4test.sv` | **6 trials + glitch test, 0 errors** — full reset-sync → sync/debounce → tick → core path with scaled dividers (`TICK_DIV=8`, `DEBOUNCE_LOG2=3`); a 4-clock SW8 pulse is rejected |
 | Golden model `tb/golden_model.py` | 65,536 pairs: in-range max error **0.50 LSB**, mean **0.250 LSB**; 7,670 out-of-range outputs correctly saturated; old RTL differed on 94.4% of pairs |
 | Verilator `--lint-only -Wall` | **0 warnings, 0 errors** (old RTL: 8 warnings incl. LATCH) |
-| Yosys synthesis | no latches (`$_DLATCH_*` = 0), no `$mul`; `check` reports 0 problems. Core **709** generic cells / **105** FFs; top **910** cells / 168 FFs; `prog1` 45 cells, `pc` 14 cells |
+| Yosys synthesis | no latches (`$_DLATCH_*` = 0), no `$mul`; `check` reports 0 problems. Core **707** generic cells / **105** FFs; top **908** cells / 168 FFs; `prog1` 45 cells, `pc` 14 cells |
 | Not run | Quartus synthesis/P&R, TimeQuest Fmax, gate-level simulation (no Altera tools on this machine) |
 
 Details, limits and the full old-vs-new tables are in [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Baseline evidence for the original RTL (latch inference by Yosys/Verilator, 11-trial simulation, floor/wrap statistics) is archived under [`docs/verification/original_rtl/`](docs/verification/original_rtl/).

@@ -1,0 +1,3 @@
+﻿ASM CHECK OK: rtl\prog1.sv matches prog/affine.asm
+ASM CHECK OK: prog\affine.hex matches prog/affine.asm
+ASM CHECK PASS: 16 words, 16 addresses, pc_bits=4

@@ -8,6 +8,10 @@
 // Key changes vs. the original coursework RTL (see docs/REVIEW.md):
 //   F1  LED is a real flip-flop with reset, updated only on an ADDI commit.
 //       No inferred latch, no power-up X, no transparent-period glitches.
+//       Output convention (ADDI = OUT): ADDI is the architectural output
+//       instruction; its rounded/saturated result is what gets registered
+//       onto LED (decoder's led_we strobe). The program deliberately ends
+//       each output with ADDI. See README "Output convention".
 //   F3  Datapath is signed Q9.2 (W=11, two fractional bits). All values in
 //       the program are exact multiples of 0.25, so both products and both
 //       sums are exact; only the final LED conversion rounds (half up) and
@@ -68,7 +72,7 @@ module picoMIPS #(
     // ------------------------------------------------------------------
     // Decode
     // ------------------------------------------------------------------
-    logic dec_pc_inc, dec_reg_we, dec_op_b_imm, dec_wr_sw, dec_is_mul, dec_is_addi;
+    logic dec_pc_inc, dec_reg_we, dec_op_b_imm, dec_wr_sw, dec_is_mul, dec_led_we;
 
     decoder u_dec (
         .opcode    (opcode),
@@ -79,7 +83,7 @@ module picoMIPS #(
         .op_b_imm  (dec_op_b_imm),
         .wr_sw     (dec_wr_sw),
         .is_mul    (dec_is_mul),
-        .is_addi   (dec_is_addi)
+        .led_we    (dec_led_we)
     );
 
     // ------------------------------------------------------------------
@@ -154,12 +158,12 @@ module picoMIPS #(
 
     always_comb begin
         reg_we    = 1'b0;
-        reg_wdata = '0;
+        reg_wdata = '0; // keep the write bus quiet when no register is written
         if (mul_done) begin
             reg_we    = 1'b1;
             reg_wdata = mul_result;
-        end else if (normal_exec && !dec_is_mul) begin
-            reg_we    = dec_reg_we;
+        end else if (normal_exec && !dec_is_mul && dec_reg_we) begin
+            reg_we    = 1'b1;
             reg_wdata = dec_wr_sw ? sw_q : alu_result;
         end
     end
@@ -193,7 +197,7 @@ module picoMIPS #(
 
     // ------------------------------------------------------------------
     // LED output register
-    //   * updated only when an ADDI commits (normal_exec && is_addi)
+    //   * updated only when an ADDI commits (normal_exec && dec_led_we)
     //   * Q9.2 -> rounded integer (half up): (q + 2^(FRAC-1)) >>> FRAC
     //   * saturated to signed 8-bit [-128, 127]
     // ------------------------------------------------------------------
@@ -211,8 +215,10 @@ module picoMIPS #(
         end
     endfunction
 
+    // ADDI = OUT convention: the LED write strobe is the decoder's led_we
+    // (asserted only for ADDI), qualified by an actual non-multiply commit.
     logic led_update;
-    assign led_update = normal_exec && !dec_is_mul && dec_is_addi;
+    assign led_update = normal_exec && !dec_is_mul && dec_led_we;
 
     always_ff @(posedge clk) begin
         if (!reset_n)

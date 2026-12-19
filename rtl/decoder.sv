@@ -3,6 +3,14 @@
 //
 // The decoder is intentionally free of latches: every output gets a default
 // assignment before the case statement.
+//
+// Output convention (ADDI = OUT): the core has no separate OUT instruction.
+// ADDI is the architectural output instruction: when an ADDI commits, its
+// rounded/saturated result is registered onto LED (led_we = 1). The demo
+// program therefore ends each output computation with ADDI. Any future ADDI
+// placed mid-computation will refresh LED with that intermediate result; a
+// final operation that is not ADDI will not update LED unless that convention
+// is changed (see README "Output convention: ADDI is the output instruction").
 //-----------------------------------------------------------------------------
 `include "opcodes.sv"
 
@@ -15,7 +23,7 @@ module decoder (
     output logic       op_b_imm, // 1: operand B = immediate, 0: operand B = Rd
     output logic       wr_sw,    // 1: writeback data = SW[7:0], 0: ALU result
     output logic       is_mul,   // MULI: use the sequential multiplier
-    output logic       is_addi   // ADDI: commit the rounded result to LED
+    output logic       led_we    // ADDI doubles as OUT: commit rounded result to LED
 );
 
     always_comb begin
@@ -25,7 +33,7 @@ module decoder (
         op_b_imm = 1'b0;
         wr_sw    = 1'b0;
         is_mul   = 1'b0;
-        is_addi  = 1'b0;
+        led_we   = 1'b0;
 
         case (opcode)
             `OP_INPUT: begin
@@ -40,7 +48,7 @@ module decoder (
             `OP_ADDI: begin
                 reg_we   = 1'b1;
                 op_b_imm = 1'b1;
-                is_addi  = 1'b1;
+                led_we   = 1'b1; // ADDI = output instruction: LED <= rounded(result)
             end
 
             `OP_MULI: begin

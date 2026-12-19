@@ -1,6 +1,6 @@
 # 验证报告：优化版 picoMIPS（Q9.2、单时钟 CE、移位加乘法）
 
-> 本文件记录**当前仓库（最终版）优化 RTL** 的实测结果：在首轮优化（Q9.2、单时钟 CE、移位加乘法、去锁存/复位/去抖）之上，程序部分进一步从 17 条压缩为 **16 条、4 位 PC**（§2.4）。原始 `main` @ `262493c` 的基线验证记录（锁存器、floor 误差、回绕、X 态等）完整归档在 [`verification/original_rtl/`](verification/original_rtl/)，原始审查见 [`REVIEW.md`](REVIEW.md) 与 [`ALT_REVIEW.md`](ALT_REVIEW.md)。
+> 本文件记录**当前仓库（最终版）优化 RTL** 的实测结果：在首轮优化（Q9.2、单时钟 CE、移位加乘法、去锁存/复位/去抖）之上，程序部分进一步从 17 条压缩为 **16 条、4 位 PC**（§2.4），并补齐了程序工具链与逐指令验证：`prog/affine.asm` → `tools/asm.py` → `rtl/prog1.sv` / `prog/affine.hex`，`tb/iss.py` 按生成 ROM 解码并逐条比对 RTL `TRACE`（§2.5）；`ADDI = OUT` 的约定在 decoder/README 中明确并以 `led_we` 命名（§2.6）。原始 `main` @ `262493c` 的基线验证记录（锁存器、floor 误差、回绕、X 态等）完整归档在 [`verification/original_rtl/`](verification/original_rtl/)，原始审查见 [`REVIEW.md`](REVIEW.md) 与 [`ALT_REVIEW.md`](ALT_REVIEW.md)。
 > 所有结果均由本机实际运行开源 EDA 工具得到；原始日志在 [`logs/`](logs/)，一键复现脚本为 [`../sim/run_verification.ps1`](../sim/run_verification.ps1)。**没有运行 Quartus / ModelSim**（本机没有），因此原报告的 126 LE 与 Fmax 未重新测量，见 §6。
 
 ---
@@ -12,7 +12,7 @@
 | Icarus Verilog | 13.0 (stable) | MSYS2 `mingw-w64-x86_64-iverilog` 包（清华镜像），解压到工作区 `../tools/msys/` |
 | Verilator | 5.050 | MSYS2 `mingw-w64-x86_64-verilator` 包（同上） |
 | Yosys | 0.72（YoWASP/WASM） | PyPI 清华镜像 `yowasp-yosys` + `wasmtime`，装到 `../tools/py/` |
-| Python | 3.12.14 | 仅用于黄金模型 `tb/golden_model.py` |
+| Python | 3.12.14 | 黄金模型 `tb/golden_model.py`、汇编器 `tools/asm.py`、逐指令 ISS `tb/iss.py`（均只用标准库，无第三方依赖） |
 
 > 工具放在仓库之外的工作区 `../tools/`（约 470 MB，未提交）。在装有 `iverilog`、`vvp`、`verilator`、`yosys`、`python` 的普通环境里，脚本可直接运行；仓库不包含二进制工具。
 
@@ -52,6 +52,8 @@
 | −126 | −107 | (−128.00, −37.25) | **(127**, −38) 符号翻转 | **(−128, −37)** |
 
 `docs/logs/sim_core.log` 末尾：`SIMULATION PASS: 24 trials, 0 errors (rounded+saturated Q9.2 model).`
+
+该 TB 同时输出逐提交 `TRACE` / `TRACE_RESET` 行（`pc / op / rd / we / wdata / led_we / led / sw8 / data`），由 [`tb/iss.py`](iss.py) 独立复核，结果见 §2.5。
 
 ### 2.2 板级顶层自检 `tb/tb_picoMIPS4test.sv`：**6 trials + 毛刺测试, 0 errors**
 
@@ -94,19 +96,56 @@ non-negative x,y in [0,127]: exact x2>127 -> clamped to 127: 3640/16384 (22.2%)
 
 **实测结果**（同一套 TB 未改动，全部通过）：
 
-| 指标 | 首轮优化（17 条，5 位 PC） | **最终（16 条，4 位 PC）** |
-|---|---:|---:|
-| 指令条数 / PC 位宽 | 17 / 5 | **16 / 4** |
-| ROM 地址利用率 | 17/32 | **16/16** |
-| 每对数据执行的指令提交拍数（不含 HOLD 停留等待） | 17 拍 | **16 拍**（每对省 1 拍 ≈ 100 ms） |
-| 核心 `picoMIPS` 通用门 | 726 | **709** |
-| 其中 `prog1` ROM | 58 | **45** |
-| 其中 `pc` | 18 | **14** |
-| 核心触发器 | 106 | **105** |
-| 顶层 `picoMIPS4test` 通用门 | 927 | **910** |
-| 核心 TB / 顶层 TB / Verilator | 24 / 6 PASS / 0 warnings | **24 / 6 PASS（TB 原样）/ 0 warnings** |
+| 指标 | 首轮优化（17 条，5 位 PC） | 方案 A 后（16 条，4 位 PC） | **最终（+写总线门控/`led_we` 命名）** |
+|---|---:|---:|---:|
+| 指令条数 / PC 位宽 | 17 / 5 | 16 / 4 | **16 / 4** |
+| ROM 地址利用率 | 17/32 | 16/16 | **16/16** |
+| 每对数据执行的指令提交拍数（不含 HOLD 停留等待） | 17 拍 | 16 拍 | **16 拍**（每对省 1 拍 ≈ 100 ms） |
+| 核心 `picoMIPS` 通用门 | 726 | 709 | **707** |
+| 其中 `prog1` ROM | 58 | 45 | **45** |
+| 其中 `pc` | 18 | 14 | **14** |
+| 核心触发器 | 106 | 105 | **105** |
+| 顶层 `picoMIPS4test` 通用门 | 927 | 910 | **908** |
+| 核心 TB / 顶层 TB / Verilator | 24 / 6 PASS / 0 warnings | 24 / 6 PASS / 0 warnings | **24 / 6 PASS（TB 逻辑未改）/ 0 warnings** |
 
-说明：每对数据 16 拍是纯指令节拍数（不含人按键/思考时间）；x2 在 y1 释放后第 5 拍显示、y2 再 5 拍，与压缩前相同——省下的是末尾重启的 1 拍（旧流程在 PC15 放行后还要经过 PC16 再回 PC0，新流程 PC15 放行后直接回绕到 PC0）。Yosys 日志见 `docs/logs/yosys_core.log`、`yosys_top.log`；当前顶层触发器为 **168**（核心 105 + `tick_gen` 23 + `sync_inputs` 38 + `reset_sync` 2）。
+说明：每对数据 16 拍是纯指令节拍数（不含人按键/思考时间）；x2 在 y1 释放后第 5 拍显示、y2 再 5 拍，与压缩前相同——省下的是末尾重启的 1 拍（旧流程在 PC15 放行后还要经过 PC16 再回 PC0，新流程 PC15 放行后直接回绕到 PC0）。方案 A 本身省 17 个通用门（726→709）；随后把 `reg_wdata` 改为仅在 `reg_we=1` 时驱动（HOLD/不写寄存器时写总线保持 0，避免无意义翻转），并把 decoder 的 ADDI 输出选通重命名为 `led_we`，再省 2 个门（709→707），行为完全不变。Yosys 日志见 `docs/logs/yosys_core.log`、`yosys_top.log`；当前顶层触发器为 **168**（核心 105 + `tick_gen` 23 + `sync_inputs` 38 + `reset_sync` 2）。
+
+### 2.5 程序工具链与逐指令 ISS 验证（方案 C）
+
+**汇编器 `tools/asm.py` + 源文件 `prog/affine.asm`**
+
+- `rtl/prog1.sv` 与 `prog/affine.hex` 现在都是**生成物**，唯一真源是 `prog/affine.asm`；手改机器码/重排地址成为过去式。所有指令带 label（`WAIT_X`/`LOAD_X`/`RELEASE_X`/`WAIT_Y`/`LOAD_Y`/`RELEASE_Y`/`COMPUTE_X`/`X_TERM`/`ADD_X`/`OUTPUT_X`/`SHOW_X`/`COMPUTE_Y`/`Y_TERM`/`ADD_Y`/`OUTPUT_Y`/`SHOW_Y`），HOLD 目标全部用符号引用。
+- 支持 label（可单独成行或与指令同行）、`.word` 原始 15 位字、`INPUT/ADD/ADDI/MULI/HOLD`、`%0..%3`/`r0..r3`、十六进制/二进制/十进制、Q0.7 小数系数（`0.75`/`0.5`/`-0.5`）或原始 `0xNN`；拒绝未定义/重复 label、未知助记符、非法寄存器、越界立即数、超过 16 条、HOLD 目标超出 4 位 PC。
+- 生成了 16 个命名 `localparam`（`I_WAIT_X`…`I_SHOW_Y`）和地址 `case`；`prog/affine.hex` 为同样 16 个 15 位字（一行一个）。
+- 验证脚本运行 `--selftest`（含 `.word`、前/后向 label、负数立即数、错误用例）与 `--check`（生成物必须与源一致，否则回归失败）。
+
+实测输出（`docs/logs/asm_selftest.txt`、`asm_check.txt`）：
+
+```
+ASM SELFTEST PASS: selftest words match; affine.asm assembles to 16 words; error cases rejected.
+ASM CHECK OK: rtl\prog1.sv matches prog/affine.asm
+ASM CHECK OK: prog\affine.hex matches prog/affine.asm
+ASM CHECK PASS: 16 words, 16 addresses, pc_bits=4
+```
+
+**逐指令 ISS `tb/iss.py`**
+
+- ISS 直接解析**生成的 `rtl/prog1.sv`**（`localparam` 字 + `case` 地址表）得到 ROM，而不是读汇编源；因此生成 ROM 时任何 opcode/Rd/Rs/imm/target 抄错都会被抓到。可选 `--hex prog/affine.hex` 同时逐字核对 hex 与 SV ROM 一致。
+- `tb/tb_picoMIPS.sv` 在每个提交拍捕捉提交前的 `PC/opcode/Rd/we/wdata/led_we/sw8/data`，并在下降沿（状态与 LED 稳定后）打印 `TRACE`；复位打印 `TRACE_RESET`。ISS 只看 ROM + 观测到的 `sw8/data` 独立推导期望值，逐条比较：`PC`、`opcode`、`Rd`、`we`、`wdata`、`led_we`、提交后的 `LED`；HOLD 方向由 `sw8` 判断，INPUT 写回由原始 8 位 `data` 推导。遇到不一致立即报出 trace 行号、commit 序号、PC、字段名、RTL/ISS 值与反汇编。
+- 实测：`ISS PASS: matched 582 RTL commits across 78 reset(s); op histogram: INPUT=50, ADD=48, ADDI=48, MULI=97, HOLD=339`（`docs/logs/iss_check.txt`）。582 次提交覆盖 24 个 trial 的全部指令（含重复停留在 HOLD 的拍、乘法完成后提交、两次复位中途恢复）。
+- **负向测试**（负向验证检查器本身有效）：把 `rtl/prog1.sv` 中 `I_OUTPUT_X` 的立即数由 20（`0x14`）改成 21（`0x15`）后重跑 ISS，立刻在第一次 x2 输出处报错并定位到 PC=9：
+  ```
+  ISS ERROR: trace line 20 (commit #11, ISS PC 9): wdata mismatch: RTL=280, ISS=284 [ADDI %2, %2, 21]
+  ISS ERROR: trace line 20 (commit #11, ISS PC 9): led mismatch: RTL=70, ISS=71 [ADDI %2, %2, 21]
+  ...
+  ISS FAIL: 204 mismatch(es) over 582 commits (showing first 20)
+  negative-test exit code: 1 (expected 1)
+  ```
+  完整记录在 `docs/logs/iss_negative_test.txt`；说明程序编码/目标地址写错时能直接定位到指令与 PC。
+
+### 2.6 `ADDI = OUT` 约定与 `led_we` 命名
+
+核心没有独立的 `OUT` 指令：`ADDI` 兼任输出指令。decoder 仅在 `OP_ADDI` 时置 `led_we=1`（原 `is_addi`，已改名以明确语义），核心在该指令提交时把 `sat8(round(result))` 写入 LED 寄存器。程序因此把每个输出的最后一步写成 `ADDI`（`OUTPUT_X: ADDI %2,%2,20`、`OUTPUT_Y: ADDI %2,%2,-20`）。该约定已写入 `README.md` 的 "Output convention"、`rtl/decoder.sv` 头注释和 `rtl/picoMIPS.sv` 的 LED 段；`tb/iss.py` 每次提交都比对 `led_we` 与 `led`，`prog/affine.asm` 中也有注释提醒"中间插入 ADDI 会刷新 LED / 最后一步换成 ADD 不会更新 LED"。没有新增 `OUT` 指令（那会使 16→18 条并增加 decoder/验证改动）；这是有意的低风险取舍。
 
 ---
 
@@ -131,7 +170,7 @@ Icarus `-g2012 -Wall` 编译：**exit 0、无 error**。仅有 Icarus 自身实�
 
 | 指标 | 原始 RTL（核心，analysis copy） | **优化版核心 `picoMIPS`** | 优化版顶层 `picoMIPS4test`（默认分频/去抖） |
 |---|---|---|---|
-| 通用门 cell 总数 | 634 | **709** | **910** |
+| 通用门 cell 总数 | 634 | **707** | **908** |
 | 其中 `prog1` / `pc` 子模块 | 58 / 18 | **45 / 14** | 45 / 14 |
 | `$mul` / 组合乘法器 | 1 个 `$mul`（ALU 内） | **0** | **0** |
 | ALU 子模块 cells | 433 | **73**（饱和加法器） | 73 |
@@ -145,7 +184,8 @@ Icarus `-g2012 -Wall` 编译：**exit 0、无 error**。仅有 Icarus 自身实�
 
 **如何解读**：
 - 组合乘法器消失、ALU 从 433→73 cells，单周期关键路径从"取指→译码→8×8 乘法→写回"缩短为"取指→译码→11 位饱和加→写回"；乘法改为 8 个快时钟周期（50 MHz 下 160 ns，相比 10 Hz 节拍 100 ms 可忽略）。
-- 通用门总数与触发器数增加（709 vs 634，105 vs 37），主要来自：更宽的 11 位数据通路（+12 FF）、Q9.2 所需的 11 位加法与饱和比较、移位加寄存器（49 FF）以及为消除门控/异步问题新增的同步/去抖/复位逻辑；16 条程序/4 位 PC 的压缩又省回 17 个通用门与 1 个触发器。对 EP3C16（15,408 LE）仍是极小设计；本提交的优化目标是正确性、数值质量、时序与可靠性，而不是最小门数。
+- 通用门总数与触发器数增加（707 vs 634，105 vs 37），主要来自：更宽的 11 位数据通路（+12 FF）、Q9.2 所需的 11 位加法与饱和比较、移位加寄存器（49 FF）以及为消除门控/异步问题新增的同步/去抖/复位逻辑；16 条程序/4 位 PC 的压缩省回 17 个通用门与 1 个触发器，写总线门控/`led_we` 重命名再省 2 个门。对 EP3C16（15,408 LE）仍是极小设计；本优化目标是正确性、数值质量、时序与可靠/可维护性，而不是最小门数。
+- 程序工具链（汇编器、`iss.py`、`.asm/.hex`）是纯软件/文档资产，不参与综合，不增加硬件开销。
 - 原报告 126 LE、<1% 资源为 Quartus 结果，**未重新测量**；若需要对比 LE/Fmax，请在 Quartus 中综合 `rtl/picoMIPS4test.sv`（默认参数）或单独综合 `rtl/picoMIPS.sv` 核心。
 
 原始与新版完整日志：`docs/logs/yosys_core.log`、`docs/logs/yosys_top.log`；原始 `docs/verification/original_rtl/yosys_latch_error.log`。
@@ -159,21 +199,34 @@ Icarus `-g2012 -Wall` 编译：**exit 0、无 error**。仅有 Icarus 自身实�
 powershell -ExecutionPolicy Bypass -File sim/run_verification.ps1
 ```
 
-脚本依次运行：核心 TB、顶层 TB、Verilator lint、Yosys 核心综合、Yosys 顶层综合、黄金模型，并把输出写到 `docs/logs/`。本机实测结果：
+脚本依次运行：汇编器 `--selftest` 与 `--check`、核心 TB（产生 `TRACE`）、`tb/iss.py` 逐指令比对、ISS 负向测试（篡改 ROM 必须被拒绝）、顶层 TB、Verilator lint、Yosys 核心/顶层综合、黄金模型，并把输出写到 `docs/logs/`。本机实测结果（摘要）：
 
 ```
+ASM SELFTEST PASS: selftest words match; affine.asm assembles to 16 words; error cases rejected.
+ASM CHECK PASS: 16 words, 16 addresses, pc_bits=4
 SIMULATION PASS: 24 trials, 0 errors (rounded+saturated Q9.2 model).
+ISS PASS: matched 582 RTL commits across 78 reset(s); op histogram: INPUT=50, ADD=48, ADDI=48, MULI=97, HOLD=339
 TOP-LEVEL SIMULATION PASS: 6 trials, 0 errors.
 verilator: 0 warnings / 0 errors
 new RTL max |error|, in-range outputs    : 0.50 LSB (spec <= 0.5)
 ```
 
+（负向测试的 `ISS ERROR` 属预期，单独记在 `docs/logs/iss_negative_test.txt`，末尾为 `negative-test exit code: 1 (expected 1)`。）
+
 单独运行：
 
 ```powershell
+# assembler: regenerate / check generated ROM + hex
+python tools/asm.py --selftest
+python tools/asm.py prog/affine.asm --sv rtl/prog1.sv --hex prog/affine.hex --check
+
+# simulate the core (24 trials + TRACE), then replay every commit in the ISS
 $src = Get-ChildItem rtl -Filter *.sv | ForEach-Object { $_.FullName }
 iverilog -g2012 -Wall -I rtl -o sim/tb_core.vvp $src tb/tb_picoMIPS.sv
-vvp -n sim/tb_core.vvp
+vvp -n sim/tb_core.vvp > docs/logs/sim_core.log
+python tb/iss.py rtl/prog1.sv docs/logs/sim_core.log --hex prog/affine.hex
+
+# board-level sim, golden model, lint / synthesis
 iverilog -g2012 -Wall -I rtl -o sim/tb_top.vvp $src tb/tb_picoMIPS4test.sv
 vvp -n sim/tb_top.vvp
 python tb/golden_model.py
@@ -202,6 +255,7 @@ python tb/golden_model.py
 | LED 锁存器 | 已消除：Verilator 0 告警，Yosys 0 个 `$_DLATCH_*` |
 | 组合乘法器 | 已消除：Yosys 0 个 `$mul`；ALU 通用门 433→73 |
 | 时钟/复位/IO | 单时钟域 + `ce`、同步复位释放、SW8 同步+去抖（毛刺拒绝实测通过） |
-| 验证资产 | 自检 TB ×2、黄金模型、脚本、日志、报告齐备；可一键复现 |
-| 程序压缩（方案 A） | 17→16 条、5→4 位 PC、ROM 17/32→16/16；TB 原样通过；核心 726→709 cells、顶层 927→910、FF 106→105（顶层 169→168） |
+| 验证资产 | 自检 TB ×2、黄金模型、逐指令 ISS、迷你汇编器、脚本、日志、报告齐备；可一键复现；负向测试证明 ISS 能定位错误 ROM |
+| 程序压缩（方案 A） | 17→16 条、5→4 位 PC、ROM 17/32→16/16；TB 原样通过；方案 A 后核心 709 cells、顶层 910、FF 106→105（顶层 169→168）；最终 707/908 cells |
+| 程序工具链（方案 C） | `prog/affine.asm` 为唯一真源 → `tools/asm.py` 生成并校验 `rtl/prog1.sv` + `prog/affine.hex`；`tb/iss.py` 按生成 ROM 逐条比对 582 次 RTL 提交（0 mismatch），篡改 ROM 负向测试被立即定位；`ADDI = OUT` 约定在 decoder/README 明确并重命名为 `led_we` |
 | 未验证项 | Quartus LE/Fmax/上板、门级/时序仿真（本机无工具，见 §6） |

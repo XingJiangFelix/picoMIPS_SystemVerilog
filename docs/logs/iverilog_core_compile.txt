@@ -1,5 +1,5 @@
 ﻿iverilog.exe : warning: Some design elements have no explicit time unit and/or
-At C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVerilog\sim\run_verification.ps1:46 char:
+At C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVerilog\sim\run_verification.ps1:50 char:
 1
 + & $iverilog -g2012 -Wall -I rtl -o sim/tb_core.vvp $src tb/tb_picoMIP ...
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -11,17 +11,17 @@ At C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVe
        :   -- module alu declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVeri
 log\rtl\alu.sv:13
        :   -- module decoder declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_System
-Verilog\rtl\decoder.sv:9
+Verilog\rtl\decoder.sv:17
        :   -- module mul_unit declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_Syste
 mVerilog\rtl\mul_unit.sv:21
        :   -- module pc declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVeril
 og\rtl\pc.sv:11
        :   -- module picoMIPS declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_Syste
-mVerilog\rtl\picoMIPS.sv:31
+mVerilog\rtl\picoMIPS.sv:35
        :   -- module picoMIPS4test declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_
 SystemVerilog\rtl\picoMIPS4test.sv:26
        :   -- module prog1 declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVe
-rilog\rtl\prog1.sv:36
+rilog\rtl\prog1.sv:15
        :   -- module regs declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVer
 ilog\rtl\regs.sv:11
        :   -- module reset_sync declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_Sys

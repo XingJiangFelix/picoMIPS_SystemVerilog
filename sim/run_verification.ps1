@@ -42,9 +42,37 @@ if (Get-Command yosys -ErrorAction SilentlyContinue) {
     $yosys = $yw
 }
 
+Write-Host "== assembler: self-test + generated artifacts up to date =="
+& $py tools/asm.py --selftest 2>&1 | Out-File (Join-Path $logDir 'asm_selftest.txt') -Encoding utf8
+& $py tools/asm.py prog/affine.asm --sv rtl/prog1.sv --hex prog/affine.hex --check 2>&1 | Out-File (Join-Path $logDir 'asm_check.txt') -Encoding utf8
+
 Write-Host "== core simulation =="
 & $iverilog -g2012 -Wall -I rtl -o sim/tb_core.vvp $src tb/tb_picoMIPS.sv 2>&1 | Out-File (Join-Path $logDir 'iverilog_core_compile.txt') -Encoding utf8
 & $vvp -n sim/tb_core.vvp 2>&1 | Out-File (Join-Path $logDir 'sim_core.log') -Encoding utf8
+
+Write-Host "== ISS: per-instruction trace check against rtl/prog1.sv =="
+& $py tb/iss.py rtl/prog1.sv docs/logs/sim_core.log --hex prog/affine.hex --quiet 2>&1 | Out-File (Join-Path $logDir 'iss_check.txt') -Encoding utf8
+$issOk = ($LASTEXITCODE -eq 0)
+
+Write-Host "== ISS negative test: corrupted ROM must be rejected =="
+$negLog = Join-Path $logDir 'iss_negative_test.txt'
+$badDir = Join-Path $repo 'sim\_neg'
+New-Item -ItemType Directory -Force -Path $badDir | Out-Null
+$svText = Get-Content (Join-Path $repo 'rtl\prog1.sv') -Raw
+# Change OUTPUT_X immediate from 20 (0x14) to 21 (0x15): one-bit ROM corruption.
+$badText = $svText -replace "(I_OUTPUT_X\s*=\s*15'b010_10_10_)00010100", '${1}00010101'
+if ($badText -eq $svText) {
+    'ISS NEGATIVE TEST SETUP FAILED: could not locate I_OUTPUT_X word' | Out-File $negLog -Encoding utf8
+} else {
+    $badSv = Join-Path $badDir 'prog1_bad.sv'
+    Set-Content -Path $badSv -Value $badText -Encoding ascii
+    # Run via cmd so the expected stderr diagnostics go straight into the log
+    # (clean text, no PowerShell NativeCommandError wrapper).
+    cmd /c "`"$py`" tb\iss.py `"$badSv`" docs\logs\sim_core.log --quiet > `"$negLog`" 2>&1"
+    $negExit = $LASTEXITCODE
+    "negative-test exit code: $negExit (expected 1)" | Add-Content $negLog -Encoding utf8
+}
+Remove-Item -Recurse -Force $badDir -ErrorAction SilentlyContinue
 
 Write-Host "== top-level simulation =="
 & $iverilog -g2012 -Wall -I rtl -o sim/tb_top.vvp $src tb/tb_picoMIPS4test.sv 2>&1 | Out-File (Join-Path $logDir 'iverilog_top_compile.txt') -Encoding utf8
@@ -65,8 +93,12 @@ Write-Host "== golden model =="
 & $py tb/golden_model.py 2>&1 | Out-File (Join-Path $logDir 'golden_model.txt') -Encoding utf8
 
 Write-Host "`n== summary =="
+Get-Content (Join-Path $logDir 'asm_selftest.txt') | Select-String 'ASM SELFTEST'
+Get-Content (Join-Path $logDir 'asm_check.txt')    | Select-String 'ASM CHECK'
 Get-Content (Join-Path $logDir 'sim_core.log') | Select-String 'SIMULATION (PASS|FAIL)'
 Get-Content (Join-Path $logDir 'sim_top.log')  | Select-String 'SIMULATION (PASS|FAIL)'
+if ($issOk) { Get-Content (Join-Path $logDir 'iss_check.txt') | Select-String 'ISS PASS' } else { Write-Host 'ISS: FAILED - see docs/logs/iss_check.txt' }
+Get-Content $negLog | Select-String 'ISS ERROR|ISS FAIL|negative-test exit|SETUP FAILED' | Select-Object -First 3
 $lint = Get-Content (Join-Path $logDir 'verilator_lint.txt')
 if (($lint | Select-String 'Warning|Error').Count -eq 0) { Write-Host 'verilator: 0 warnings / 0 errors' } else { Write-Host 'verilator: see docs/logs/verilator_lint.txt' }
 Get-Content (Join-Path $logDir 'golden_model.txt') | Select-String 'new RTL max|new RTL mean|old RTL max|pairs where'

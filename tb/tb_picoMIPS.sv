@@ -35,6 +35,53 @@ module tb_picoMIPS;
     initial clk = 1'b0;
     always #5 clk = ~clk; // 10 ns period
 
+    // ------------------------------------------------------------------
+    // Machine-readable commit trace for tb/iss.py (per-instruction compare)
+    //
+    // At every rising edge where the core commits an instruction, capture the
+    // pre-edge PC/opcode/register-write/LED-write strobes; at the following
+    // falling edge (after state and LED have settled) print one TRACE line.
+    // Reset is reported as TRACE_RESET so the ISS can mirror the register/LED
+    // clear. The trace is purely observational; it does not drive the DUT.
+    //
+    // Format:
+    //   TRACE pc=<0..15> op=<0..7> rd=<0..3> we=<0|1> wdata=<signed> \
+    //         led_we=<0|1> led=<signed> sw8=<0|1> data=<signed raw SW[7:0]>
+    // `data` lets the ISS independently predict INPUT's writeback value;
+    // `sw8` lets it resolve HOLD branch decisions.
+    // ------------------------------------------------------------------
+    logic               tr_reset;
+    logic               tr_valid;
+    logic [3:0]         tr_pc;
+    logic [2:0]         tr_op;
+    logic [1:0]         tr_rd;
+    logic               tr_we;
+    logic signed [10:0] tr_wdata;
+    logic               tr_ledwe;
+    logic               tr_sw8;
+    logic signed [7:0]  tr_data;
+
+    always @(posedge clk) begin
+        tr_reset <= ~reset_n;
+        tr_valid <= reset_n && dut.pc_ce;
+        tr_pc    <= dut.PCout;
+        tr_op    <= dut.opcode;
+        tr_rd    <= dut.rd_no;
+        tr_we    <= dut.reg_we;
+        tr_wdata <= $signed(dut.reg_wdata);
+        tr_ledwe <= dut.led_update;
+        tr_sw8   <= dut.sw8;
+        tr_data  <= $signed(dut.sw_data);
+    end
+
+    always @(negedge clk) begin
+        if (tr_reset)
+            $display("TRACE_RESET");
+        else if (tr_valid)
+            $display("TRACE pc=%0d op=%0d rd=%0d we=%0d wdata=%0d led_we=%0d led=%0d sw8=%0d data=%0d",
+                     tr_pc, tr_op, tr_rd, tr_we, $signed(tr_wdata), tr_ledwe, $signed(LED), tr_sw8, tr_data);
+    end
+
     integer errors = 0;
     integer trials = 0;
 
