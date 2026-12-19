@@ -20,6 +20,8 @@
 > **未改变 / 诚实说明**：Quartus 不在本机，故未重新跑 Quartus 的 126 LE 数字或 Fmax；Yosys 通用门统计见 `VERIFICATION.md`（相对原始 RTL：核心 634→**707**，其中首轮优化后为 726、程序压缩 17→16 条/PC 5→4 位后为 709、写总线门控/`led_we` 命名后为 707；ALU 从 433→73，`$mul` 消失，触发器 37→**105**，无锁存器）。面积已 <1%，本工作优先正确性、时序、可靠性与程序可维护性，而非追求最小门数。
 >
 > **后续工程化（方案 C，已落地）**：程序唯一真源改为 `prog/affine.asm`（符号 label + HOLD 符号目标），由 `tools/asm.py` 生成并校验 `rtl/prog1.sv` 与 `prog/affine.hex`；`tb/iss.py` 解析生成的 ROM 并与 RTL 的每提交 `TRACE` 逐指令比对（PC/opcode/Rd/we/wdata/led_we/LED/sw8/data），负向测试可定位被篡改的 ROM 指令；`ADDI = OUT` 的显示约定写入 README/decoder 注释，decoder 的 `is_addi` 重命名为 `led_we`。HOLD 目标现在是 `WAIT_Y`、`SHOW_X` 这类符号名，不再手写地址数字；PC16 重启指令已由方案 A 的 4 位 PC 回绕消除。详见 `VERIFICATION.md` §2.4–2.6。
+>
+> **流水化改造（最新）**：在保留上述标量核作为参考实现的同时，新增了面向"每拍一个结果"吞吐目标的 5 级流式仿射引擎 `rtl/pipe/picoMIPS_pipe.sv`（输入 x/y 交替、输出 x2/y2 交替、1 result/clock、延迟 5 拍、纯移位加无 `$mul`）。全 65,536 对输入穷举仿真 131,072 个结果 0 错；Yosys 核心 406 cells / 118 FFs，顶层 561 cells / 170 FFs；Verilator 0 warnings。架构、时序表与范围说明见 `PIPELINE.md`。
 
 
 > 审查对象：<https://github.com/XingJiangFelix/picoMIPS_SystemVerilog>（默认分支 `main`，commit `262493c`，2022-05-05，Unlicense）

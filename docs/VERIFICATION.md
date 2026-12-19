@@ -1,6 +1,8 @@
 # 验证报告：优化版 picoMIPS（Q9.2、单时钟 CE、移位加乘法）
 
-> 本文件记录**当前仓库（最终版）优化 RTL** 的实测结果：在首轮优化（Q9.2、单时钟 CE、移位加乘法、去锁存/复位/去抖）之上，程序部分进一步从 17 条压缩为 **16 条、4 位 PC**（§2.4），并补齐了程序工具链与逐指令验证：`prog/affine.asm` → `tools/asm.py` → `rtl/prog1.sv` / `prog/affine.hex`，`tb/iss.py` 按生成 ROM 解码并逐条比对 RTL `TRACE`（§2.5）；`ADDI = OUT` 的约定在 decoder/README 中明确并以 `led_we` 命名（§2.6）。原始 `main` @ `262493c` 的基线验证记录（锁存器、floor 误差、回绕、X 态等）完整归档在 [`verification/original_rtl/`](verification/original_rtl/)，原始审查见 [`REVIEW.md`](REVIEW.md) 与 [`ALT_REVIEW.md`](ALT_REVIEW.md)。
+> 本文件记录**标量 picoMIPS 核（参考/legacy 实现）** 的实测结果。面向"每拍一个结果"的 5 级流式仿射流水线是另一套数据通路，见 [`PIPELINE.md`](PIPELINE.md)；两者共享同一舍入/饱和数学语义，标量核保持原样并作为参考实现继续通过全部回归。
+>
+> 在首轮优化（Q9.2、单时钟 CE、移位加乘法、去锁存/复位/去抖）之上，程序部分进一步从 17 条压缩为 **16 条、4 位 PC**（§2.4），并补齐了程序工具链与逐指令验证：`prog/affine.asm` → `tools/asm.py` → `rtl/prog1.sv` / `prog/affine.hex`，`tb/iss.py` 按生成 ROM 解码并逐条比对 RTL `TRACE`（§2.5）；`ADDI = OUT` 的约定在 decoder/README 中明确并以 `led_we` 命名（§2.6）。原始 `main` @ `262493c` 的基线验证记录（锁存器、floor 误差、回绕、X 态等）完整归档在 [`verification/original_rtl/`](verification/original_rtl/)，原始审查见 [`REVIEW.md`](REVIEW.md) 与 [`ALT_REVIEW.md`](ALT_REVIEW.md)。
 > 所有结果均由本机实际运行开源 EDA 工具得到；原始日志在 [`logs/`](logs/)，一键复现脚本为 [`../sim/run_verification.ps1`](../sim/run_verification.ps1)。**没有运行 Quartus / ModelSim**（本机没有），因此原报告的 126 LE 与 Fmax 未重新测量，见 §6。
 
 ---

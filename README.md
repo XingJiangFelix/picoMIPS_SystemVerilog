@@ -11,6 +11,30 @@ This repository has been **reviewed, hardened and re-verified**. The original co
 
 ---
 
+## NEW: fully pipelined streaming engine — one result per clock
+
+The latest iteration re-architects the datapath as a **5-stage feed-forward pipeline** ([`rtl/pipe/picoMIPS_pipe.sv`](rtl/pipe/picoMIPS_pipe.sv)) that consumes one signed 8-bit input per clock (`x0, y0, x1, y1, ...`) and emits **one signed 8-bit result on every clock** after fill (`x2_0, y2_0, x2_1, y2_1, ...`, `out_sel` = 0 for x2 / 1 for y2):
+
+| Stage | Operation | Registers |
+|---|---|---|
+| S0 capture/align | capture x, pair it with y; convert to signed Q9.2 | `x_hold`, `s0_x_q`, `s0_y_q`, `s0_valid` |
+| S1 terms | `0.75x`, `−0.5x`, `0.5y`, `0.75y` via shifts/adds only (no multiplier) | `s1_*` (4×11 b) |
+| S2 accumulate | `x2_raw = 0.75x + 0.5y + 80`, `y2_raw = −0.5x + 0.75y − 80` | `s2_x2_raw`, `s2_y2_raw` |
+| S3 round/saturate | `(raw + 2) >>> 2`, clamp to int8 | `s3_x2`, `s3_y2` |
+| S4 serialize | emit x2 on one clock, y2 on the next | `out_valid/out_data/out_sel` |
+
+Measured results (Icarus 13.0, exhaustive self-checking TB [`tb/tb_picoMIPS_pipe.sv`](tb/tb_picoMIPS_pipe.sv), logs [`docs/logs/pipe_*`](docs/logs/)):
+
+- **All 65,536 signed (x,y) pairs** streamed as 131,072 input beats → **131,072 results, 0 errors**; every result matches the rounded/saturated golden arithmetic.
+- After the first valid output (sampled cycle 6), `out_valid` stays high for **131,072 consecutive clocks for 131,072 results** → exactly **1 result/clock**, latency **5 clocks** from x0 capture (50 MHz: 100 ns; theoretical 50 M results/s).
+- Verilator `-Wall`: **0 warnings / 0 errors** (core and DE0 wrapper); Yosys: core **406** generic cells / **118** FFs, wrapper **561** cells / **170** FFs, **0 latches, 0 `$mul`**; no Quartus/Fmax run (see limits).
+- DE0 wrapper [`rtl/pipe/picoMIPS_pipe4test.sv`](rtl/pipe/picoMIPS_pipe4test.sv): built-in exhaustive stream source; `LED[7:0]` is a 10 Hz slow monitor of `out_data`, `LED[8]` = `out_sel`, `LED[9]` = valid-seen (actual 1/clock throughput is observed in simulation / with SignalTap on `out_valid/out_data`).
+- Reproduce: `powershell -ExecutionPolicy Bypass -File sim/run_pipe_verification.ps1`.
+
+Full architecture, cycle-by-cycle timing table, exactness argument, synthesis numbers and limitations are in [`docs/PIPELINE.md`](docs/PIPELINE.md). **Scope note:** this is a dedicated streaming datapath for the fixed affine transform, not a general-purpose 5-stage ISA CPU; the scalar picoMIPS core, assembler, ISS and human-handshake demo documented below are retained unchanged as the reference/legacy implementation. A general pipelined CPU (IF/ID/EX/WB with forwarding) would be a different, larger design (see [`docs/PIPELINE.md`](docs/PIPELINE.md) §6–7).
+
+---
+
 ## What changed (review findings → fixes)
 
 | # | Original issue (upstream `main` @ `262493c`) | Fix in this commit |
@@ -50,6 +74,9 @@ rtl/
   tick_gen.sv       50 MHz -> 10 Hz single-cycle tick
   sync_inputs.sv    2-FF synchronizers + SW8 debounce
   reset_sync.sv     async-assert / sync-deassert reset bridge
+rtl/pipe/           NEW: pipelined streaming engine (1 result/clock)
+  picoMIPS_pipe.sv     5-stage feed-forward pipeline core (406 cells / 118 FFs)
+  picoMIPS_pipe4test.sv DE0 wrapper: exhaustive stream source + 10 Hz LED monitor
 tools/
   asm.py               tiny assembler: prog/affine.asm -> rtl/prog1.sv + prog/affine.hex
                        (labels, .word, Q0.7 coefficients; --check, --selftest)
@@ -59,16 +86,19 @@ prog/
 tb/
   tb_picoMIPS.sv       self-checking core testbench (24 trials) + per-commit TRACE for the ISS
   tb_picoMIPS4test.sv  self-checking board-level testbench (6 trials + glitch test)
+  tb_picoMIPS_pipe.sv  NEW: exhaustive streaming TB (65,536 pairs -> 131,072 results, 1/clock)
   golden_model.py      exhaustive 65,536-pair golden model / statistics
   iss.py               instruction-set simulator: decodes rtl/prog1.sv and checks every trace
 sim/
-  run_verification.ps1  one-command reproduction (asm + Icarus + ISS + Verilator + Yosys + Python)
-  yosys_core.ys, yosys_top.ys
+  run_verification.ps1       scalar core: asm + Icarus + ISS + Verilator + Yosys + golden
+  run_pipe_verification.ps1  NEW: pipelined engine: exhaustive sim + Verilator + Yosys
+  yosys_core.ys, yosys_top.ys, yosys_pipe_core.ys, yosys_pipe_top.ys
 docs/
+  PIPELINE.md           NEW: pipelined streaming engine architecture, timing, results, limits
   REVIEW.md             accepted review report + resolution table
   ALT_REVIEW.md         independent second review (historical record)
-  VERIFICATION.md       verification report for the optimized RTL
-  logs/                 raw logs from the latest run
+  VERIFICATION.md       verification report for the optimized scalar RTL
+  logs/                 raw logs (pipe_* for the pipelined engine)
   verification/original_rtl/  baseline evidence for upstream main (old TB, old model, old logs)
 6234Report_xj.pdf   original coursework report (unchanged)
 LICENSE             Unlicense
@@ -178,7 +208,12 @@ No Quartus project is included; create a project with top `picoMIPS4test`, assig
 
 ## Verification
 
-Everything below was actually run with Icarus Verilog 13.0, Verilator 5.050 and Yosys 0.72 (open-source, installed under `../tools/` during this review). Reproduce from the repository root:
+Everything below was actually run with Icarus Verilog 13.0, Verilator 5.050 and Yosys 0.72 (open-source, installed under `../tools/` during this review).
+
+- **Scalar core / assembler / ISS (legacy reference)** — reproduce with `sim/run_verification.ps1` (this section).
+- **Pipelined streaming engine (new)** — reproduce with `sim/run_pipe_verification.ps1`; results are summarized in the top section and in [`docs/PIPELINE.md`](docs/PIPELINE.md).
+
+Reproduce the scalar-core regression from the repository root:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File sim/run_verification.ps1

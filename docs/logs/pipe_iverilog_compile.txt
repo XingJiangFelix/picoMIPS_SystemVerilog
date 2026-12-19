@@ -1,0 +1,15 @@
+﻿iverilog.exe : warning: Some design elements have no explicit time unit and/or
+At C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVerilog\sim\run_pipe_verification.ps1:42 
+char:1
++ & iverilog -g2012 -Wall -I rtl/pipe -o sim/tb_pipe.vvp rtl/pipe/picoM ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: Some d...ime unit and/or:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module picoMIPS_pipe declared here: rtl/pipe/picoMIPS_pipe.sv:44
+rtl/pipe/picoMIPS_pipe.sv:108: sorry: constant selects in always_* processes are not fully supported (the process will 
+be sensitive to all bits in '+s0_x_q[10:0]').
+rtl/pipe/picoMIPS_pipe.sv:109: sorry: constant selects in always_* processes are not fully supported (the process will 
+be sensitive to all bits in '+s0_y_q[10:0]').

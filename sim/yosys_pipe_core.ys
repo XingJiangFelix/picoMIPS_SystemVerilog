@@ -1,0 +1,10 @@
+# Yosys synthesis check: fully pipelined streaming engine core
+# (run from the repository root)
+read_verilog -sv -I rtl/pipe rtl/pipe/picoMIPS_pipe.sv
+hierarchy -check -top picoMIPS_pipe
+proc
+check
+stat
+synth -top picoMIPS_pipe
+check
+stat

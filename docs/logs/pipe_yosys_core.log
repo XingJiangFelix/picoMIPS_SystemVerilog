@@ -1,0 +1,1283 @@
+﻿
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `sim/yosys_pipe_core.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/pipe/picoMIPS_pipe.sv
+Parsing SystemVerilog input from `rtl/pipe/picoMIPS_pipe.sv' to AST representation.
+Generating RTLIL representation for module `\picoMIPS_pipe'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \picoMIPS_pipe
+
+2.2. Analyzing design hierarchy..
+Top module:  \picoMIPS_pipe
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $rtl/pipe/picoMIPS_pipe.sv:208$proc$52 in module picoMIPS_pipe.
+Marked 5 switch rules as full_case in process $rtl/pipe/picoMIPS_pipe.sv:187$proc$26 in module picoMIPS_pipe.
+Marked 1 switch rules as full_case in process $rtl/pipe/picoMIPS_pipe.sv:155$proc$24 in module picoMIPS_pipe.
+Marked 1 switch rules as full_case in process $rtl/pipe/picoMIPS_pipe.sv:123$proc$17 in module picoMIPS_pipe.
+Marked 2 switch rules as full_case in process $rtl/pipe/picoMIPS_pipe.sv:71$proc$4 in module picoMIPS_pipe.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 13 redundant assignments.
+Promoted 16 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~13 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:208$proc$52'.
+     1/5: $0\out_valid[0:0]
+     2/5: $0\y2_hold[7:0]
+     3/5: $0\y2_pending[0:0]
+     4/5: $0\out_sel[0:0]
+     5/5: $0\out_data[7:0]
+Creating decoders for process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+     1/13: $3\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.$result[7:0]$51
+     2/13: $2\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.$result[7:0]$49
+     3/13: $3\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.$result[7:0]$45
+     4/13: $2\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.$result[7:0]$43
+     5/13: $0\s3_y2[7:0]
+     6/13: $0\s3_x2[7:0]
+     7/13: $0\s3_valid[0:0]
+     8/13: $1\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.t[15:0]$39
+     9/13: $1\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.q[10:0]$38
+    10/13: $1\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.$result[7:0]$37
+    11/13: $1\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.t[15:0]$36
+    12/13: $1\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.q[10:0]$35
+    13/13: $1\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.$result[7:0]$34
+Creating decoders for process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:155$proc$24'.
+     1/3: $0\s2_y2_raw[10:0]
+     2/3: $0\s2_x2_raw[10:0]
+     3/3: $0\s2_valid[0:0]
+Creating decoders for process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:150$proc$19'.
+Creating decoders for process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:123$proc$17'.
+     1/5: $0\s1_y075[10:0]
+     2/5: $0\s1_y05[10:0]
+     3/5: $0\s1_xm05[10:0]
+     4/5: $0\s1_x075[10:0]
+     5/5: $0\s1_valid[0:0]
+Creating decoders for process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+Creating decoders for process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:71$proc$4'.
+     1/5: $0\s0_valid[0:0]
+     2/5: $0\s0_y_q[10:0]
+     3/5: $0\s0_x_q[10:0]
+     4/5: $0\x_hold[10:0]
+     5/5: $0\in_phase[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\picoMIPS_pipe.\x2_sum' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:150$proc$19'.
+No latch inferred for signal `\picoMIPS_pipe.\y2_sum' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:150$proc$19'.
+No latch inferred for signal `\picoMIPS_pipe.\x_ext' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+No latch inferred for signal `\picoMIPS_pipe.\y_ext' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+No latch inferred for signal `\picoMIPS_pipe.\x3' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+No latch inferred for signal `\picoMIPS_pipe.\y3' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+No latch inferred for signal `\picoMIPS_pipe.\term_x075' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+No latch inferred for signal `\picoMIPS_pipe.\term_xm05' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+No latch inferred for signal `\picoMIPS_pipe.\term_y05' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+No latch inferred for signal `\picoMIPS_pipe.\term_y075' from process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\picoMIPS_pipe.\out_valid' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:208$proc$52'.
+  created $dff cell `$procdff$215' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\out_data' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:208$proc$52'.
+  created $dff cell `$procdff$216' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\out_sel' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:208$proc$52'.
+  created $dff cell `$procdff$217' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\y2_pending' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:208$proc$52'.
+  created $dff cell `$procdff$218' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\y2_hold' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:208$proc$52'.
+  created $dff cell `$procdff$219' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s3_valid' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$220' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s3_x2' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$221' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s3_y2' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$222' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.$result' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$223' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.q' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$224' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.t' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$225' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.$result' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$226' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.q' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$227' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.t' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+  created $dff cell `$procdff$228' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s2_valid' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:155$proc$24'.
+  created $dff cell `$procdff$229' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s2_x2_raw' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:155$proc$24'.
+  created $dff cell `$procdff$230' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s2_y2_raw' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:155$proc$24'.
+  created $dff cell `$procdff$231' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s1_valid' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:123$proc$17'.
+  created $dff cell `$procdff$232' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s1_x075' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:123$proc$17'.
+  created $dff cell `$procdff$233' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s1_xm05' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:123$proc$17'.
+  created $dff cell `$procdff$234' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s1_y05' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:123$proc$17'.
+  created $dff cell `$procdff$235' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s1_y075' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:123$proc$17'.
+  created $dff cell `$procdff$236' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\in_phase' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:71$proc$4'.
+  created $dff cell `$procdff$237' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\x_hold' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:71$proc$4'.
+  created $dff cell `$procdff$238' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s0_valid' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:71$proc$4'.
+  created $dff cell `$procdff$239' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s0_x_q' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:71$proc$4'.
+  created $dff cell `$procdff$240' with positive edge clock.
+Creating register for signal `\picoMIPS_pipe.\s0_y_q' using process `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:71$proc$4'.
+  created $dff cell `$procdff$241' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:208$proc$52'.
+Removing empty process `picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:208$proc$52'.
+Found and cleaned up 5 empty switches in `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+Removing empty process `picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:187$proc$26'.
+Found and cleaned up 1 empty switch in `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:155$proc$24'.
+Removing empty process `picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:155$proc$24'.
+Removing empty process `picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:150$proc$19'.
+Found and cleaned up 1 empty switch in `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:123$proc$17'.
+Removing empty process `picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:123$proc$17'.
+Removing empty process `picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:107$proc$7'.
+Found and cleaned up 3 empty switches in `\picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:71$proc$4'.
+Removing empty process `picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:71$proc$4'.
+Cleaned up 13 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+<suppressed ~45 debug messages>
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module picoMIPS_pipe...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== picoMIPS_pipe ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      231 wires
+     1454 wire bits
+       42 public wires
+      345 public wire bits
+        7 ports
+       21 port bits
+      104 cells
+        7   $add
+       27   $dff
+        2   $gt
+        1   $logic_and
+        7   $logic_not
+        2   $lt
+       56   $mux
+        1   $neg
+        1   $sub
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \picoMIPS_pipe
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \picoMIPS_pipe
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.4. Executing CHECK pass (checking for obvious problems).
+Checking module picoMIPS_pipe...
+Found and reported 0 problems.
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 18 unused cells and 134 unused wires.
+<suppressed ~23 debug messages>
+
+6.6. Executing OPT pass (performing simple optimizations).
+
+6.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 86 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$70: \y2_pending -> 1'0
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$122.
+    dead port 2/2 on $mux $procmux$116.
+    dead port 1/2 on $mux $procmux$113.
+    dead port 2/2 on $mux $procmux$107.
+    dead port 2/2 on $mux $procmux$101.
+    dead port 1/2 on $mux $procmux$98.
+Removed 6 multiplexer ports.
+<suppressed ~71 debug messages>
+
+6.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS_pipe.
+  Optimizing cells in module \picoMIPS_pipe.
+Performed a total of 1 changes.
+
+6.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 79 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+6.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+6.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS_pipe.
+Performed a total of 0 changes.
+
+6.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 79 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+
+6.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.7. Executing FSM pass (extract and optimize FSM).
+
+6.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+
+6.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 79 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS_pipe.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 79 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$241 ($dff) from module picoMIPS_pipe (D = $procmux$186_Y, Q = \s0_y_q, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$242 ($sdff) from module picoMIPS_pipe (D = { \in_data [7] \in_data 2'00 }, Q = \s0_y_q).
+Adding SRST signal on $procdff$232 ($dff) from module picoMIPS_pipe (D = \s0_valid, Q = \s1_valid, rval = 1'0).
+Adding SRST signal on $procdff$231 ($dff) from module picoMIPS_pipe (D = \y2_sum, Q = \s2_y2_raw, rval = 11'00000000000).
+Adding SRST signal on $procdff$240 ($dff) from module picoMIPS_pipe (D = $procmux$194_Y, Q = \s0_x_q, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$248 ($sdff) from module picoMIPS_pipe (D = \x_hold, Q = \s0_x_q).
+Adding SRST signal on $procdff$239 ($dff) from module picoMIPS_pipe (D = $procmux$176_Y, Q = \s0_valid, rval = 1'0).
+Adding SRST signal on $procdff$238 ($dff) from module picoMIPS_pipe (D = $procmux$202_Y, Q = \x_hold, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$255 ($sdff) from module picoMIPS_pipe (D = { \in_data [7] \in_data 2'00 }, Q = \x_hold).
+Adding SRST signal on $procdff$237 ($dff) from module picoMIPS_pipe (D = $procmux$210_Y, Q = \in_phase, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$261 ($sdff) from module picoMIPS_pipe (D = $procmux$208_Y, Q = \in_phase).
+Adding SRST signal on $procdff$236 ($dff) from module picoMIPS_pipe (D = { \y3 [11] \y3 [11:2] }, Q = \s1_y075, rval = 11'00000000000).
+Adding SRST signal on $procdff$235 ($dff) from module picoMIPS_pipe (D = { \s0_y_q [10] \s0_y_q [10:1] }, Q = \s1_y05, rval = 11'00000000000).
+Adding SRST signal on $procdff$230 ($dff) from module picoMIPS_pipe (D = \x2_sum, Q = \s2_x2_raw, rval = 11'00000000000).
+Adding SRST signal on $procdff$229 ($dff) from module picoMIPS_pipe (D = \s1_valid, Q = \s2_valid, rval = 1'0).
+Adding SRST signal on $procdff$215 ($dff) from module picoMIPS_pipe (D = $procmux$59_Y, Q = \out_valid, rval = 1'0).
+Adding SRST signal on $procdff$234 ($dff) from module picoMIPS_pipe (D = \term_xm05, Q = \s1_xm05, rval = 11'00000000000).
+Adding SRST signal on $procdff$233 ($dff) from module picoMIPS_pipe (D = { \x3 [11] \x3 [11:2] }, Q = \s1_x075, rval = 11'00000000000).
+Adding SRST signal on $procdff$216 ($dff) from module picoMIPS_pipe (D = $procmux$89_Y, Q = \out_data, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$270 ($sdff) from module picoMIPS_pipe (D = $procmux$89_Y, Q = \out_data).
+Adding SRST signal on $procdff$217 ($dff) from module picoMIPS_pipe (D = $procmux$78_Y, Q = \out_sel, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$274 ($sdff) from module picoMIPS_pipe (D = 1'1, Q = \out_sel).
+Adding SRST signal on $procdff$218 ($dff) from module picoMIPS_pipe (D = $procmux$73_Y, Q = \y2_pending, rval = 1'0).
+Adding SRST signal on $procdff$219 ($dff) from module picoMIPS_pipe (D = $procmux$65_Y, Q = \y2_hold, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$281 ($sdff) from module picoMIPS_pipe (D = \s3_y2, Q = \y2_hold).
+Adding SRST signal on $procdff$220 ($dff) from module picoMIPS_pipe (D = \s2_valid, Q = \s3_valid, rval = 1'0).
+Adding SRST signal on $procdff$222 ($dff) from module picoMIPS_pipe (D = $2\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.$result[7:0]$49 [6:0], Q = \s3_y2 [6:0], rval = 7'0000000).
+Adding SRST signal on $procdff$222 ($dff) from module picoMIPS_pipe (D = $3\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.$result[7:0]$51 [7], Q = \s3_y2 [7], rval = 1'0).
+Adding SRST signal on $procdff$221 ($dff) from module picoMIPS_pipe (D = $2\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.$result[7:0]$43 [6:0], Q = \s3_x2 [6:0], rval = 7'0000000).
+Adding SRST signal on $procdff$221 ($dff) from module picoMIPS_pipe (D = $3\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.$result[7:0]$45 [7], Q = \s3_x2 [7], rval = 1'0).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$256 ($sdffe) from module picoMIPS_pipe.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$256 ($sdffe) from module picoMIPS_pipe.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$243 ($sdffe) from module picoMIPS_pipe.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$243 ($sdffe) from module picoMIPS_pipe.
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 32 unused cells and 32 unused wires.
+<suppressed ~33 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+<suppressed ~1 debug messages>
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS_pipe.
+Performed a total of 0 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 61 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 58 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$264 ($sdff) from module picoMIPS_pipe.
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$249 ($sdffe) from module picoMIPS_pipe.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$249 ($sdffe) from module picoMIPS_pipe.
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+6.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS_pipe.
+Performed a total of 0 changes.
+
+6.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 58 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+
+6.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 11) from FF cell picoMIPS_pipe.$auto$ff.cc:337:slice$263 ($sdff).
+Removed top 1 bits (of 12) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:110$add$9 ($add).
+Removed top 1 bits (of 11) from FF cell picoMIPS_pipe.$auto$ff.cc:337:slice$269 ($sdff).
+Removed top 1 bits (of 12) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:111$add$11 ($add).
+Removed top 2 bits (of 12) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:115$neg$14 ($neg).
+Removed top 1 bits (of 12) from port Y of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:115$neg$14 ($neg).
+Removed top 1 bits (of 11) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:151$add$20 ($add).
+Removed top 3 bits (of 11) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:151$add$21 ($add).
+Removed top 1 bits (of 11) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:152$add$22 ($add).
+Removed top 3 bits (of 11) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:152$sub$23 ($sub).
+Removed top 1 bits (of 9) from FF cell picoMIPS_pipe.$auto$ff.cc:337:slice$296 ($sdffe).
+Removed top 1 bits (of 9) from FF cell picoMIPS_pipe.$auto$ff.cc:337:slice$297 ($sdffe).
+Removed top 1 bits (of 9) from FF cell picoMIPS_pipe.$auto$ff.cc:337:slice$298 ($sdffe).
+Removed top 2 bits (of 10) from FF cell picoMIPS_pipe.$auto$ff.cc:337:slice$299 ($sdff).
+Converting cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:174$add$40 ($add) from unsigned to signed.
+Removed top 5 bits (of 16) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:174$add$40 ($add).
+Removed top 13 bits (of 16) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:174$add$40 ($add).
+Removed top 4 bits (of 16) from port Y of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:174$add$40 ($add).
+Removed top 6 bits (of 16) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:175$gt$42 ($gt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:175$gt$42 ($gt).
+Removed top 6 bits (of 16) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:177$lt$44 ($lt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:177$lt$44 ($lt).
+Converting cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:174$add$46 ($add) from unsigned to signed.
+Removed top 5 bits (of 16) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:174$add$46 ($add).
+Removed top 13 bits (of 16) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:174$add$46 ($add).
+Removed top 4 bits (of 16) from port Y of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:174$add$46 ($add).
+Removed top 6 bits (of 16) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:175$gt$48 ($gt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:175$gt$48 ($gt).
+Removed top 6 bits (of 16) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:177$lt$50 ($lt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:177$lt$50 ($lt).
+Removed top 1 bits (of 8) from mux cell picoMIPS_pipe.$procmux$104 ($mux).
+Removed top 1 bits (of 8) from mux cell picoMIPS_pipe.$procmux$119 ($mux).
+Removed top 1 bits (of 11) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:110$add$9 ($add).
+Removed top 1 bits (of 12) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:110$add$9 ($add).
+Removed top 1 bits (of 11) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:111$add$11 ($add).
+Removed top 1 bits (of 12) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:111$add$11 ($add).
+Removed top 1 bits (of 10) from port A of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:115$neg$14 ($neg).
+Removed top 2 bits (of 11) from port B of cell picoMIPS_pipe.$rtl/pipe/picoMIPS_pipe.sv:151$add$20 ($add).
+Removed top 1 bits (of 8) from wire picoMIPS_pipe.$2\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:195$2.$result[7:0]$49.
+Removed top 1 bits (of 8) from wire picoMIPS_pipe.$2\q_to_out$func$rtl/pipe/picoMIPS_pipe.sv:194$1.$result[7:0]$43.
+
+6.10. Executing PEEPOPT pass (run peephole optimizers).
+
+6.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module picoMIPS_pipe:
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:174$add$46 ($add).
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:174$add$40 ($add).
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:152$sub$23 ($sub).
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:152$add$22 ($add).
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:151$add$21 ($add).
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:151$add$20 ($add).
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:115$neg$14 ($neg).
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:111$add$11 ($add).
+  creating $macc model for $rtl/pipe/picoMIPS_pipe.sv:110$add$9 ($add).
+  merging $macc model for $rtl/pipe/picoMIPS_pipe.sv:151$add$20 into $rtl/pipe/picoMIPS_pipe.sv:151$add$21.
+  merging $macc model for $rtl/pipe/picoMIPS_pipe.sv:152$add$22 into $rtl/pipe/picoMIPS_pipe.sv:152$sub$23.
+  creating $alu model for $macc $rtl/pipe/picoMIPS_pipe.sv:111$add$11.
+  creating $alu model for $macc $rtl/pipe/picoMIPS_pipe.sv:110$add$9.
+  creating $alu model for $macc $rtl/pipe/picoMIPS_pipe.sv:174$add$40.
+  creating $alu model for $macc $rtl/pipe/picoMIPS_pipe.sv:174$add$46.
+  creating $macc cell for $rtl/pipe/picoMIPS_pipe.sv:152$sub$23: $auto$alumacc.cc:427:replace_macc$302
+  creating $macc cell for $rtl/pipe/picoMIPS_pipe.sv:151$add$21: $auto$alumacc.cc:427:replace_macc$303
+  creating $macc cell for $rtl/pipe/picoMIPS_pipe.sv:115$neg$14: $auto$alumacc.cc:427:replace_macc$304
+  creating $alu model for $rtl/pipe/picoMIPS_pipe.sv:177$lt$50 ($lt): new $alu
+  creating $alu model for $rtl/pipe/picoMIPS_pipe.sv:175$gt$48 ($gt): new $alu
+  creating $alu model for $rtl/pipe/picoMIPS_pipe.sv:177$lt$44 ($lt): new $alu
+  creating $alu model for $rtl/pipe/picoMIPS_pipe.sv:175$gt$42 ($gt): new $alu
+  creating $alu cell for $rtl/pipe/picoMIPS_pipe.sv:175$gt$42: $auto$alumacc.cc:578:replace_alu$309
+  creating $alu cell for $rtl/pipe/picoMIPS_pipe.sv:177$lt$44: $auto$alumacc.cc:578:replace_alu$322
+  creating $alu cell for $rtl/pipe/picoMIPS_pipe.sv:175$gt$48: $auto$alumacc.cc:578:replace_alu$329
+  creating $alu cell for $rtl/pipe/picoMIPS_pipe.sv:177$lt$50: $auto$alumacc.cc:578:replace_alu$342
+  creating $alu cell for $rtl/pipe/picoMIPS_pipe.sv:174$add$46: $auto$alumacc.cc:578:replace_alu$349
+  creating $alu cell for $rtl/pipe/picoMIPS_pipe.sv:174$add$40: $auto$alumacc.cc:578:replace_alu$352
+  creating $alu cell for $rtl/pipe/picoMIPS_pipe.sv:110$add$9: $auto$alumacc.cc:578:replace_alu$355
+  creating $alu cell for $rtl/pipe/picoMIPS_pipe.sv:111$add$11: $auto$alumacc.cc:578:replace_alu$358
+  created 8 $alu and 3 $macc cells.
+
+6.13. Executing SHARE pass (SAT-based resource sharing).
+
+6.14. Executing OPT pass (performing simple optimizations).
+
+6.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+<suppressed ~2 debug messages>
+
+6.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 72 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS_pipe.
+Performed a total of 0 changes.
+
+6.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 72 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 2 unused cells and 6 unused wires.
+<suppressed ~3 debug messages>
+
+6.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~20 debug messages>
+
+6.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS_pipe.
+Performed a total of 0 changes.
+
+6.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 70 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+
+6.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.15. Executing MEMORY pass.
+
+6.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+
+6.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+
+6.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+
+6.17. Executing OPT pass (performing simple optimizations).
+
+6.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+<suppressed ~12 debug messages>
+
+6.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 80 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 79 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+6.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 14 unused cells and 19 unused wires.
+<suppressed ~15 debug messages>
+
+6.17.5. Finished fast OPT passes.
+
+6.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 65 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+6.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS_pipe.
+Performed a total of 0 changes.
+
+6.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 65 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.19.6. Executing OPT_SHARE pass.
+
+6.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+
+6.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+6.20. Executing TECHMAP pass (map to technology primitives).
+
+6.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.20.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \s1_xm05 (11 bits, signed)
+  add \s1_y075 [9:0] (10 bits, signed)
+  add 11'11110110000 (11 bits, unsigned)
+  add \s1_x075 [9:0] (10 bits, signed)
+  add { \s1_y05 [8:1] 1'0 } (9 bits, signed)
+  add 11'00001010000 (11 bits, unsigned)
+Using extmapper simplemap for cells of type $sdff.
+  sub { \s0_x_q [9:2] 1'0 } (9 bits, signed)
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$a187183e14213906248dd2c67fa1640ea1a8d288\_90_alu for cells of type $alu.
+Using template $paramod$c6d197d8767d5e7f567fab59c9b3b537bafbfd3f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$af987c41eb15cea3e227fb6b88cf36e74f01ad31\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$0210e37e25203e3003bd08e0a9a497c3bbf53a8a\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod$ec32b97001540459632a2df9accd677d3703ea0f\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+No more expansions possible.
+<suppressed ~1115 debug messages>
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+<suppressed ~803 debug messages>
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 674 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 640 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 636 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 634 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+<suppressed ~120 debug messages>
+Removed a total of 40 cells.
+
+6.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$459 ($_SDFF_PN0_) from module picoMIPS_pipe.
+
+6.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 90 unused cells and 625 unused wires.
+<suppressed ~91 debug messages>
+
+6.21.5. Rerunning OPT passes. (Removed registers in this run.)
+
+6.21.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+<suppressed ~9 debug messages>
+
+6.21.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 534 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 533 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 532 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 531 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 530 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Computing hashes of 529 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+6.21.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 1 unused cells and 5 unused wires.
+<suppressed ~2 debug messages>
+
+6.21.10. Finished fast OPT passes.
+
+6.22. Executing ABC pass (technology mapping using ABC).
+
+6.22.1. Summary of detected clock domains:
+  2 cells in clk=\clk, en=\y2_pending, arst={ }, srst=$auto$simple.cc:254:combine_resets$277
+  2 cells in clk=\clk, en={ }, arst={ }, srst=!$auto$simple.cc:254:combine_resets$253
+  2 cells in clk=\clk, en=\in_valid, arst={ }, srst=!\reset_n
+  9 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$294
+  10 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$288
+  15 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$272, arst={ }, srst=!\reset_n
+  8 cells in clk=\clk, en=$procmux$60_CMP, arst={ }, srst=!\reset_n
+  9 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$259, arst={ }, srst=!\reset_n
+  51 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$244, arst={ }, srst=!\reset_n
+  420 cells in clk=\clk, en={ }, arst={ }, srst=!\reset_n
+
+6.22.2. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \y2_pending, synchronously reset by $auto$simple.cc:254:combine_resets$277
+
+6.22.2.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.2.2. Re-integrating ABC results.
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+6.22.3. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by !$auto$simple.cc:254:combine_resets$253
+
+6.22.3.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+6.22.4. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \in_valid, synchronously reset by !\reset_n
+
+6.22.4.1. Executed ABC.
+Extracted 1 gates and 2 wires to a netlist network with 1 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        1
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+6.22.5. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$294
+
+6.22.5.1. Executed ABC.
+Extracted 8 gates and 14 wires to a netlist network with 5 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        6
+ABC RESULTS:           input signals:        5
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+6.22.6. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$288
+
+6.22.6.1. Executed ABC.
+Extracted 9 gates and 15 wires to a netlist network with 5 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.6.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        6
+ABC RESULTS:           input signals:        5
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+6.22.7. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$272, synchronously reset by !\reset_n
+
+6.22.7.1. Executed ABC.
+Extracted 7 gates and 22 wires to a netlist network with 15 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.7.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        7
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       15
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+6.22.8. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $procmux$60_CMP, synchronously reset by !\reset_n
+
+6.22.8.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.9. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$259, synchronously reset by !\reset_n
+
+6.22.9.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+6.22.10. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$244, synchronously reset by !\reset_n
+
+6.22.10.1. Executed ABC.
+Extracted 35 gates and 53 wires to a netlist network with 18 inputs and 35 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.10.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       15
+ABC RESULTS:               NOT cells:        8
+ABC RESULTS:               XOR cells:       12
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       18
+ABC RESULTS:          output signals:       35
+Removing temp directory.
+
+6.22.11. Extracting gate netlist of module `\picoMIPS_pipe' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by !\reset_n
+
+6.22.11.1. Executed ABC.
+Extracted 347 gates and 447 wires to a netlist network with 98 inputs and 69 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       48
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:               MUX cells:        4
+ABC RESULTS:              NAND cells:       54
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:                OR cells:       36
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:              XNOR cells:       26
+ABC RESULTS:               XOR cells:       54
+ABC RESULTS:        internal signals:      280
+ABC RESULTS:           input signals:       98
+ABC RESULTS:          output signals:       69
+Removing temp directory.
+Removing global temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS_pipe.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS_pipe'.
+Computing hashes of 406 cells of `\picoMIPS_pipe'.
+Finding duplicate cells in `\picoMIPS_pipe'.
+Removed a total of 0 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS_pipe..
+Removed 0 unused cells and 391 unused wires.
+<suppressed ~1 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `picoMIPS_pipe'. Setting top module to picoMIPS_pipe.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \picoMIPS_pipe
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \picoMIPS_pipe
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== picoMIPS_pipe ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      237 wires
+      578 wire bits
+       36 public wires
+      275 public wire bits
+        7 ports
+       21 port bits
+      406 cells
+        5   $_ANDNOT_
+       67   $_AND_
+       11   $_MUX_
+       57   $_NAND_
+        4   $_NOR_
+       10   $_NOT_
+        3   $_ORNOT_
+       39   $_OR_
+       41   $_SDFFE_PN0P_
+        1   $_SDFFE_PP0P_
+       74   $_SDFF_PN0_
+        2   $_SDFF_PP0_
+       26   $_XNOR_
+       66   $_XOR_
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module picoMIPS_pipe...
+Found and reported 0 problems.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module picoMIPS_pipe...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== picoMIPS_pipe ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      237 wires
+      578 wire bits
+       36 public wires
+      275 public wire bits
+        7 ports
+       21 port bits
+      406 cells
+        5   $_ANDNOT_
+       67   $_AND_
+       11   $_MUX_
+       57   $_NAND_
+        4   $_NOR_
+       10   $_NOT_
+        3   $_ORNOT_
+       39   $_OR_
+       41   $_SDFFE_PN0P_
+        1   $_SDFFE_PP0P_
+       74   $_SDFF_PN0_
+        2   $_SDFF_PP0_
+       26   $_XNOR_
+       66   $_XOR_
+
+End of script. Logfile hash: 36b6027f90, time: 0.45s, user: 0.45s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 77% 1x abc (0 sec), 5% 1x techmap (0 sec), ...

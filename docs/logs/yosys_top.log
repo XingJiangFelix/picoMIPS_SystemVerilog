@@ -4385,6 +4385,6 @@ Found and reported 0 problems.
         1   picoMIPS
         1   reset_sync
 
-End of script. Logfile hash: 474bacceb9, time: 1.07s, user: 1.07s, system: 0.00s
+End of script. Logfile hash: 474bacceb9, time: 1.06s, user: 1.06s, system: 0.00s
 Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
 Time spent: 77% 1x abc (0 sec), 5% 1x techmap (0 sec), ...
