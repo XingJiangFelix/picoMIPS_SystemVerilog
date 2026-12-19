@@ -1,6 +1,6 @@
 # picoMIPS_SystemVerilog 独立评审：正确性风险与可优化点（历史记录）
 
-> **归档说明**：本文是优化前对 upstream `main` @ `262493c` 的独立评审记录，作为验证/审查档案保留；文中的旧文件路径与行号均指优化前的 RTL，旧文件可从提交 `262493c` 查看。所有改进落地情况见 [`REVIEW.md`](REVIEW.md) 顶部对照表，新的验证结果见 [`VERIFICATION.md`](VERIFICATION.md)。
+> **归档说明**：本文是优化前对 upstream `main` @ `262493c` 的独立评审记录，作为验证/审查档案保留；文中的旧文件路径与行号均指优化前的 RTL，旧文件可从提交 `262493c` 查看。所有改进落地情况见 [`REVIEW.md`](REVIEW.md) 顶部对照表；当前工作树（五级流水 CPU）的验证结果见 [`CPU5.md`](CPU5.md)，早期标量/流式实现及对应文档仅存于 git 历史。
 
 
 > **评审对象**：`picoMIPS_SystemVerilog/`（从 https://github.com/XingJiangFelix/picoMIPS_SystemVerilog 下载的 ELEC6234 课程设计；`picoMIPS.zip` 与目录内容一致）。  

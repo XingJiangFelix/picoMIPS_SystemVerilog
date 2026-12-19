@@ -8,8 +8,6 @@
 obj_dir/
 __pycache__/
 *.pyc
-sim/tb_core.vvp
-sim/tb_top.vvp
 
 # Editor / OS noise
 .DS_Store

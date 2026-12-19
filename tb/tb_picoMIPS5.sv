@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------------
 // tb_picoMIPS5.sv -- self-checking testbench for the 5-stage pipelined
-//                    general-purpose picoMIPS CPU (rtl/cpu5/picoMIPS5.sv)
+//                    general-purpose picoMIPS CPU (rtl/picoMIPS5.sv)
 //
 // Tests:
 //   A. Human demo program (the existing 16-instruction ROM loaded from
@@ -537,7 +537,7 @@ module tb_picoMIPS5;
 
         $display("======================================================================");
         $display("picoMIPS5 testbench: 5-stage general-purpose pipeline");
-        $display("  ISA: INPUT/ADD/ADDI/MULI/HOLD (same encoding as scalar core)");
+        $display("  ISA: INPUT/ADD/ADDI/MULI/HOLD (same encoding as earlier picoMIPS designs)");
         $display("======================================================================");
 
         // ---------- A. existing human demo program ----------

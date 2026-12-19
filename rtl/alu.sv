@@ -2,8 +2,8 @@
 // alu.sv -- saturating adder for the Q9.2 datapath
 //
 // ADD / ADDI are the only operations that use this unit. MULI is handled by
-// mul_unit.sv (iterative shift-add multiplier), so there is no combinational
-// multiplier on the single-cycle path.
+// the two-stage shift-add multiplier in picoMIPS5.sv (EX partial sums, MEM
+// final add/round), so there is no combinational multiplier on this path.
 //
 // The sum is computed with one extra bit and clamped to the signed W-bit
 // range instead of wrapping around (the old 8-bit ALU silently wrapped).

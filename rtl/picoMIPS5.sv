@@ -3,7 +3,7 @@
 //                 IF -> ID -> EX -> MEM -> WB
 //
 // * Same ISA, instruction encoding, rounded/saturated Q9.2 datapath and
-//   LED/ADDI=OUT convention as the scalar picoMIPS core (rtl/picoMIPS.sv).
+//   LED/ADDI=OUT convention as the earlier picoMIPS designs.
 //   All five opcodes INPUT/ADD/ADDI/MULI/HOLD are supported:
 //     - HOLD is resolved in ID as a conditional branch: while a==sw8 it
 //       redirects PC to target (self-target = hold, polling every 2 clocks);
@@ -36,7 +36,7 @@ module picoMIPS5 #(
 ) (
     input  logic                 clk,
     input  logic                 reset_n,     // synchronous active-low reset
-    // --- conditioned external inputs (same as scalar core) ---
+    // --- conditioned external inputs (synchronized / debounced by the top) ---
     input  logic                 sw8,         // debounced handshake SW[8]
     input  logic [7:0]           sw_data,     // synchronized SW[7:0]
     // --- instruction fetch interface ---

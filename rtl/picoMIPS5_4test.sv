@@ -1,7 +1,7 @@
 //-----------------------------------------------------------------------------
 // picoMIPS5_4test.sv -- DE0 top wrapper for the 5-stage pipelined picoMIPS CPU
 //
-// Same board interface and switch semantics as the scalar picoMIPS4test:
+// Same board interface and switch semantics as the original DE0 demo:
 //   SW[9]   -> SW_RESET_N  : reset, active low, synchronized release
 //   SW[8]   -> SW_HANDSHAKE: debounced handshake (HOLD polarity compare)
 //   SW[7:0] -> SW_DATA     : synchronized signed data switches

@@ -1,6 +1,6 @@
 ﻿======================================================================
 picoMIPS5 testbench: 5-stage general-purpose pipeline
-  ISA: INPUT/ADD/ADDI/MULI/HOLD (same encoding as scalar core)
+  ISA: INPUT/ADD/ADDI/MULI/HOLD (same encoding as earlier picoMIPS designs)
 ======================================================================
 --- A. human demo program (prog/affine.hex, 16 instructions) ---
 HUMAN TRIAL: x1=40 y1=40 expect x2=70 y2=-10                             

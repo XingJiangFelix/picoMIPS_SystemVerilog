@@ -1,9 +1,9 @@
 # 通用指令集 CPU 的五级流水化：`picoMIPS5`
 
-> 源码：[`rtl/cpu5/picoMIPS5.sv`](../rtl/cpu5/picoMIPS5.sv)（核心）、[`rtl/cpu5/picoMIPS5_4test.sv`](../rtl/cpu5/picoMIPS5_4test.sv)（DE0 顶层）
+> 源码：[`rtl/picoMIPS5.sv`](../rtl/picoMIPS5.sv)（核心）、[`rtl/picoMIPS5_4test.sv`](../rtl/picoMIPS5_4test.sv)（DE0 顶层）；共享模块：[`rtl/opcodes.sv`](../rtl/opcodes.sv)、[`rtl/alu.sv`](../rtl/alu.sv)、[`rtl/decoder.sv`](../rtl/decoder.sv)、[`rtl/prog1.sv`](../rtl/prog1.sv)（由 `prog/affine.asm` 生成）、[`rtl/reset_sync.sv`](../rtl/reset_sync.sv)、[`rtl/sync_inputs.sv`](../rtl/sync_inputs.sv)。
 > 自检 TB：[`tb/tb_picoMIPS5.sv`](../tb/tb_picoMIPS5.sv)
 > 复现脚本：[`sim/run_cpu5_verification.ps1`](../sim/run_cpu5_verification.ps1)；日志：[`docs/logs/cpu5_*`](logs/)
-> 相关设计：[`PIPELINE.md`](PIPELINE.md)（面向"每拍一个结果"的专用流式引擎）；[`VERIFICATION.md`](VERIFICATION.md)（原标量核/legacy）。
+> **目录说明**：`rtl/` 现在只包含这一套五级流水 CPU 实现（原标量核与流式引擎 `pipe/` 已从工作树移除，仅保留在 git 历史中，见 commit `dfbc700`…`f13cc24`）。
 
 本文件记录按 **IF / ID / EX / MEM / WB 五级流水线 + 数据转发 + 冒险停顿 + 每拍可发起新乘法（II=1）** 实现的通用指令集 CPU。它保留原 picoMIPS 的全部 5 条指令（`INPUT/ADD/ADDI/MULI/HOLD`）、15 位编码、Q9.2 舍入/饱和数学和 `ADDI = OUT` 约定；现有 16 条人工演示程序（`prog/affine.asm` → `rtl/prog1.sv`）原样即可运行，并额外通过吞吐基准与定向冒险程序验证。
 
@@ -88,7 +88,7 @@ product = a*coeff = sum_{i=0..6} b_i*(a<<i) - b_7*(a<<7)      (19-bit signed)
 
 ## 2. DE0 顶层与使用
 
-[`rtl/cpu5/picoMIPS5_4test.sv`](../rtl/cpu5/picoMIPS5_4test.sv) 与原 `picoMIPS4test` 使用相同的开关语义与接线：
+[`rtl/picoMIPS5_4test.sv`](../rtl/picoMIPS5_4test.sv) 沿用原 DE0 演示的开关语义与接线：
 
 | DE0 资源 | 顶层端口 | 功能 |
 |---|---|---|
@@ -153,17 +153,17 @@ PICO-MIPS5 SIMULATION PASS: all human-program trials and directed pipeline tests
 
 ### 3.4 综合（Yosys 0.72，通用门；非 Quartus）
 
-| 指标 | 标量核 `picoMIPS` | 流式引擎 `picoMIPS_pipe` | **五级流水核 `picoMIPS5`** | **DE0 顶层 `picoMIPS5_4test`** |
-|---|---:|---:|---:|---:|
-| 通用门 cell 总数 | 707 | 406 | **1147** | **1308** |
-| 触发器总数 | 105 | 118 | **179** | **219** |
-| `$mul` | 0 | 0 | **0** | 0 |
-| `$_DLATCH_*` | 0 | 0 | **0** | 0 |
-| `check` 问题 | 0 | 0 | **0** | **0** |
+| 指标 | **五级流水核 `picoMIPS5`** | **DE0 顶层 `picoMIPS5_4test`** |
+|---|---:|---:|
+| 通用门 cell 总数 | **1147** | **1308** |
+| 触发器总数 | **179** | **219** |
+| `$mul` | **0** | 0 |
+| `$_DLATCH_*` | **0** | 0 |
+| `check` 问题 | **0** | **0** |
 
-- 五级核的 179 个触发器主要来自：IF/ID、ID/EX、EX/MEM、MEM/WB 四组流水寄存器（含 19 位乘法部分和）、寄存器堆 4×11、LED 8、PC 4、旁路/控制等。相比标量核多出的触发器是流水化与两级乘法器的固有代价；相比标量核，关键路径被切短（EX 只有 ALU/移位加部分和；MEM 只做一次 19 位加、舍入与饱和）。
+- 五级核的 179 个触发器主要来自：IF/ID、ID/EX、EX/MEM、MEM/WB 四组流水寄存器（含 19 位乘法部分和）、寄存器堆 4×11、LED 8、PC 4、旁路/控制等。相比早期标量核（707 cells / 105 FFs，历史实现已不在 `rtl/`）多出的触发器是流水化与两级乘法器的固有代价；关键路径被切短（EX 只有 ALU/移位加部分和；MEM 只做一次 19 位加、舍入与饱和）。
 - 顶层 219 = 核 179 + `sync_inputs` 38 + `reset_sync` 2。
-- 通用门数比标量核/流式核高，主要来自转发多路器、流水寄存器与两级乘法部分和逻辑；这是"可编程 + 五级流水 + II=1 乘法"的合理代价。**这些不是 Quartus LE/Fmax**；本机无 Quartus，未测时序收敛和上板（见 §4）。
+- 通用门数比早期标量核/流式核（707 / 406 cells，均为历史对照）高，主要来自转发多路器、流水寄存器与两级乘法部分和逻辑；这是"可编程 + 五级流水 + II=1 乘法"的合理代价。**这些不是 Quartus LE/Fmax**；本机无 Quartus，未测时序收敛和上板（见 §4）。
 
 ---
 
@@ -173,7 +173,7 @@ PICO-MIPS5 SIMULATION PASS: all human-program trials and directed pipeline tests
 2. **未对任意程序做穷举/形式验证**：TB 覆盖了现有 16 条人工程序 6 个向量、吞吐基准、RAW 冒险链、依赖 MULI 链、WB→ID bypass、非 self HOLD 分支；没有对"任意指令序列"做随机差分/形式证明。已知冒险与转发路径均有定向测试，但未使用 SVA/形式工具。
 3. **HOLD 在 ID 解决的开销**：taken HOLD（含 self-poll）会冲刷取指并注入气泡，自保持每 2 拍重新判定一次；非 taken HOLD 也作为 no-op 注入 1 个气泡（不进入 EX）。对人手拨码演示无影响；若程序频繁使用 taken HOLD 作为分支，吞吐会下降，可改为在 ID 保持 HOLD 指令并每拍轮询以省去取指气泡。
 4. **仅支持现有 5 条指令/无中断异常/无 cache**：这是 picoMIPS 课程 ISA 的流水实现，不是带 CSR、异常、分支预测的通用 RISC。`Psize` 默认 4（16 条 ROM），可通过参数扩展，但 HOLD target 字段为 5 位（最多 32 条）；超过 16 条时需改 `prog1`/ROM 与 `Psize`。
-5. **DE0 顶层只做 lint + 综合**：未单独写 `picoMIPS5_4test` 的板级 TB；其组成（`reset_sync`、`sync_inputs`、核心、`prog1`）均已分别验证/回归。人工程序 TB 直接驱动已调理的 `sw8/sw_data`，与标量核 TB 同口径。
+5. **DE0 顶层只做 lint + 综合**：未单独写 `picoMIPS5_4test` 的板级 TB；其组成（`reset_sync`、`sync_inputs`、核心、`prog1`）均已分别验证/综合。人工程序 TB 直接驱动已调理的 `sw8/sw_data`，与之前板级 TB 的输入调理口径一致。
 6. **MULI→消费者恰为 1 个停顿**：这是"两级流水乘法器 + 五级顺序流水线"的直接结果；如果希望连依赖链也零停顿，需要把乘积做成单周期组合逻辑（无法同时保持两级流水/较短路径）或增加结果旁路/乱序发射，代价更高。连续独立乘法与间隔 ≥2 的消费者均无停顿。
 7. **`INPUT` 在 ID 拍采样 `sw_data`**：与标量核在 INPUT 提交拍采样的时序不同；对已同步并保持稳定的拨码数据无影响。若外设数据每拍变化，需按 ID 采样时刻对齐。
 
@@ -183,12 +183,17 @@ PICO-MIPS5 SIMULATION PASS: all human-program trials and directed pipeline tests
 
 | 路径 | 说明 |
 |---|---|
-| [`rtl/cpu5/picoMIPS5.sv`](../rtl/cpu5/picoMIPS5.sv) | 五级流水通用 CPU 核（179 FFs / 1147 generic cells） |
-| [`rtl/cpu5/picoMIPS5_4test.sv`](../rtl/cpu5/picoMIPS5_4test.sv) | DE0 顶层：reset_sync + sync_inputs + prog1 ROM + 核心 |
-| [`tb/tb_picoMIPS5.sv`](../tb/tb_picoMIPS5.sv) | 人工程序 6 向量 + 基准/冒险/依赖链/bypass/HOLD 分支测试 |
-| [`sim/run_cpu5_verification.ps1`](../sim/run_cpu5_verification.ps1) | 一键复现 TB + lint + 综合 |
+| [`rtl/picoMIPS5.sv`](../rtl/picoMIPS5.sv) | 五级流水通用 CPU 核（179 FFs / 1147 generic cells） |
+| [`rtl/picoMIPS5_4test.sv`](../rtl/picoMIPS5_4test.sv) | DE0 顶层：reset_sync + sync_inputs + prog1 ROM + 核心 |
+| [`rtl/opcodes.sv`](../rtl/opcodes.sv)、[`rtl/alu.sv`](../rtl/alu.sv)、[`rtl/decoder.sv`](../rtl/decoder.sv) | 共享：编码常量、11 位饱和加法器、译码器 |
+| [`rtl/prog1.sv`](../rtl/prog1.sv)、[`prog/affine.asm`](../prog/affine.asm)、[`prog/affine.hex`](../prog/affine.hex) | 演示程序 ROM（生成物）及其汇编源/hex；[`tools/asm.py`](../tools/asm.py) 为汇编器 |
+| [`rtl/reset_sync.sv`](../rtl/reset_sync.sv)、[`rtl/sync_inputs.sv`](../rtl/sync_inputs.sv) | 复位同步释放、SW 输入同步与去抖 |
+| [`tb/tb_picoMIPS5.sv`](../tb/tb_picoMIPS5.sv)、[`tb/golden_model.py`](../tb/golden_model.py) | 测试平台与穷举黄金算术模型 |
+| [`sim/run_cpu5_verification.ps1`](../sim/run_cpu5_verification.ps1) | 一键复现汇编检查 + TB + golden + lint + 综合 |
 | [`sim/yosys_cpu5_core.ys`](../sim/yosys_cpu5_core.ys)、[`sim/yosys_cpu5_top.ys`](../sim/yosys_cpu5_top.ys) | Yosys 综合脚本 |
 | [`docs/logs/cpu5_sim.log`](logs/cpu5_sim.log) | 仿真完整输出 |
+| [`docs/logs/cpu5_asm_selftest.txt`](logs/cpu5_asm_selftest.txt)、[`cpu5_asm_check.txt`](logs/cpu5_asm_check.txt)、[`cpu5_golden_model.txt`](logs/cpu5_golden_model.txt) | 汇编器自检/生成物一致性、黄金模型穷举统计 |
 | [`docs/logs/cpu5_verilator_lint_core.txt`](logs/cpu5_verilator_lint_core.txt)、[`cpu5_verilator_lint_top.txt`](logs/cpu5_verilator_lint_top.txt) | Verilator lint 日志 |
 | [`docs/logs/cpu5_yosys_core.log`](logs/cpu5_yosys_core.log)、[`cpu5_yosys_top.log`](logs/cpu5_yosys_top.log) | Yosys 综合日志 |
 | [`docs/logs/cpu5_tool_versions.txt`](logs/cpu5_tool_versions.txt) | 工具版本 |
+| [`docs/REVIEW.md`](REVIEW.md)、[`docs/ALT_REVIEW.md`](ALT_REVIEW.md)、[`docs/verification/original_rtl/`](verification/original_rtl/) | 原上游 RTL 的历史审查与基线验证档案（历史记录，不参与当前构建） |

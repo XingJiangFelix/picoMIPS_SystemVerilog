@@ -16,4 +16,4 @@ git checkout 262493c -- alu.sv decoder.sv pc.sv prog1.sv regs.sv picoMIPS.sv cou
 | `yosys_latch_error.log` | Yosys run on the original `picoMIPS.sv`: `ERROR: Latch inferred for signal \picoMIPS.\LED …` |
 | `rtl_model.py` | Python cycle model of the original RTL + exhaustive statistics. It expects the original layout (`review/` + `picoMIPS_SystemVerilog/`); paths need adjusting if run from here. |
 
-The optimized RTL's own verification results and logs are in [`../../VERIFICATION.md`](../../VERIFICATION.md) and [`../../logs/`](../../logs/). Review findings and their resolution are in [`../../REVIEW.md`](../../REVIEW.md).
+This folder is a **historical archive** of the baseline verification against upstream commit `262493c`; it is not part of the current build. Current implementation and verification results are in [`../../CPU5.md`](../../CPU5.md) (5-stage pipelined CPU now in `rtl/`) and the current logs in [`../../logs/`](../../logs/). Earlier review findings and their historical resolutions are in [`../../REVIEW.md`](../../REVIEW.md); earlier scalar/streaming implementations exist only in git history.

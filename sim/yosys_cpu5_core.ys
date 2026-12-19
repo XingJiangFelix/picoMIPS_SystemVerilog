@@ -1,7 +1,7 @@
 # Yosys synthesis check: 5-stage pipelined general-purpose picoMIPS CPU core
-# (instruction fetch interface is external; run from the repository root)
-read_verilog -sv -I rtl -I rtl/cpu5 \
-    rtl/opcodes.sv rtl/alu.sv rtl/decoder.sv rtl/cpu5/picoMIPS5.sv
+# (rtl/picoMIPS5.sv; instruction fetch interface is external)
+# Run from the repository root.
+read_verilog -sv -I rtl rtl/opcodes.sv rtl/alu.sv rtl/decoder.sv rtl/picoMIPS5.sv
 hierarchy -check -top picoMIPS5
 proc
 check

@@ -22,8 +22,8 @@ Parsing SystemVerilog input from `rtl/decoder.sv' to AST representation.
 Generating RTLIL representation for module `\decoder'.
 Successfully finished Verilog frontend.
 
-4. Executing Verilog-2005 frontend: rtl/cpu5/picoMIPS5.sv
-Parsing SystemVerilog input from `rtl/cpu5/picoMIPS5.sv' to AST representation.
+4. Executing Verilog-2005 frontend: rtl/picoMIPS5.sv
+Parsing SystemVerilog input from `rtl/picoMIPS5.sv' to AST representation.
 Generating RTLIL representation for module `\picoMIPS5'.
 Successfully finished Verilog frontend.
 
@@ -57,14 +57,14 @@ Removed 1 unused modules.
 Cleaned up 0 empty switches.
 
 6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
-Marked 2 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:259$proc$146 in module picoMIPS5.
-Marked 1 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:372$proc$142 in module picoMIPS5.
-Marked 2 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:343$proc$136 in module picoMIPS5.
-Marked 4 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:290$proc$131 in module picoMIPS5.
-Marked 4 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:279$proc$113 in module picoMIPS5.
-Marked 1 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:202$proc$87 in module picoMIPS5.
-Marked 4 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:175$proc$68 in module picoMIPS5.
-Marked 2 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:146$proc$36 in module picoMIPS5.
+Marked 2 switch rules as full_case in process $rtl/picoMIPS5.sv:259$proc$146 in module picoMIPS5.
+Marked 1 switch rules as full_case in process $rtl/picoMIPS5.sv:372$proc$142 in module picoMIPS5.
+Marked 2 switch rules as full_case in process $rtl/picoMIPS5.sv:343$proc$136 in module picoMIPS5.
+Marked 4 switch rules as full_case in process $rtl/picoMIPS5.sv:290$proc$131 in module picoMIPS5.
+Marked 4 switch rules as full_case in process $rtl/picoMIPS5.sv:279$proc$113 in module picoMIPS5.
+Marked 1 switch rules as full_case in process $rtl/picoMIPS5.sv:202$proc$87 in module picoMIPS5.
+Marked 4 switch rules as full_case in process $rtl/picoMIPS5.sv:175$proc$68 in module picoMIPS5.
+Marked 2 switch rules as full_case in process $rtl/picoMIPS5.sv:146$proc$36 in module picoMIPS5.
 Marked 2 switch rules as full_case in process $rtl/decoder.sv:29$proc$5 in module decoder.
 Marked 2 switch rules as full_case in process $rtl/alu.sv:28$proc$157 in module $paramod\alu\W=32'00000000000000000000000000001011.
 Removed a total of 0 dead cases.
@@ -82,16 +82,16 @@ Converted 0 switches.
 <suppressed ~24 debug messages>
 
 6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:259$proc$146'.
-     1/2: $2\mul_round_sat$func$rtl/cpu5/picoMIPS5.sv:259$11.$result[10:0]$156
-     2/2: $1\mul_round_sat$func$rtl/cpu5/picoMIPS5.sv:259$11.$result[10:0]$154
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:259$proc$146'.
+     1/2: $2\mul_round_sat$func$rtl/picoMIPS5.sv:259$11.$result[10:0]$156
+     2/2: $1\mul_round_sat$func$rtl/picoMIPS5.sv:259$11.$result[10:0]$154
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:372$proc$142'.
      1/5: $0\mem_wb_result[10:0]
      2/5: $0\mem_wb_rd[1:0]
      3/5: $0\mem_wb_led_we[0:0]
      4/5: $0\mem_wb_reg_we[0:0]
      5/5: $0\mem_wb_valid[0:0]
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
      1/8: $0\ex_mem_mul_hi[18:0]
      2/8: $0\ex_mem_mul_lo[18:0]
      3/8: $0\ex_mem_result[10:0]
@@ -100,7 +100,7 @@ Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
      6/8: $0\ex_mem_reg_we[0:0]
      7/8: $0\ex_mem_is_mul[0:0]
      8/8: $0\ex_mem_valid[0:0]
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
      1/15: $0\id_ex_valid[0:0]
      2/15: $0\id_ex_imm8[7:0]
      3/15: $0\id_ex_sw_q[10:0]
@@ -116,36 +116,36 @@ Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
     13/15: $0\if_id_instr[14:0]
     14/15: $0\if_id_valid[0:0]
     15/15: $0\pc[3:0]
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
-     1/9: $4\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$130
-     2/9: $3\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$128
-     3/9: $2\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$122
-     4/9: $2\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.t[15:0]$124
-     5/9: $2\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.q[10:0]$123
-     6/9: $1\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.t[15:0]$120
-     7/9: $1\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.q[10:0]$119
-     8/9: $1\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$118
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:279$proc$113'.
+     1/9: $4\q_to_led$func$rtl/picoMIPS5.sv:283$10.$result[7:0]$130
+     2/9: $3\q_to_led$func$rtl/picoMIPS5.sv:283$10.$result[7:0]$128
+     3/9: $2\q_to_led$func$rtl/picoMIPS5.sv:283$10.$result[7:0]$122
+     4/9: $2\q_to_led$func$rtl/picoMIPS5.sv:283$10.t[15:0]$124
+     5/9: $2\q_to_led$func$rtl/picoMIPS5.sv:283$10.q[10:0]$123
+     6/9: $1\q_to_led$func$rtl/picoMIPS5.sv:283$10.t[15:0]$120
+     7/9: $1\q_to_led$func$rtl/picoMIPS5.sv:283$10.q[10:0]$119
+     8/9: $1\q_to_led$func$rtl/picoMIPS5.sv:283$10.$result[7:0]$118
      9/9: $0\LED[7:0]
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:202$proc$87'.
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:202$proc$87'.
      1/1: $1\ex_result[10:0]
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:175$proc$68'.
      1/4: $2\fwd_rd[10:0]
      2/4: $1\fwd_rd[10:0]
      3/4: $2\fwd_rs[10:0]
      4/4: $1\fwd_rs[10:0]
-Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
-     1/11: $2$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$56
-     2/11: $2$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_DATA[10:0]$55
-     3/11: $2$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_ADDR[1:0]$54
+Creating decoders for process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
+     1/11: $2$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$56
+     2/11: $2$memwr$\regfile$rtl/picoMIPS5.sv:151$16_DATA[10:0]$55
+     3/11: $2$memwr$\regfile$rtl/picoMIPS5.sv:151$16_ADDR[1:0]$54
      4/11: $1$fordecl_block$7.i[31:0]$46
-     5/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$50
-     6/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$49
-     7/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$48
-     8/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$47
-     9/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$53
-    10/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_DATA[10:0]$52
-    11/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_ADDR[1:0]$51
+     5/11: $1$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$50
+     6/11: $1$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$49
+     7/11: $1$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$48
+     8/11: $1$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$47
+     9/11: $1$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$53
+    10/11: $1$memwr$\regfile$rtl/picoMIPS5.sv:151$16_DATA[10:0]$52
+    11/11: $1$memwr$\regfile$rtl/picoMIPS5.sv:151$16_ADDR[1:0]$51
 Creating decoders for process `\decoder.$rtl/decoder.sv:29$proc$5'.
      1/7: $2\pc_inc[0:0]
      2/7: $1\wr_sw[0:0]
@@ -159,20 +159,20 @@ Creating decoders for process `$paramod\alu\W=32'0000000000000000000000000000101
      2/2: $1\result[10:0]
 
 6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
-No latch inferred for signal `\picoMIPS5.\mul_round_sat$func$rtl/cpu5/picoMIPS5.sv:259$9.$result' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:259$proc$146'.
-No latch inferred for signal `\picoMIPS5.\t0' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\t1' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\t2' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\t3' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\t4' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\t5' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\t6' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\t7' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\mul_p_lo' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\mul_p_hi' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-No latch inferred for signal `\picoMIPS5.\ex_result' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:202$proc$87'.
-No latch inferred for signal `\picoMIPS5.\fwd_rs' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
-No latch inferred for signal `\picoMIPS5.\fwd_rd' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
+No latch inferred for signal `\picoMIPS5.\mul_round_sat$func$rtl/picoMIPS5.sv:259$9.$result' from process `\picoMIPS5.$rtl/picoMIPS5.sv:259$proc$146'.
+No latch inferred for signal `\picoMIPS5.\t0' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t1' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t2' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t3' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t4' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t5' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t6' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t7' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\mul_p_lo' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\mul_p_hi' from process `\picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\ex_result' from process `\picoMIPS5.$rtl/picoMIPS5.sv:202$proc$87'.
+No latch inferred for signal `\picoMIPS5.\fwd_rs' from process `\picoMIPS5.$rtl/picoMIPS5.sv:175$proc$68'.
+No latch inferred for signal `\picoMIPS5.\fwd_rd' from process `\picoMIPS5.$rtl/picoMIPS5.sv:175$proc$68'.
 No latch inferred for signal `\decoder.\pc_inc' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
 No latch inferred for signal `\decoder.\reg_we' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
 No latch inferred for signal `\decoder.\op_b_imm' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
@@ -183,107 +183,107 @@ No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011
 No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\sum' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$157'.
 
 6.9. Executing PROC_DFF pass (convert process syncs to FFs).
-Creating register for signal `\picoMIPS5.\mem_wb_valid' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+Creating register for signal `\picoMIPS5.\mem_wb_valid' using process `\picoMIPS5.$rtl/picoMIPS5.sv:372$proc$142'.
   created $dff cell `$procdff$552' with positive edge clock.
-Creating register for signal `\picoMIPS5.\mem_wb_reg_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+Creating register for signal `\picoMIPS5.\mem_wb_reg_we' using process `\picoMIPS5.$rtl/picoMIPS5.sv:372$proc$142'.
   created $dff cell `$procdff$553' with positive edge clock.
-Creating register for signal `\picoMIPS5.\mem_wb_led_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+Creating register for signal `\picoMIPS5.\mem_wb_led_we' using process `\picoMIPS5.$rtl/picoMIPS5.sv:372$proc$142'.
   created $dff cell `$procdff$554' with positive edge clock.
-Creating register for signal `\picoMIPS5.\mem_wb_rd' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+Creating register for signal `\picoMIPS5.\mem_wb_rd' using process `\picoMIPS5.$rtl/picoMIPS5.sv:372$proc$142'.
   created $dff cell `$procdff$555' with positive edge clock.
-Creating register for signal `\picoMIPS5.\mem_wb_result' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+Creating register for signal `\picoMIPS5.\mem_wb_result' using process `\picoMIPS5.$rtl/picoMIPS5.sv:372$proc$142'.
   created $dff cell `$procdff$556' with positive edge clock.
-Creating register for signal `\picoMIPS5.\ex_mem_valid' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating register for signal `\picoMIPS5.\ex_mem_valid' using process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
   created $dff cell `$procdff$557' with positive edge clock.
-Creating register for signal `\picoMIPS5.\ex_mem_is_mul' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating register for signal `\picoMIPS5.\ex_mem_is_mul' using process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
   created $dff cell `$procdff$558' with positive edge clock.
-Creating register for signal `\picoMIPS5.\ex_mem_reg_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating register for signal `\picoMIPS5.\ex_mem_reg_we' using process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
   created $dff cell `$procdff$559' with positive edge clock.
-Creating register for signal `\picoMIPS5.\ex_mem_led_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating register for signal `\picoMIPS5.\ex_mem_led_we' using process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
   created $dff cell `$procdff$560' with positive edge clock.
-Creating register for signal `\picoMIPS5.\ex_mem_rd' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating register for signal `\picoMIPS5.\ex_mem_rd' using process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
   created $dff cell `$procdff$561' with positive edge clock.
-Creating register for signal `\picoMIPS5.\ex_mem_result' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating register for signal `\picoMIPS5.\ex_mem_result' using process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
   created $dff cell `$procdff$562' with positive edge clock.
-Creating register for signal `\picoMIPS5.\ex_mem_mul_lo' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating register for signal `\picoMIPS5.\ex_mem_mul_lo' using process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
   created $dff cell `$procdff$563' with positive edge clock.
-Creating register for signal `\picoMIPS5.\ex_mem_mul_hi' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Creating register for signal `\picoMIPS5.\ex_mem_mul_hi' using process `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
   created $dff cell `$procdff$564' with positive edge clock.
-Creating register for signal `\picoMIPS5.\pc' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\pc' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$565' with positive edge clock.
-Creating register for signal `\picoMIPS5.\if_id_valid' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\if_id_valid' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$566' with positive edge clock.
-Creating register for signal `\picoMIPS5.\if_id_instr' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\if_id_instr' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$567' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_valid' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_valid' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$568' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_is_mul' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_is_mul' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$569' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_reg_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_reg_we' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$570' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_led_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_led_we' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$571' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_op_b_imm' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_op_b_imm' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$572' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_wr_sw' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_wr_sw' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$573' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_rs_no' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_rs_no' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$574' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_rd_no' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_rd_no' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$575' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_rs_val' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_rs_val' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$576' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_rd_val' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_rd_val' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$577' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_sw_q' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_sw_q' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$578' with positive edge clock.
-Creating register for signal `\picoMIPS5.\id_ex_imm8' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Creating register for signal `\picoMIPS5.\id_ex_imm8' using process `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
   created $dff cell `$procdff$579' with positive edge clock.
-Creating register for signal `\picoMIPS5.\LED' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+Creating register for signal `\picoMIPS5.\LED' using process `\picoMIPS5.$rtl/picoMIPS5.sv:279$proc$113'.
   created $dff cell `$procdff$580' with positive edge clock.
-Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/picoMIPS5.sv:283$10.$result' using process `\picoMIPS5.$rtl/picoMIPS5.sv:279$proc$113'.
   created $dff cell `$procdff$581' with positive edge clock.
-Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.q' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/picoMIPS5.sv:283$10.q' using process `\picoMIPS5.$rtl/picoMIPS5.sv:279$proc$113'.
   created $dff cell `$procdff$582' with positive edge clock.
-Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.t' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/picoMIPS5.sv:283$10.t' using process `\picoMIPS5.$rtl/picoMIPS5.sv:279$proc$113'.
   created $dff cell `$procdff$583' with positive edge clock.
-Creating register for signal `\picoMIPS5.$fordecl_block$7.i' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Creating register for signal `\picoMIPS5.$fordecl_block$7.i' using process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
   created $dff cell `$procdff$584' with positive edge clock.
-Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN' using process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
   created $dff cell `$procdff$585' with positive edge clock.
-Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN' using process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
   created $dff cell `$procdff$586' with positive edge clock.
-Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN' using process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
   created $dff cell `$procdff$587' with positive edge clock.
-Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN' using process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
   created $dff cell `$procdff$588' with positive edge clock.
-Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_ADDR' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/picoMIPS5.sv:151$16_ADDR' using process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
   created $dff cell `$procdff$589' with positive edge clock.
-Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_DATA' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/picoMIPS5.sv:151$16_DATA' using process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
   created $dff cell `$procdff$590' with positive edge clock.
-Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN' using process `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
   created $dff cell `$procdff$591' with positive edge clock.
 
 6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
 
 6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
-Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:259$proc$146'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:259$proc$146'.
-Found and cleaned up 1 empty switch in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
-Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
-Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
-Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
-Found and cleaned up 1 empty switch in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:202$proc$87'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:202$proc$87'.
-Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
-Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
-Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/picoMIPS5.sv:259$proc$146'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:259$proc$146'.
+Found and cleaned up 1 empty switch in `\picoMIPS5.$rtl/picoMIPS5.sv:372$proc$142'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:372$proc$142'.
+Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:343$proc$136'.
+Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:290$proc$131'.
+Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/picoMIPS5.sv:279$proc$113'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:279$proc$113'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:222$proc$88'.
+Found and cleaned up 1 empty switch in `\picoMIPS5.$rtl/picoMIPS5.sv:202$proc$87'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:202$proc$87'.
+Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/picoMIPS5.sv:175$proc$68'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:175$proc$68'.
+Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
+Removing empty process `picoMIPS5.$rtl/picoMIPS5.sv:146$proc$36'.
 Found and cleaned up 2 empty switches in `\decoder.$rtl/decoder.sv:29$proc$5'.
 Removing empty process `decoder.$rtl/decoder.sv:29$proc$5'.
 Found and cleaned up 2 empty switches in `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$157'.
@@ -534,26 +534,26 @@ Removed 13 multiplexer ports.
       New ports: A=1'0, B=1'1, Y=$procmux$465_Y [0]
       New connections: $procmux$465_Y [10:1] = { $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] }
     Consolidated identical input bits for $mux cell $procmux$489:
-      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40
-      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0]
-      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] }
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0]
+      New connections: $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [10:1] = { $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$14_EN[10:0]$40 [0] }
     Consolidated identical input bits for $mux cell $procmux$486:
-      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41
-      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0]
-      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] }
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0]
+      New connections: $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [10:1] = { $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$15_EN[10:0]$41 [0] }
     Consolidated identical input bits for $mux cell $procmux$495:
-      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38
-      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0]
-      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] }
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0]
+      New connections: $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [10:1] = { $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$12_EN[10:0]$38 [0] }
     Consolidated identical input bits for $mux cell $procmux$492:
-      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39
-      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0]
-      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] }
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0]
+      New connections: $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [10:1] = { $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:149$13_EN[10:0]$39 [0] }
   Optimizing cells in module \picoMIPS5.
     Consolidated identical input bits for $mux cell $procmux$498:
-      Old ports: A=11'00000000000, B=$2$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$56, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44
-      New ports: A=1'0, B=$procmux$465_Y [0], Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0]
-      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] }
+      Old ports: A=11'00000000000, B=$2$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$56, Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44
+      New ports: A=1'0, B=$procmux$465_Y [0], Y=$0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0]
+      New connections: $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [10:1] = { $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] }
   Optimizing cells in module \picoMIPS5.
   Optimizing cells in module \decoder.
     New ctrl vector for $pmux cell $procmux$521: $auto$opt_reduce.cc:137:opt_pmux$598
@@ -719,13 +719,13 @@ Removed a total of 0 cells.
 Adding SRST signal on $procdff$552 ($dff) from module picoMIPS5 (D = \ex_mem_valid, Q = \mem_wb_valid, rval = 1'0).
 Adding SRST signal on $procdff$566 ($dff) from module picoMIPS5 (D = $procmux$372_Y, Q = \if_id_valid, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$602 ($sdff) from module picoMIPS5 (D = 1'1, Q = \if_id_valid).
-Adding SRST signal on $procdff$553 ($dff) from module picoMIPS5 (D = $rtl/cpu5/picoMIPS5.sv:177$logic_and$69_Y, Q = \mem_wb_reg_we, rval = 1'0).
-Adding SRST signal on $procdff$554 ($dff) from module picoMIPS5 (D = $rtl/cpu5/picoMIPS5.sv:382$logic_and$145_Y, Q = \mem_wb_led_we, rval = 1'0).
+Adding SRST signal on $procdff$553 ($dff) from module picoMIPS5 (D = $rtl/picoMIPS5.sv:177$logic_and$69_Y, Q = \mem_wb_reg_we, rval = 1'0).
+Adding SRST signal on $procdff$554 ($dff) from module picoMIPS5 (D = $rtl/picoMIPS5.sv:382$logic_and$145_Y, Q = \mem_wb_led_we, rval = 1'0).
 Adding SRST signal on $procdff$555 ($dff) from module picoMIPS5 (D = \ex_mem_rd, Q = \mem_wb_rd, rval = 2'00).
 Adding SRST signal on $procdff$556 ($dff) from module picoMIPS5 (D = \mem_result, Q = \mem_wb_result, rval = 11'00000000000).
 Adding SRST signal on $procdff$557 ($dff) from module picoMIPS5 (D = \id_ex_valid, Q = \ex_mem_valid, rval = 1'0).
 Adding SRST signal on $procdff$558 ($dff) from module picoMIPS5 (D = $procmux$187_CMP, Q = \ex_mem_is_mul, rval = 1'0).
-Adding SRST signal on $procdff$560 ($dff) from module picoMIPS5 (D = $rtl/cpu5/picoMIPS5.sv:357$logic_and$140_Y, Q = \ex_mem_led_we, rval = 1'0).
+Adding SRST signal on $procdff$560 ($dff) from module picoMIPS5 (D = $rtl/picoMIPS5.sv:357$logic_and$140_Y, Q = \ex_mem_led_we, rval = 1'0).
 Adding SRST signal on $procdff$561 ($dff) from module picoMIPS5 (D = \id_ex_rd_no, Q = \ex_mem_rd, rval = 2'00).
 Adding SRST signal on $procdff$562 ($dff) from module picoMIPS5 (D = \ex_result, Q = \ex_mem_result, rval = 11'00000000000).
 Adding SRST signal on $procdff$563 ($dff) from module picoMIPS5 (D = \mul_p_lo, Q = \ex_mem_mul_lo, rval = 19'0000000000000000000).
@@ -736,14 +736,14 @@ Adding EN signal on $auto$ff.cc:337:slice$632 ($sdff) from module picoMIPS5 (D =
 Adding SRST signal on $procdff$568 ($dff) from module picoMIPS5 (D = $procmux$219_Y, Q = \id_ex_valid, rval = 1'0).
 Adding SRST signal on $procdff$569 ($dff) from module picoMIPS5 (D = $procmux$357_Y, Q = \id_ex_is_mul, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$641 ($sdff) from module picoMIPS5 (D = \dec_is_mul, Q = \id_ex_is_mul).
-Adding SRST signal on $procdff$559 ($dff) from module picoMIPS5 (D = $rtl/cpu5/picoMIPS5.sv:356$logic_and$139_Y, Q = \ex_mem_reg_we, rval = 1'0).
+Adding SRST signal on $procdff$559 ($dff) from module picoMIPS5 (D = $rtl/picoMIPS5.sv:356$logic_and$139_Y, Q = \ex_mem_reg_we, rval = 1'0).
 Adding SRST signal on $procdff$570 ($dff) from module picoMIPS5 (D = $procmux$345_Y, Q = \id_ex_reg_we, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$650 ($sdff) from module picoMIPS5 (D = \dec_reg_we, Q = \id_ex_reg_we).
 Adding SRST signal on $procdff$564 ($dff) from module picoMIPS5 (D = \mul_p_hi, Q = \ex_mem_mul_hi, rval = 19'0000000000000000000).
 Adding SRST signal on $procdff$571 ($dff) from module picoMIPS5 (D = $procmux$333_Y, Q = \id_ex_led_we, rval = 1'0).
 Adding EN signal on $auto$ff.cc:337:slice$661 ($sdff) from module picoMIPS5 (D = \dec_led_we, Q = \id_ex_led_we).
 Adding SRST signal on $procdff$580 ($dff) from module picoMIPS5 (D = $procmux$438_Y, Q = \LED, rval = 8'00000000).
-Adding EN signal on $auto$ff.cc:337:slice$669 ($sdff) from module picoMIPS5 (D = $3\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$128, Q = \LED).
+Adding EN signal on $auto$ff.cc:337:slice$669 ($sdff) from module picoMIPS5 (D = $3\q_to_led$func$rtl/picoMIPS5.sv:283$10.$result[7:0]$128, Q = \LED).
 Adding SRST signal on $procdff$579 ($dff) from module picoMIPS5 (D = $procmux$237_Y, Q = \id_ex_imm8, rval = 8'00000000).
 Adding EN signal on $auto$ff.cc:337:slice$671 ($sdff) from module picoMIPS5 (D = \if_id_instr [7:0], Q = \id_ex_imm8).
 Adding SRST signal on $procdff$578 ($dff) from module picoMIPS5 (D = $procmux$249_Y, Q = \id_ex_sw_q, rval = 11'00000000000).
@@ -936,23 +936,23 @@ Removed top 30 address bits (of 32) from memory init port picoMIPS5.$auto$proc_m
 Removed top 30 address bits (of 32) from memory init port picoMIPS5.$auto$proc_memwr.cc:46:proc_memwr$593 (regfile).
 Removed top 30 address bits (of 32) from memory init port picoMIPS5.$auto$proc_memwr.cc:46:proc_memwr$594 (regfile).
 Removed top 30 address bits (of 32) from memory init port picoMIPS5.$auto$proc_memwr.cc:46:proc_memwr$595 (regfile).
-Removed top 1 bits (of 3) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:121$eq$22 ($eq).
-Removed top 1 bits (of 3) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:121$eq$24 ($eq).
-Removed top 2 bits (of 3) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:122$eq$26 ($eq).
+Removed top 1 bits (of 3) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:121$eq$22 ($eq).
+Removed top 1 bits (of 3) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:121$eq$24 ($eq).
+Removed top 2 bits (of 3) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:122$eq$26 ($eq).
 Removed top 1 bits (of 9) from FF cell picoMIPS5.$auto$ff.cc:337:slice$735 ($sdffe).
-Converting cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:269$add$125 ($add) from unsigned to signed.
-Removed top 5 bits (of 16) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:269$add$125 ($add).
-Removed top 13 bits (of 16) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:269$add$125 ($add).
-Removed top 4 bits (of 16) from port Y of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:269$add$125 ($add).
-Removed top 6 bits (of 16) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:270$gt$127 ($gt).
-Removed top 8 bits (of 16) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:270$gt$127 ($gt).
-Removed top 6 bits (of 16) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:272$lt$129 ($lt).
-Removed top 8 bits (of 16) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:272$lt$129 ($lt).
-Removed top 11 bits (of 19) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:246$add$151 ($add).
-Removed top 7 bits (of 19) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:247$gt$153 ($gt).
-Removed top 8 bits (of 19) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:247$gt$153 ($gt).
-Removed top 7 bits (of 19) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:249$lt$155 ($lt).
-Removed top 8 bits (of 19) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:249$lt$155 ($lt).
+Converting cell picoMIPS5.$rtl/picoMIPS5.sv:269$add$125 ($add) from unsigned to signed.
+Removed top 5 bits (of 16) from port A of cell picoMIPS5.$rtl/picoMIPS5.sv:269$add$125 ($add).
+Removed top 13 bits (of 16) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:269$add$125 ($add).
+Removed top 4 bits (of 16) from port Y of cell picoMIPS5.$rtl/picoMIPS5.sv:269$add$125 ($add).
+Removed top 6 bits (of 16) from port A of cell picoMIPS5.$rtl/picoMIPS5.sv:270$gt$127 ($gt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:270$gt$127 ($gt).
+Removed top 6 bits (of 16) from port A of cell picoMIPS5.$rtl/picoMIPS5.sv:272$lt$129 ($lt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:272$lt$129 ($lt).
+Removed top 11 bits (of 19) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:246$add$151 ($add).
+Removed top 7 bits (of 19) from port A of cell picoMIPS5.$rtl/picoMIPS5.sv:247$gt$153 ($gt).
+Removed top 8 bits (of 19) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:247$gt$153 ($gt).
+Removed top 7 bits (of 19) from port A of cell picoMIPS5.$rtl/picoMIPS5.sv:249$lt$155 ($lt).
+Removed top 8 bits (of 19) from port B of cell picoMIPS5.$rtl/picoMIPS5.sv:249$lt$155 ($lt).
 Removed top 2 bits (of 3) from port B of cell decoder.$procmux$524_CMP0 ($eq).
 Removed top 1 bits (of 3) from port B of cell decoder.$procmux$538_CMP0 ($eq).
 Removed top 1 bits (of 3) from port B of cell decoder.$procmux$539_CMP0 ($eq).
@@ -971,39 +971,39 @@ Finding unused cells or wires in module $paramod\alu\W=32'0000000000000000000000
 
 9.12. Executing ALUMACC pass (create $alu and $macc cells).
 Extracting $alu and $macc cells in module picoMIPS5:
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:246$add$151 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:320$add$133 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:269$add$125 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:258$add$111 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$110 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$109 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$108 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$107 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$106 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$105 ($add).
-  creating $macc model for $rtl/cpu5/picoMIPS5.sv:230$neg$103 ($neg).
-  merging $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$105 into $rtl/cpu5/picoMIPS5.sv:231$add$106.
-  merging $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$106 into $rtl/cpu5/picoMIPS5.sv:231$add$107.
-  merging $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$108 into $rtl/cpu5/picoMIPS5.sv:232$add$109.
-  merging $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$109 into $rtl/cpu5/picoMIPS5.sv:232$add$110.
-  merging $macc model for $rtl/cpu5/picoMIPS5.sv:258$add$111 into $rtl/cpu5/picoMIPS5.sv:246$add$151.
-  creating $alu model for $macc $rtl/cpu5/picoMIPS5.sv:230$neg$103.
-  creating $alu model for $macc $rtl/cpu5/picoMIPS5.sv:269$add$125.
-  creating $alu model for $macc $rtl/cpu5/picoMIPS5.sv:320$add$133.
-  creating $macc cell for $rtl/cpu5/picoMIPS5.sv:232$add$110: $auto$alumacc.cc:427:replace_macc$740
-  creating $macc cell for $rtl/cpu5/picoMIPS5.sv:231$add$107: $auto$alumacc.cc:427:replace_macc$741
-  creating $macc cell for $rtl/cpu5/picoMIPS5.sv:246$add$151: $auto$alumacc.cc:427:replace_macc$742
-  creating $alu model for $rtl/cpu5/picoMIPS5.sv:249$lt$155 ($lt): new $alu
-  creating $alu model for $rtl/cpu5/picoMIPS5.sv:247$gt$153 ($gt): new $alu
-  creating $alu model for $rtl/cpu5/picoMIPS5.sv:272$lt$129 ($lt): new $alu
-  creating $alu model for $rtl/cpu5/picoMIPS5.sv:270$gt$127 ($gt): new $alu
-  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:270$gt$127: $auto$alumacc.cc:578:replace_alu$747
-  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:272$lt$129: $auto$alumacc.cc:578:replace_alu$760
-  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:247$gt$153: $auto$alumacc.cc:578:replace_alu$767
-  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:249$lt$155: $auto$alumacc.cc:578:replace_alu$780
-  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:320$add$133: $auto$alumacc.cc:578:replace_alu$787
-  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:269$add$125: $auto$alumacc.cc:578:replace_alu$790
-  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:230$neg$103: $auto$alumacc.cc:578:replace_alu$793
+  creating $macc model for $rtl/picoMIPS5.sv:246$add$151 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:320$add$133 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:269$add$125 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:258$add$111 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:232$add$110 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:232$add$109 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:232$add$108 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:231$add$107 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:231$add$106 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:231$add$105 ($add).
+  creating $macc model for $rtl/picoMIPS5.sv:230$neg$103 ($neg).
+  merging $macc model for $rtl/picoMIPS5.sv:231$add$105 into $rtl/picoMIPS5.sv:231$add$106.
+  merging $macc model for $rtl/picoMIPS5.sv:231$add$106 into $rtl/picoMIPS5.sv:231$add$107.
+  merging $macc model for $rtl/picoMIPS5.sv:232$add$108 into $rtl/picoMIPS5.sv:232$add$109.
+  merging $macc model for $rtl/picoMIPS5.sv:232$add$109 into $rtl/picoMIPS5.sv:232$add$110.
+  merging $macc model for $rtl/picoMIPS5.sv:258$add$111 into $rtl/picoMIPS5.sv:246$add$151.
+  creating $alu model for $macc $rtl/picoMIPS5.sv:230$neg$103.
+  creating $alu model for $macc $rtl/picoMIPS5.sv:269$add$125.
+  creating $alu model for $macc $rtl/picoMIPS5.sv:320$add$133.
+  creating $macc cell for $rtl/picoMIPS5.sv:232$add$110: $auto$alumacc.cc:427:replace_macc$740
+  creating $macc cell for $rtl/picoMIPS5.sv:231$add$107: $auto$alumacc.cc:427:replace_macc$741
+  creating $macc cell for $rtl/picoMIPS5.sv:246$add$151: $auto$alumacc.cc:427:replace_macc$742
+  creating $alu model for $rtl/picoMIPS5.sv:249$lt$155 ($lt): new $alu
+  creating $alu model for $rtl/picoMIPS5.sv:247$gt$153 ($gt): new $alu
+  creating $alu model for $rtl/picoMIPS5.sv:272$lt$129 ($lt): new $alu
+  creating $alu model for $rtl/picoMIPS5.sv:270$gt$127 ($gt): new $alu
+  creating $alu cell for $rtl/picoMIPS5.sv:270$gt$127: $auto$alumacc.cc:578:replace_alu$747
+  creating $alu cell for $rtl/picoMIPS5.sv:272$lt$129: $auto$alumacc.cc:578:replace_alu$760
+  creating $alu cell for $rtl/picoMIPS5.sv:247$gt$153: $auto$alumacc.cc:578:replace_alu$767
+  creating $alu cell for $rtl/picoMIPS5.sv:249$lt$155: $auto$alumacc.cc:578:replace_alu$780
+  creating $alu cell for $rtl/picoMIPS5.sv:320$add$133: $auto$alumacc.cc:578:replace_alu$787
+  creating $alu cell for $rtl/picoMIPS5.sv:269$add$125: $auto$alumacc.cc:578:replace_alu$790
+  creating $alu cell for $rtl/picoMIPS5.sv:230$neg$103: $auto$alumacc.cc:578:replace_alu$793
   created 7 $alu and 3 $macc cells.
 Extracting $alu and $macc cells in module decoder:
   created 0 $alu and 0 $macc cells.
@@ -1019,17 +1019,17 @@ Extracting $alu and $macc cells in module $paramod\alu\W=32'00000000000000000000
 
 9.13. Executing SHARE pass (SAT-based resource sharing).
 Found 2 cells in module picoMIPS5 that may be considered for resource sharing.
-  Analyzing resource sharing options for $rtl/cpu5/picoMIPS5.sv:155$memrd$57$\regfile ($memrd):
+  Analyzing resource sharing options for $rtl/picoMIPS5.sv:155$memrd$57$\regfile ($memrd):
     Found 1 activation_patterns using ctrl signal \wb_fwd_rd.
-    Found 1 candidates: $rtl/cpu5/picoMIPS5.sv:156$memrd$58$\regfile
-    Analyzing resource sharing with $rtl/cpu5/picoMIPS5.sv:156$memrd$58$\regfile ($memrd):
+    Found 1 candidates: $rtl/picoMIPS5.sv:156$memrd$58$\regfile
+    Analyzing resource sharing with $rtl/picoMIPS5.sv:156$memrd$58$\regfile ($memrd):
       Found 1 activation_patterns using ctrl signal \wb_fwd_rs.
-      Activation pattern for cell $rtl/cpu5/picoMIPS5.sv:155$memrd$57$\regfile: \wb_fwd_rd = 1'0
-      Activation pattern for cell $rtl/cpu5/picoMIPS5.sv:156$memrd$58$\regfile: \wb_fwd_rs = 1'0
+      Activation pattern for cell $rtl/picoMIPS5.sv:155$memrd$57$\regfile: \wb_fwd_rd = 1'0
+      Activation pattern for cell $rtl/picoMIPS5.sv:156$memrd$58$\regfile: \wb_fwd_rs = 1'0
       Size of SAT problem: 5 cells, 55 variables, 128 clauses
       According to the SAT solver this pair of cells can not be shared.
       Model from SAT solver: { \wb_fwd_rd \wb_fwd_rs } = 2'00
-  Analyzing resource sharing options for $rtl/cpu5/picoMIPS5.sv:156$memrd$58$\regfile ($memrd):
+  Analyzing resource sharing options for $rtl/picoMIPS5.sv:156$memrd$58$\regfile ($memrd):
     Found 1 activation_patterns using ctrl signal \wb_fwd_rs.
     No candidates found.
 
@@ -1287,7 +1287,7 @@ Removed a total of 0 cells.
 Running muxtree optimizer on module \picoMIPS5..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
-      Replacing known input bits on port B of cell $auto$memory_share.cc:454:consolidate_wr_using_sat$856: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] -> 1'1
+      Replacing known input bits on port B of cell $auto$memory_share.cc:454:consolidate_wr_using_sat$856: $0$memwr$\regfile$rtl/picoMIPS5.sv:151$16_EN[10:0]$44 [0] -> 1'1
   Analyzing evaluation results.
 Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
@@ -1302,31 +1302,31 @@ Removed 0 multiplexer ports.
 
 9.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \picoMIPS5.
-    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:229$ternary$101:
+    Consolidated identical input bits for $mux cell $rtl/picoMIPS5.sv:229$ternary$101:
       Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs 6'000000 }, Y=\t6
       New ports: A=11'00000000000, B=\fwd_rs, Y=\t6 [16:6]
       New connections: { \t6 [18:17] \t6 [5:0] } = { \t6 [16] \t6 [16] 6'000000 }
-    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:228$ternary$99:
+    Consolidated identical input bits for $mux cell $rtl/picoMIPS5.sv:228$ternary$99:
       Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 5'00000 }, Y=\t5
       New ports: A=11'00000000000, B=\fwd_rs, Y=\t5 [15:5]
       New connections: { \t5 [18:16] \t5 [4:0] } = { \t5 [15] \t5 [15] \t5 [15] 5'00000 }
-    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:227$ternary$97:
+    Consolidated identical input bits for $mux cell $rtl/picoMIPS5.sv:227$ternary$97:
       Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 4'0000 }, Y=\t4
       New ports: A=11'00000000000, B=\fwd_rs, Y=\t4 [14:4]
       New connections: { \t4 [18:15] \t4 [3:0] } = { \t4 [14] \t4 [14] \t4 [14] \t4 [14] 4'0000 }
-    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:226$ternary$95:
+    Consolidated identical input bits for $mux cell $rtl/picoMIPS5.sv:226$ternary$95:
       Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 3'000 }, Y=\t3
       New ports: A=11'00000000000, B=\fwd_rs, Y=\t3 [13:3]
       New connections: { \t3 [18:14] \t3 [2:0] } = { \t3 [13] \t3 [13] \t3 [13] \t3 [13] \t3 [13] 3'000 }
-    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:225$ternary$93:
+    Consolidated identical input bits for $mux cell $rtl/picoMIPS5.sv:225$ternary$93:
       Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 2'00 }, Y=\t2
       New ports: A=11'00000000000, B=\fwd_rs, Y=\t2 [12:2]
       New connections: { \t2 [18:13] \t2 [1:0] } = { \t2 [12] \t2 [12] \t2 [12] \t2 [12] \t2 [12] \t2 [12] 2'00 }
-    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:224$ternary$91:
+    Consolidated identical input bits for $mux cell $rtl/picoMIPS5.sv:224$ternary$91:
       Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 1'0 }, Y=\t1
       New ports: A=11'00000000000, B=\fwd_rs, Y=\t1 [11:1]
       New connections: { \t1 [18:12] \t1 [0] } = { \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] 1'0 }
-    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:223$ternary$89:
+    Consolidated identical input bits for $mux cell $rtl/picoMIPS5.sv:223$ternary$89:
       Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs }, Y=\t0
       New ports: A=11'00000000000, B=\fwd_rs, Y=\t0 [10:0]
       New connections: \t0 [18:11] = { \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] }
@@ -2623,6 +2623,6 @@ Found and reported 0 problems.
         1   $paramod\alu\W=32'00000000000000000000000000001011
         1   decoder
 
-End of script. Logfile hash: 3202a36ac6, time: 1.01s, user: 1.01s, system: 0.00s
+End of script. Logfile hash: 542930675c, time: 1.08s, user: 1.08s, system: 0.00s
 Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
-Time spent: 76% 1x abc (0 sec), 4% 38x opt_expr (0 sec), ...
+Time spent: 77% 1x abc (0 sec), 4% 38x opt_expr (0 sec), ...
