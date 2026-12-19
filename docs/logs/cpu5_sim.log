@@ -1,0 +1,36 @@
+﻿======================================================================
+picoMIPS5 testbench: 5-stage general-purpose pipeline
+  ISA: INPUT/ADD/ADDI/MULI/HOLD (same encoding as scalar core)
+======================================================================
+--- A. human demo program (prog/affine.hex, 16 instructions) ---
+HUMAN TRIAL: x1=40 y1=40 expect x2=70 y2=-10                             
+HUMAN TRIAL PASS: x1=40 y1=40 -> x2=70 y2=-10
+HUMAN TRIAL: x1=41 y1=41 expect x2=71 y2=-10                             
+HUMAN TRIAL PASS: x1=41 y1=41 -> x2=71 y2=-10
+HUMAN TRIAL: x1=127 y1=127 expect x2=127 y2=12                             
+HUMAN TRIAL PASS: x1=127 y1=127 -> x2=127 y2=12
+HUMAN TRIAL: x1=-128 y1=-128 expect x2=-128 y2=-52                             
+HUMAN TRIAL PASS: x1=-128 y1=-128 -> x2=-128 y2=-52
+HUMAN TRIAL: x1=-127 y1=-105 expect x2=-128 y2=-35                             
+HUMAN TRIAL PASS: x1=-127 y1=-105 -> x2=-128 y2=-35
+HUMAN TRIAL: x1=48 y1=48 expect x2=80 y2=-8  [SW8 high at reset release]
+HUMAN TRIAL PASS: x1=48 y1=48 -> x2=80 y2=-8
+--- B. throughput benchmark: ADDI + 14 independent MULIs ---
+BENCH: WB events=15, stall_count=0, mul_issue_count=14, mul_gap_count=0
+BENCH PASS: 15 consecutive WB commits in 15 clocks (IPC=1), 14 MULIs issued in 14 consecutive clocks (II=1), 0 stalls
+--- C. hazard program: MULI->ADD->MULI->ADDI ---
+HAZARD: WB events=5, stall_count=2, mul_issue_count=2, LED=50
+HAZARD PASS: 2 stalls as predicted; MULI->ADD, ADD->MULI, MULI->ADDI results correct
+--- D. dependent MULI chain: MULI->MULI->ADDI ---
+MULCHAIN: WB events=4, stall_count=2, mul_issue_count=2, mul_gap_count=1, LED=15
+MULCHAIN PASS: dependent MULI->MULI forwarding into multiplier input correct; 2 stalls
+--- E. WB->ID bypass: ADDI x3 -> ADD ---
+WB-BYPASS: WB events=4, stall_count=0, LED=2
+WB-BYPASS PASS: WB->ID bypass + EX/MEM forwarding correct, 0 stalls
+--- F. HOLD taken branch to non-self target ---
+HOLD-BRANCH: WB events=1, LED=7, gpr0=28, gpr1=0
+HOLD-BRANCH PASS: taken HOLD redirected PC to non-self target and flushed sequential path
+======================================================================
+PICO-MIPS5 SIMULATION PASS: all human-program trials and directed pipeline tests, 0 errors.
+======================================================================
+tb/tb_picoMIPS5.sv:571: $finish called at 7191000 (1ps)

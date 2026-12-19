@@ -1,0 +1,13 @@
+# Yosys synthesis check: DE0 wrapper for the 5-stage pipelined CPU
+# (includes generated 16-instruction ROM prog1.sv and input conditioning)
+read_verilog -sv -I rtl -I rtl/cpu5 \
+    rtl/opcodes.sv rtl/alu.sv rtl/decoder.sv rtl/prog1.sv \
+    rtl/reset_sync.sv rtl/sync_inputs.sv \
+    rtl/cpu5/picoMIPS5.sv rtl/cpu5/picoMIPS5_4test.sv
+hierarchy -check -top picoMIPS5_4test
+proc
+check
+stat
+synth -top picoMIPS5_4test
+check
+stat

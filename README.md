@@ -31,7 +31,28 @@ Measured results (Icarus 13.0, exhaustive self-checking TB [`tb/tb_picoMIPS_pipe
 - DE0 wrapper [`rtl/pipe/picoMIPS_pipe4test.sv`](rtl/pipe/picoMIPS_pipe4test.sv): built-in exhaustive stream source; `LED[7:0]` is a 10 Hz slow monitor of `out_data`, `LED[8]` = `out_sel`, `LED[9]` = valid-seen (actual 1/clock throughput is observed in simulation / with SignalTap on `out_valid/out_data`).
 - Reproduce: `powershell -ExecutionPolicy Bypass -File sim/run_pipe_verification.ps1`.
 
-Full architecture, cycle-by-cycle timing table, exactness argument, synthesis numbers and limitations are in [`docs/PIPELINE.md`](docs/PIPELINE.md). **Scope note:** this is a dedicated streaming datapath for the fixed affine transform, not a general-purpose 5-stage ISA CPU; the scalar picoMIPS core, assembler, ISS and human-handshake demo documented below are retained unchanged as the reference/legacy implementation. A general pipelined CPU (IF/ID/EX/WB with forwarding) would be a different, larger design (see [`docs/PIPELINE.md`](docs/PIPELINE.md) §6–7).
+Full architecture, cycle-by-cycle timing table, exactness argument, synthesis numbers and limitations are in [`docs/PIPELINE.md`](docs/PIPELINE.md). **Scope note:** this is a dedicated streaming datapath for the fixed affine transform, not a general-purpose 5-stage ISA CPU; the scalar picoMIPS core, assembler, ISS and human-handshake demo documented below are retained unchanged as the reference/legacy implementation.
+
+---
+
+## NEW: general-purpose 5-stage pipelined CPU — `picoMIPS5` (IF/ID/EX/MEM/WB + forwarding + stalls + II=1 multiply)
+
+[`rtl/cpu5/picoMIPS5.sv`](rtl/cpu5/picoMIPS5.sv) is a classic five-stage in-order pipeline for the **full picoMIPS ISA** (`INPUT/ADD/ADDI/MULI/HOLD`, same 15-bit encodings, same Q9.2 rounded/saturated datapath, same `ADDI = OUT` convention). The existing 16-instruction human program (`prog/affine.hex`) runs on it unchanged, and the same core runs arbitrary TB-supplied programs through its external `imem_addr/imem_instr` fetch interface.
+
+- **Stages**: IF (`pc` + external ROM) → ID (decode, reg read, WB→ID bypass, HOLD resolution, hazard detect) → EX (operand forwarding, saturating ALU, multiplier stage 1) → MEM (multiplier stage 2: add partials, round half-up, saturate) → WB (write regfile, LED on `led_we`).
+- **Forwarding**: EX/MEM→EX, MEM/WB→EX, MEM/WB→ID. ALU chains (ADDI→ADD, ADD→MULI, …) run at **1 instruction/clock with zero stalls**.
+- **Hazard stall**: a MULI result is final at the end of MEM. Only a consumer **immediately** after MULI stalls — exactly **one bubble**; consumers ≥2 instructions later are covered by forwarding/WB bypass. Taken `HOLD` is resolved in ID as a branch (redirect + flush; self-target polls every 2 clocks, non-self targets supported).
+- **Pipelined multiplier, initiation interval 1**: EX computes two 19-bit partial sums from the low/high nibbles of the signed Q0.7 coefficient using masked shifts/adds only (`$mul = 0`); MEM adds them and rounds/saturates. A **new MULI can enter EX on every clock**; back-to-back independent MULIs stream at 1 multiply/clock.
+- **Measured** (Icarus 13.0, `tb/tb_picoMIPS5.sv`, logs [`docs/logs/cpu5_*`](docs/logs/)):
+  - **Human program**: `(40,40)`, `(41,41)`, `(127,127)`, `(−128,−128)`, `(−127,−105)`, `(48,48)` with SW8-high-at-reset — all LED/GPR/HOLD/wrap checks pass.
+  - **Throughput benchmark**: ADDI + 14 independent MULIs → **15 WB commits in 15 consecutive clocks (IPC = 1)**, **14 MULIs issued in 14 consecutive clocks (II = 1, 0 gaps)**, 0 stalls, all results correct.
+  - **Hazard tests**: MULI→ADD→MULI→ADDI chain stalls **exactly 2 cycles** and produces correct results; dependent MULI→MULI chain stalls 2 cycles with forwarding into the multiplier input; WB→ID bypass test runs with **0 stalls**; non-self `HOLD 0,2` taken branch flushes PC1 correctly.
+  - Verilator 5.050 `-Wall`: **0 warnings / 0 errors** for core and DE0 wrapper. Yosys 0.72: core **1147** generic cells / **179** FFs, wrapper **1308** cells / **219** FFs, **0 latches, 0 `$mul`**, `check` 0 problems. Quartus/Fmax not rerun (not available here).
+- **DE0 wrapper**: [`rtl/cpu5/picoMIPS5_4test.sv`](rtl/cpu5/picoMIPS5_4test.sv) keeps the same `SW_RESET_N/SW_HANDSHAKE/SW_DATA/LED` interface and the same generated `prog1` ROM; the compute section streams at 50 MHz while the human SW8 handshake paces the demo.
+- **Reproduce**: `powershell -ExecutionPolicy Bypass -File sim/run_cpu5_verification.ps1`.
+- **Docs**: full microarchitecture, forwarding/hazard tables, multiplier derivation, per-test evidence, synthesis and limitations in [`docs/CPU5.md`](docs/CPU5.md).
+
+**Three implementations now coexist** (all verified by their own scripts): `rtl/` scalar reference/legacy (707 cells / 105 FFs), `rtl/pipe/` dedicated streaming engine (one affine result every clock, 406 cells / 118 FFs), and `rtl/cpu5/` general-purpose 5-stage pipelined CPU (IPC=1, MULI II=1, 1147 cells / 179 FFs). The scalar docs below remain valid for `rtl/`/`prog/`/`tools/`.
 
 ---
 
@@ -74,9 +95,12 @@ rtl/
   tick_gen.sv       50 MHz -> 10 Hz single-cycle tick
   sync_inputs.sv    2-FF synchronizers + SW8 debounce
   reset_sync.sv     async-assert / sync-deassert reset bridge
-rtl/pipe/           NEW: pipelined streaming engine (1 result/clock)
+rtl/pipe/           NEW: pipelined streaming engine (1 affine result/clock)
   picoMIPS_pipe.sv     5-stage feed-forward pipeline core (406 cells / 118 FFs)
   picoMIPS_pipe4test.sv DE0 wrapper: exhaustive stream source + 10 Hz LED monitor
+rtl/cpu5/           NEW: general-purpose 5-stage pipelined CPU (IF/ID/EX/MEM/WB)
+  picoMIPS5.sv         pipelined ISA core: forwarding, MULI-use stall, 2-stage mul II=1 (1147 cells / 179 FFs)
+  picoMIPS5_4test.sv   DE0 wrapper: reset_sync + sync_inputs + prog1 ROM + core
 tools/
   asm.py               tiny assembler: prog/affine.asm -> rtl/prog1.sv + prog/affine.hex
                        (labels, .word, Q0.7 coefficients; --check, --selftest)
@@ -87,13 +111,16 @@ tb/
   tb_picoMIPS.sv       self-checking core testbench (24 trials) + per-commit TRACE for the ISS
   tb_picoMIPS4test.sv  self-checking board-level testbench (6 trials + glitch test)
   tb_picoMIPS_pipe.sv  NEW: exhaustive streaming TB (65,536 pairs -> 131,072 results, 1/clock)
+  tb_picoMIPS5.sv      NEW: 5-stage CPU TB: human program 6 vectors + throughput/hazard/bypass/HOLD-branch tests
   golden_model.py      exhaustive 65,536-pair golden model / statistics
   iss.py               instruction-set simulator: decodes rtl/prog1.sv and checks every trace
 sim/
   run_verification.ps1       scalar core: asm + Icarus + ISS + Verilator + Yosys + golden
-  run_pipe_verification.ps1  NEW: pipelined engine: exhaustive sim + Verilator + Yosys
-  yosys_core.ys, yosys_top.ys, yosys_pipe_core.ys, yosys_pipe_top.ys
+  run_pipe_verification.ps1  NEW: streaming engine: exhaustive sim + Verilator + Yosys
+  run_cpu5_verification.ps1  NEW: 5-stage CPU: TB + Verilator + Yosys
+  yosys_core.ys, yosys_top.ys, yosys_pipe_core.ys, yosys_pipe_top.ys, yosys_cpu5_core.ys, yosys_cpu5_top.ys
 docs/
+  CPU5.md               NEW: 5-stage pipelined CPU architecture, forwarding/hazards, multiplier, results, limits
   PIPELINE.md           NEW: pipelined streaming engine architecture, timing, results, limits
   REVIEW.md             accepted review report + resolution table
   ALT_REVIEW.md         independent second review (historical record)
@@ -211,7 +238,8 @@ No Quartus project is included; create a project with top `picoMIPS4test`, assig
 Everything below was actually run with Icarus Verilog 13.0, Verilator 5.050 and Yosys 0.72 (open-source, installed under `../tools/` during this review).
 
 - **Scalar core / assembler / ISS (legacy reference)** — reproduce with `sim/run_verification.ps1` (this section).
-- **Pipelined streaming engine (new)** — reproduce with `sim/run_pipe_verification.ps1`; results are summarized in the top section and in [`docs/PIPELINE.md`](docs/PIPELINE.md).
+- **Pipelined streaming engine** — reproduce with `sim/run_pipe_verification.ps1`; results in [`docs/PIPELINE.md`](docs/PIPELINE.md).
+- **General-purpose 5-stage pipelined CPU** — reproduce with `sim/run_cpu5_verification.ps1`; results in [`docs/CPU5.md`](docs/CPU5.md).
 
 Reproduce the scalar-core regression from the repository root:
 

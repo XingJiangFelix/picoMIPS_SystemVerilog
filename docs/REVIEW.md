@@ -22,6 +22,8 @@
 > **后续工程化（方案 C，已落地）**：程序唯一真源改为 `prog/affine.asm`（符号 label + HOLD 符号目标），由 `tools/asm.py` 生成并校验 `rtl/prog1.sv` 与 `prog/affine.hex`；`tb/iss.py` 解析生成的 ROM 并与 RTL 的每提交 `TRACE` 逐指令比对（PC/opcode/Rd/we/wdata/led_we/LED/sw8/data），负向测试可定位被篡改的 ROM 指令；`ADDI = OUT` 的显示约定写入 README/decoder 注释，decoder 的 `is_addi` 重命名为 `led_we`。HOLD 目标现在是 `WAIT_Y`、`SHOW_X` 这类符号名，不再手写地址数字；PC16 重启指令已由方案 A 的 4 位 PC 回绕消除。详见 `VERIFICATION.md` §2.4–2.6。
 >
 > **流水化改造（最新）**：在保留上述标量核作为参考实现的同时，新增了面向"每拍一个结果"吞吐目标的 5 级流式仿射引擎 `rtl/pipe/picoMIPS_pipe.sv`（输入 x/y 交替、输出 x2/y2 交替、1 result/clock、延迟 5 拍、纯移位加无 `$mul`）。全 65,536 对输入穷举仿真 131,072 个结果 0 错；Yosys 核心 406 cells / 118 FFs，顶层 561 cells / 170 FFs；Verilator 0 warnings。架构、时序表与范围说明见 `PIPELINE.md`。
+>
+> **通用 ISA 五级流水 CPU（最新）**：另新增 `rtl/cpu5/picoMIPS5.sv`，保留全部 5 条指令/编码/数学语义，实现 IF/ID/EX/MEM/WB 五级流水、EX/MEM→EX、MEM/WB→EX、WB→ID 转发、MULI 后紧跟消费者的 1 拍停顿，以及两级流水乘法器（每拍可发起新乘法，II=1，无 `$mul`）。现有 16 条人工程序 6 个向量全部通过；基准程序 15 个 WB 连续 15 拍（IPC=1）、14 条 MULI 连续 14 拍发射（II=1）；定向冒险测试精确命中 2 次停顿，WB bypass/HOLD 分支均通过。Yosys 核 1147 cells / 179 FFs；顶层 1308 cells / 219 FFs；Verilator 双 0 告警。详见 `CPU5.md`。
 
 
 > 审查对象：<https://github.com/XingJiangFelix/picoMIPS_SystemVerilog>（默认分支 `main`，commit `262493c`，2022-05-05，Unlicense）

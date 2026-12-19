@@ -1,0 +1,2628 @@
+﻿
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `sim/yosys_cpu5_core.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/opcodes.sv
+Parsing SystemVerilog input from `rtl/opcodes.sv' to AST representation.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/alu.sv
+Parsing SystemVerilog input from `rtl/alu.sv' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/decoder.sv
+Parsing SystemVerilog input from `rtl/decoder.sv' to AST representation.
+Generating RTLIL representation for module `\decoder'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/cpu5/picoMIPS5.sv
+Parsing SystemVerilog input from `rtl/cpu5/picoMIPS5.sv' to AST representation.
+Generating RTLIL representation for module `\picoMIPS5'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \picoMIPS5
+Used module:     \alu
+Used module:     \decoder
+Parameter \W = 11
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\alu'.
+Parameter \W = 11
+Generating RTLIL representation for module `$paramod\alu\W=32'00000000000000000000000000001011'.
+
+5.3. Analyzing design hierarchy..
+Top module:  \picoMIPS5
+Used module:     $paramod\alu\W=32'00000000000000000000000000001011
+Used module:     \decoder
+
+5.4. Analyzing design hierarchy..
+Top module:  \picoMIPS5
+Used module:     $paramod\alu\W=32'00000000000000000000000000001011
+Used module:     \decoder
+Removing unused module `\alu'.
+Removed 1 unused modules.
+
+6. Executing PROC pass (convert processes to netlists).
+
+6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:259$proc$146 in module picoMIPS5.
+Marked 1 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:372$proc$142 in module picoMIPS5.
+Marked 2 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:343$proc$136 in module picoMIPS5.
+Marked 4 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:290$proc$131 in module picoMIPS5.
+Marked 4 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:279$proc$113 in module picoMIPS5.
+Marked 1 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:202$proc$87 in module picoMIPS5.
+Marked 4 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:175$proc$68 in module picoMIPS5.
+Marked 2 switch rules as full_case in process $rtl/cpu5/picoMIPS5.sv:146$proc$36 in module picoMIPS5.
+Marked 2 switch rules as full_case in process $rtl/decoder.sv:29$proc$5 in module decoder.
+Marked 2 switch rules as full_case in process $rtl/alu.sv:28$proc$157 in module $paramod\alu\W=32'00000000000000000000000000001011.
+Removed a total of 0 dead cases.
+
+6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 14 redundant assignments.
+Promoted 36 assignments to connections.
+
+6.4. Executing PROC_INIT pass (extract init attributes).
+
+6.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~24 debug messages>
+
+6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:259$proc$146'.
+     1/2: $2\mul_round_sat$func$rtl/cpu5/picoMIPS5.sv:259$11.$result[10:0]$156
+     2/2: $1\mul_round_sat$func$rtl/cpu5/picoMIPS5.sv:259$11.$result[10:0]$154
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+     1/5: $0\mem_wb_result[10:0]
+     2/5: $0\mem_wb_rd[1:0]
+     3/5: $0\mem_wb_led_we[0:0]
+     4/5: $0\mem_wb_reg_we[0:0]
+     5/5: $0\mem_wb_valid[0:0]
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+     1/8: $0\ex_mem_mul_hi[18:0]
+     2/8: $0\ex_mem_mul_lo[18:0]
+     3/8: $0\ex_mem_result[10:0]
+     4/8: $0\ex_mem_rd[1:0]
+     5/8: $0\ex_mem_led_we[0:0]
+     6/8: $0\ex_mem_reg_we[0:0]
+     7/8: $0\ex_mem_is_mul[0:0]
+     8/8: $0\ex_mem_valid[0:0]
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+     1/15: $0\id_ex_valid[0:0]
+     2/15: $0\id_ex_imm8[7:0]
+     3/15: $0\id_ex_sw_q[10:0]
+     4/15: $0\id_ex_rd_val[10:0]
+     5/15: $0\id_ex_rs_val[10:0]
+     6/15: $0\id_ex_rd_no[1:0]
+     7/15: $0\id_ex_rs_no[1:0]
+     8/15: $0\id_ex_wr_sw[0:0]
+     9/15: $0\id_ex_op_b_imm[0:0]
+    10/15: $0\id_ex_led_we[0:0]
+    11/15: $0\id_ex_reg_we[0:0]
+    12/15: $0\id_ex_is_mul[0:0]
+    13/15: $0\if_id_instr[14:0]
+    14/15: $0\if_id_valid[0:0]
+    15/15: $0\pc[3:0]
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+     1/9: $4\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$130
+     2/9: $3\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$128
+     3/9: $2\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$122
+     4/9: $2\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.t[15:0]$124
+     5/9: $2\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.q[10:0]$123
+     6/9: $1\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.t[15:0]$120
+     7/9: $1\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.q[10:0]$119
+     8/9: $1\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$118
+     9/9: $0\LED[7:0]
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:202$proc$87'.
+     1/1: $1\ex_result[10:0]
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
+     1/4: $2\fwd_rd[10:0]
+     2/4: $1\fwd_rd[10:0]
+     3/4: $2\fwd_rs[10:0]
+     4/4: $1\fwd_rs[10:0]
+Creating decoders for process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+     1/11: $2$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$56
+     2/11: $2$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_DATA[10:0]$55
+     3/11: $2$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_ADDR[1:0]$54
+     4/11: $1$fordecl_block$7.i[31:0]$46
+     5/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$50
+     6/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$49
+     7/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$48
+     8/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$47
+     9/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$53
+    10/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_DATA[10:0]$52
+    11/11: $1$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_ADDR[1:0]$51
+Creating decoders for process `\decoder.$rtl/decoder.sv:29$proc$5'.
+     1/7: $2\pc_inc[0:0]
+     2/7: $1\wr_sw[0:0]
+     3/7: $1\reg_we[0:0]
+     4/7: $1\led_we[0:0]
+     5/7: $1\is_mul[0:0]
+     6/7: $1\op_b_imm[0:0]
+     7/7: $1\pc_inc[0:0]
+Creating decoders for process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$157'.
+     1/2: $2\result[10:0]
+     2/2: $1\result[10:0]
+
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\picoMIPS5.\mul_round_sat$func$rtl/cpu5/picoMIPS5.sv:259$9.$result' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:259$proc$146'.
+No latch inferred for signal `\picoMIPS5.\t0' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t1' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t2' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t3' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t4' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t5' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t6' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\t7' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\mul_p_lo' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\mul_p_hi' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+No latch inferred for signal `\picoMIPS5.\ex_result' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:202$proc$87'.
+No latch inferred for signal `\picoMIPS5.\fwd_rs' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
+No latch inferred for signal `\picoMIPS5.\fwd_rd' from process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
+No latch inferred for signal `\decoder.\pc_inc' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\reg_we' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\op_b_imm' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\wr_sw' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\is_mul' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `\decoder.\led_we' from process `\decoder.$rtl/decoder.sv:29$proc$5'.
+No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\result' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$157'.
+No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\sum' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$157'.
+
+6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\picoMIPS5.\mem_wb_valid' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+  created $dff cell `$procdff$552' with positive edge clock.
+Creating register for signal `\picoMIPS5.\mem_wb_reg_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+  created $dff cell `$procdff$553' with positive edge clock.
+Creating register for signal `\picoMIPS5.\mem_wb_led_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+  created $dff cell `$procdff$554' with positive edge clock.
+Creating register for signal `\picoMIPS5.\mem_wb_rd' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+  created $dff cell `$procdff$555' with positive edge clock.
+Creating register for signal `\picoMIPS5.\mem_wb_result' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+  created $dff cell `$procdff$556' with positive edge clock.
+Creating register for signal `\picoMIPS5.\ex_mem_valid' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+  created $dff cell `$procdff$557' with positive edge clock.
+Creating register for signal `\picoMIPS5.\ex_mem_is_mul' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+  created $dff cell `$procdff$558' with positive edge clock.
+Creating register for signal `\picoMIPS5.\ex_mem_reg_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+  created $dff cell `$procdff$559' with positive edge clock.
+Creating register for signal `\picoMIPS5.\ex_mem_led_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+  created $dff cell `$procdff$560' with positive edge clock.
+Creating register for signal `\picoMIPS5.\ex_mem_rd' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+  created $dff cell `$procdff$561' with positive edge clock.
+Creating register for signal `\picoMIPS5.\ex_mem_result' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+  created $dff cell `$procdff$562' with positive edge clock.
+Creating register for signal `\picoMIPS5.\ex_mem_mul_lo' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+  created $dff cell `$procdff$563' with positive edge clock.
+Creating register for signal `\picoMIPS5.\ex_mem_mul_hi' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+  created $dff cell `$procdff$564' with positive edge clock.
+Creating register for signal `\picoMIPS5.\pc' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$565' with positive edge clock.
+Creating register for signal `\picoMIPS5.\if_id_valid' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$566' with positive edge clock.
+Creating register for signal `\picoMIPS5.\if_id_instr' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$567' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_valid' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$568' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_is_mul' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$569' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_reg_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$570' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_led_we' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$571' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_op_b_imm' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$572' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_wr_sw' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$573' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_rs_no' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$574' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_rd_no' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$575' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_rs_val' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$576' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_rd_val' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$577' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_sw_q' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$578' with positive edge clock.
+Creating register for signal `\picoMIPS5.\id_ex_imm8' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+  created $dff cell `$procdff$579' with positive edge clock.
+Creating register for signal `\picoMIPS5.\LED' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+  created $dff cell `$procdff$580' with positive edge clock.
+Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+  created $dff cell `$procdff$581' with positive edge clock.
+Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.q' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+  created $dff cell `$procdff$582' with positive edge clock.
+Creating register for signal `\picoMIPS5.\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.t' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+  created $dff cell `$procdff$583' with positive edge clock.
+Creating register for signal `\picoMIPS5.$fordecl_block$7.i' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+  created $dff cell `$procdff$584' with positive edge clock.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+  created $dff cell `$procdff$585' with positive edge clock.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+  created $dff cell `$procdff$586' with positive edge clock.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+  created $dff cell `$procdff$587' with positive edge clock.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+  created $dff cell `$procdff$588' with positive edge clock.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_ADDR' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+  created $dff cell `$procdff$589' with positive edge clock.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_DATA' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+  created $dff cell `$procdff$590' with positive edge clock.
+Creating register for signal `\picoMIPS5.$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN' using process `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+  created $dff cell `$procdff$591' with positive edge clock.
+
+6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:259$proc$146'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:259$proc$146'.
+Found and cleaned up 1 empty switch in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:372$proc$142'.
+Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:343$proc$136'.
+Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:290$proc$131'.
+Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:279$proc$113'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:222$proc$88'.
+Found and cleaned up 1 empty switch in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:202$proc$87'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:202$proc$87'.
+Found and cleaned up 4 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:175$proc$68'.
+Found and cleaned up 2 empty switches in `\picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Removing empty process `picoMIPS5.$rtl/cpu5/picoMIPS5.sv:146$proc$36'.
+Found and cleaned up 2 empty switches in `\decoder.$rtl/decoder.sv:29$proc$5'.
+Removing empty process `decoder.$rtl/decoder.sv:29$proc$5'.
+Found and cleaned up 2 empty switches in `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$157'.
+Removing empty process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$157'.
+Cleaned up 24 empty switches.
+
+6.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~59 debug messages>
+Optimizing module decoder.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module picoMIPS5...
+Checking module decoder...
+Checking module $paramod\alu\W=32'00000000000000000000000000001011...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== picoMIPS5 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      504 wires
+     3236 wire bits
+       88 public wires
+      689 public wire bits
+        7 ports
+       38 port bits
+        1 memories
+       44 memory bits
+      244 cells
+       10   $add
+       40   $dff
+       13   $eq
+        2   $gt
+       30   $logic_and
+        9   $logic_not
+        3   $logic_or
+        2   $lt
+        2   $memrd
+        5   $memwr_v2
+      127   $mux
+        1   $neg
+        2 submodules
+        1   $paramod\alu\W=32'00000000000000000000000000001011
+        1   decoder
+
+=== decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       43 wires
+       45 wire bits
+        9 public wires
+       11 public wire bits
+        9 ports
+       11 port bits
+       20 cells
+       10   $eq
+        2   $logic_not
+        6   $mux
+        2   $pmux
+
+=== $paramod\alu\W=32'00000000000000000000000000001011 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       17 wires
+      140 wire bits
+        4 public wires
+       45 public wire bits
+        3 ports
+       33 port bits
+        6 cells
+        1   $add
+        1   $gt
+        1   $lt
+        3   $mux
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      270 picoMIPS5
+        6 $paramod\alu\W=32'00000000000000000000000000001011
+       20 decoder
+
+        +----------Count including submodules.
+        | 
+      564 wires
+     3421 wire bits
+      101 public wires
+      745 public wire bits
+       19 ports
+       82 port bits
+        1 memories
+       44 memory bits
+        - processes
+      270 cells
+       11   $add
+       40   $dff
+       23   $eq
+        3   $gt
+       30   $logic_and
+       11   $logic_not
+        3   $logic_or
+        3   $lt
+        2   $memrd
+        5   $memwr_v2
+      136   $mux
+        1   $neg
+        2   $pmux
+        2 submodules
+        1   $paramod\alu\W=32'00000000000000000000000000001011
+        1   decoder
+
+9. Executing SYNTH pass.
+
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1.1. Analyzing design hierarchy..
+Top module:  \picoMIPS5
+Used module:     $paramod\alu\W=32'00000000000000000000000000001011
+Used module:     \decoder
+
+9.1.2. Analyzing design hierarchy..
+Top module:  \picoMIPS5
+Used module:     $paramod\alu\W=32'00000000000000000000000000001011
+Used module:     \decoder
+Removed 0 unused modules.
+
+9.2. Executing PROC pass (convert processes to netlists).
+
+9.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+9.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+9.2.4. Executing PROC_INIT pass (extract init attributes).
+
+9.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+9.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+9.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+9.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+9.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+9.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.4. Executing CHECK pass (checking for obvious problems).
+Checking module picoMIPS5...
+Checking module decoder...
+Checking module $paramod\alu\W=32'00000000000000000000000000001011...
+Found and reported 0 problems.
+
+9.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 26 unused cells and 294 unused wires.
+<suppressed ~31 debug messages>
+
+9.6. Executing OPT pass (performing simple optimizations).
+
+9.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 220 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 211 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 210 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `\decoder'.
+Computing hashes of 20 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Computing hashes of 14 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+<suppressed ~18 debug messages>
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 6 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 16 cells.
+
+9.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$480.
+    dead port 2/2 on $mux $procmux$474.
+    dead port 2/2 on $mux $procmux$468.
+    dead port 1/2 on $mux $procmux$459.
+    dead port 1/2 on $mux $procmux$450.
+    dead port 2/2 on $mux $procmux$408.
+    dead port 2/2 on $mux $procmux$405.
+    dead port 2/2 on $mux $procmux$399.
+    dead port 2/2 on $mux $procmux$396.
+    dead port 1/2 on $mux $procmux$394.
+    dead port 1/2 on $mux $procmux$165.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$510.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$547.
+Removed 13 multiplexer ports.
+<suppressed ~181 debug messages>
+
+9.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+    Consolidated identical input bits for $mux cell $procmux$465:
+      Old ports: A=11'00000000000, B=11'11111111111, Y=$procmux$465_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$465_Y [0]
+      New connections: $procmux$465_Y [10:1] = { $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] $procmux$465_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$489:
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0]
+      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$14_EN[10:0]$40 [0] }
+    Consolidated identical input bits for $mux cell $procmux$486:
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0]
+      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$15_EN[10:0]$41 [0] }
+    Consolidated identical input bits for $mux cell $procmux$495:
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0]
+      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$12_EN[10:0]$38 [0] }
+    Consolidated identical input bits for $mux cell $procmux$492:
+      Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39
+      New ports: A=1'1, B=1'0, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0]
+      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:149$13_EN[10:0]$39 [0] }
+  Optimizing cells in module \picoMIPS5.
+    Consolidated identical input bits for $mux cell $procmux$498:
+      Old ports: A=11'00000000000, B=$2$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$56, Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44
+      New ports: A=1'0, B=$procmux$465_Y [0], Y=$0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0]
+      New connections: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [10:1] = { $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] }
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+    New ctrl vector for $pmux cell $procmux$521: $auto$opt_reduce.cc:137:opt_pmux$598
+    New ctrl vector for $pmux cell $procmux$537: $auto$opt_reduce.cc:137:opt_pmux$600
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 8 changes.
+
+9.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 199 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 196 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 5 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 3 cells.
+
+9.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~3 debug messages>
+
+9.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~162 debug messages>
+
+9.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 196 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 5 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.7. Executing FSM pass (extract and optimize FSM).
+
+9.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+9.8. Executing OPT pass (performing simple optimizations).
+
+9.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 196 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 5 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~162 debug messages>
+
+9.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 196 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 5 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$552 ($dff) from module picoMIPS5 (D = \ex_mem_valid, Q = \mem_wb_valid, rval = 1'0).
+Adding SRST signal on $procdff$566 ($dff) from module picoMIPS5 (D = $procmux$372_Y, Q = \if_id_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$602 ($sdff) from module picoMIPS5 (D = 1'1, Q = \if_id_valid).
+Adding SRST signal on $procdff$553 ($dff) from module picoMIPS5 (D = $rtl/cpu5/picoMIPS5.sv:177$logic_and$69_Y, Q = \mem_wb_reg_we, rval = 1'0).
+Adding SRST signal on $procdff$554 ($dff) from module picoMIPS5 (D = $rtl/cpu5/picoMIPS5.sv:382$logic_and$145_Y, Q = \mem_wb_led_we, rval = 1'0).
+Adding SRST signal on $procdff$555 ($dff) from module picoMIPS5 (D = \ex_mem_rd, Q = \mem_wb_rd, rval = 2'00).
+Adding SRST signal on $procdff$556 ($dff) from module picoMIPS5 (D = \mem_result, Q = \mem_wb_result, rval = 11'00000000000).
+Adding SRST signal on $procdff$557 ($dff) from module picoMIPS5 (D = \id_ex_valid, Q = \ex_mem_valid, rval = 1'0).
+Adding SRST signal on $procdff$558 ($dff) from module picoMIPS5 (D = $procmux$187_CMP, Q = \ex_mem_is_mul, rval = 1'0).
+Adding SRST signal on $procdff$560 ($dff) from module picoMIPS5 (D = $rtl/cpu5/picoMIPS5.sv:357$logic_and$140_Y, Q = \ex_mem_led_we, rval = 1'0).
+Adding SRST signal on $procdff$561 ($dff) from module picoMIPS5 (D = \id_ex_rd_no, Q = \ex_mem_rd, rval = 2'00).
+Adding SRST signal on $procdff$562 ($dff) from module picoMIPS5 (D = \ex_result, Q = \ex_mem_result, rval = 11'00000000000).
+Adding SRST signal on $procdff$563 ($dff) from module picoMIPS5 (D = \mul_p_lo, Q = \ex_mem_mul_lo, rval = 19'0000000000000000000).
+Adding SRST signal on $procdff$567 ($dff) from module picoMIPS5 (D = $procmux$366_Y, Q = \if_id_instr, rval = 15'000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$624 ($sdff) from module picoMIPS5 (D = \imem_instr, Q = \if_id_instr).
+Adding SRST signal on $procdff$565 ($dff) from module picoMIPS5 (D = $procmux$384_Y, Q = \pc, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$632 ($sdff) from module picoMIPS5 (D = $procmux$384_Y, Q = \pc).
+Adding SRST signal on $procdff$568 ($dff) from module picoMIPS5 (D = $procmux$219_Y, Q = \id_ex_valid, rval = 1'0).
+Adding SRST signal on $procdff$569 ($dff) from module picoMIPS5 (D = $procmux$357_Y, Q = \id_ex_is_mul, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$641 ($sdff) from module picoMIPS5 (D = \dec_is_mul, Q = \id_ex_is_mul).
+Adding SRST signal on $procdff$559 ($dff) from module picoMIPS5 (D = $rtl/cpu5/picoMIPS5.sv:356$logic_and$139_Y, Q = \ex_mem_reg_we, rval = 1'0).
+Adding SRST signal on $procdff$570 ($dff) from module picoMIPS5 (D = $procmux$345_Y, Q = \id_ex_reg_we, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$650 ($sdff) from module picoMIPS5 (D = \dec_reg_we, Q = \id_ex_reg_we).
+Adding SRST signal on $procdff$564 ($dff) from module picoMIPS5 (D = \mul_p_hi, Q = \ex_mem_mul_hi, rval = 19'0000000000000000000).
+Adding SRST signal on $procdff$571 ($dff) from module picoMIPS5 (D = $procmux$333_Y, Q = \id_ex_led_we, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$661 ($sdff) from module picoMIPS5 (D = \dec_led_we, Q = \id_ex_led_we).
+Adding SRST signal on $procdff$580 ($dff) from module picoMIPS5 (D = $procmux$438_Y, Q = \LED, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$669 ($sdff) from module picoMIPS5 (D = $3\q_to_led$func$rtl/cpu5/picoMIPS5.sv:283$10.$result[7:0]$128, Q = \LED).
+Adding SRST signal on $procdff$579 ($dff) from module picoMIPS5 (D = $procmux$237_Y, Q = \id_ex_imm8, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$671 ($sdff) from module picoMIPS5 (D = \if_id_instr [7:0], Q = \id_ex_imm8).
+Adding SRST signal on $procdff$578 ($dff) from module picoMIPS5 (D = $procmux$249_Y, Q = \id_ex_sw_q, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$679 ($sdff) from module picoMIPS5 (D = { \sw_data [7] \sw_data 2'00 }, Q = \id_ex_sw_q).
+Adding SRST signal on $procdff$577 ($dff) from module picoMIPS5 (D = $procmux$261_Y, Q = \id_ex_rd_val, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$687 ($sdff) from module picoMIPS5 (D = \id_rd_val, Q = \id_ex_rd_val).
+Adding SRST signal on $procdff$576 ($dff) from module picoMIPS5 (D = $procmux$273_Y, Q = \id_ex_rs_val, rval = 11'00000000000).
+Adding EN signal on $auto$ff.cc:337:slice$695 ($sdff) from module picoMIPS5 (D = \id_rs_val, Q = \id_ex_rs_val).
+Adding SRST signal on $procdff$575 ($dff) from module picoMIPS5 (D = $procmux$285_Y, Q = \id_ex_rd_no, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$703 ($sdff) from module picoMIPS5 (D = \if_id_instr [11:10], Q = \id_ex_rd_no).
+Adding SRST signal on $procdff$574 ($dff) from module picoMIPS5 (D = $procmux$297_Y, Q = \id_ex_rs_no, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$711 ($sdff) from module picoMIPS5 (D = \if_id_instr [9:8], Q = \id_ex_rs_no).
+Adding SRST signal on $procdff$573 ($dff) from module picoMIPS5 (D = $procmux$309_Y, Q = \id_ex_wr_sw, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$719 ($sdff) from module picoMIPS5 (D = \dec_wr_sw, Q = \id_ex_wr_sw).
+Adding SRST signal on $procdff$572 ($dff) from module picoMIPS5 (D = $procmux$321_Y, Q = \id_ex_op_b_imm, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$727 ($sdff) from module picoMIPS5 (D = \dec_op_b_imm, Q = \id_ex_op_b_imm).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$680 ($sdffe) from module picoMIPS5.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$680 ($sdffe) from module picoMIPS5.
+
+9.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 72 unused cells and 72 unused wires.
+<suppressed ~73 debug messages>
+
+9.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+9.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 169 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 144 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 134 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+<suppressed ~105 debug messages>
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 5 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 35 cells.
+
+9.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$616 ($sdff) from module picoMIPS5 (D = \alu_result [1:0], Q = \ex_mem_result [1:0], rval = 2'00).
+
+9.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 0 unused cells and 35 unused wires.
+<suppressed ~1 debug messages>
+
+9.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+9.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+    New input vector for $reduce_or cell $auto$simple.cc:256:combine_resets$738: { $procmux$187_CMP \id_ex_wr_sw $auto$rtlil.cc:3198:Not$604 }
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 1 changes.
+
+9.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 136 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 5 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.8.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.8.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+9.8.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.8.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 136 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 5 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.8.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.8.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.8.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.8.30. Finished fast OPT passes. (There is nothing left to do.)
+
+9.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 30 address bits (of 32) from memory init port picoMIPS5.$auto$proc_memwr.cc:46:proc_memwr$592 (regfile).
+Removed top 30 address bits (of 32) from memory init port picoMIPS5.$auto$proc_memwr.cc:46:proc_memwr$593 (regfile).
+Removed top 30 address bits (of 32) from memory init port picoMIPS5.$auto$proc_memwr.cc:46:proc_memwr$594 (regfile).
+Removed top 30 address bits (of 32) from memory init port picoMIPS5.$auto$proc_memwr.cc:46:proc_memwr$595 (regfile).
+Removed top 1 bits (of 3) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:121$eq$22 ($eq).
+Removed top 1 bits (of 3) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:121$eq$24 ($eq).
+Removed top 2 bits (of 3) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:122$eq$26 ($eq).
+Removed top 1 bits (of 9) from FF cell picoMIPS5.$auto$ff.cc:337:slice$735 ($sdffe).
+Converting cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:269$add$125 ($add) from unsigned to signed.
+Removed top 5 bits (of 16) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:269$add$125 ($add).
+Removed top 13 bits (of 16) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:269$add$125 ($add).
+Removed top 4 bits (of 16) from port Y of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:269$add$125 ($add).
+Removed top 6 bits (of 16) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:270$gt$127 ($gt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:270$gt$127 ($gt).
+Removed top 6 bits (of 16) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:272$lt$129 ($lt).
+Removed top 8 bits (of 16) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:272$lt$129 ($lt).
+Removed top 11 bits (of 19) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:246$add$151 ($add).
+Removed top 7 bits (of 19) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:247$gt$153 ($gt).
+Removed top 8 bits (of 19) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:247$gt$153 ($gt).
+Removed top 7 bits (of 19) from port A of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:249$lt$155 ($lt).
+Removed top 8 bits (of 19) from port B of cell picoMIPS5.$rtl/cpu5/picoMIPS5.sv:249$lt$155 ($lt).
+Removed top 2 bits (of 3) from port B of cell decoder.$procmux$524_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell decoder.$procmux$538_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell decoder.$procmux$539_CMP0 ($eq).
+Converting cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$158 ($add) from unsigned to signed.
+Removed top 1 bits (of 12) from port A of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$158 ($add).
+Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:29$add$158 ($add).
+Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:30$gt$159 ($gt).
+Removed top 1 bits (of 12) from port B of cell $paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:32$lt$160 ($lt).
+
+9.10. Executing PEEPOPT pass (run peephole optimizers).
+
+9.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module picoMIPS5:
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:246$add$151 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:320$add$133 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:269$add$125 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:258$add$111 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$110 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$109 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$108 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$107 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$106 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$105 ($add).
+  creating $macc model for $rtl/cpu5/picoMIPS5.sv:230$neg$103 ($neg).
+  merging $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$105 into $rtl/cpu5/picoMIPS5.sv:231$add$106.
+  merging $macc model for $rtl/cpu5/picoMIPS5.sv:231$add$106 into $rtl/cpu5/picoMIPS5.sv:231$add$107.
+  merging $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$108 into $rtl/cpu5/picoMIPS5.sv:232$add$109.
+  merging $macc model for $rtl/cpu5/picoMIPS5.sv:232$add$109 into $rtl/cpu5/picoMIPS5.sv:232$add$110.
+  merging $macc model for $rtl/cpu5/picoMIPS5.sv:258$add$111 into $rtl/cpu5/picoMIPS5.sv:246$add$151.
+  creating $alu model for $macc $rtl/cpu5/picoMIPS5.sv:230$neg$103.
+  creating $alu model for $macc $rtl/cpu5/picoMIPS5.sv:269$add$125.
+  creating $alu model for $macc $rtl/cpu5/picoMIPS5.sv:320$add$133.
+  creating $macc cell for $rtl/cpu5/picoMIPS5.sv:232$add$110: $auto$alumacc.cc:427:replace_macc$740
+  creating $macc cell for $rtl/cpu5/picoMIPS5.sv:231$add$107: $auto$alumacc.cc:427:replace_macc$741
+  creating $macc cell for $rtl/cpu5/picoMIPS5.sv:246$add$151: $auto$alumacc.cc:427:replace_macc$742
+  creating $alu model for $rtl/cpu5/picoMIPS5.sv:249$lt$155 ($lt): new $alu
+  creating $alu model for $rtl/cpu5/picoMIPS5.sv:247$gt$153 ($gt): new $alu
+  creating $alu model for $rtl/cpu5/picoMIPS5.sv:272$lt$129 ($lt): new $alu
+  creating $alu model for $rtl/cpu5/picoMIPS5.sv:270$gt$127 ($gt): new $alu
+  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:270$gt$127: $auto$alumacc.cc:578:replace_alu$747
+  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:272$lt$129: $auto$alumacc.cc:578:replace_alu$760
+  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:247$gt$153: $auto$alumacc.cc:578:replace_alu$767
+  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:249$lt$155: $auto$alumacc.cc:578:replace_alu$780
+  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:320$add$133: $auto$alumacc.cc:578:replace_alu$787
+  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:269$add$125: $auto$alumacc.cc:578:replace_alu$790
+  creating $alu cell for $rtl/cpu5/picoMIPS5.sv:230$neg$103: $auto$alumacc.cc:578:replace_alu$793
+  created 7 $alu and 3 $macc cells.
+Extracting $alu and $macc cells in module decoder:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\alu\W=32'00000000000000000000000000001011:
+  creating $macc model for $rtl/alu.sv:29$add$158 ($add).
+  creating $alu model for $macc $rtl/alu.sv:29$add$158.
+  creating $alu model for $rtl/alu.sv:32$lt$160 ($lt): new $alu
+  creating $alu model for $rtl/alu.sv:30$gt$159 ($gt): new $alu
+  creating $alu cell for $rtl/alu.sv:30$gt$159: $auto$alumacc.cc:578:replace_alu$798
+  creating $alu cell for $rtl/alu.sv:32$lt$160: $auto$alumacc.cc:578:replace_alu$811
+  creating $alu cell for $rtl/alu.sv:29$add$158: $auto$alumacc.cc:578:replace_alu$818
+  created 3 $alu and 0 $macc cells.
+
+9.13. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module picoMIPS5 that may be considered for resource sharing.
+  Analyzing resource sharing options for $rtl/cpu5/picoMIPS5.sv:155$memrd$57$\regfile ($memrd):
+    Found 1 activation_patterns using ctrl signal \wb_fwd_rd.
+    Found 1 candidates: $rtl/cpu5/picoMIPS5.sv:156$memrd$58$\regfile
+    Analyzing resource sharing with $rtl/cpu5/picoMIPS5.sv:156$memrd$58$\regfile ($memrd):
+      Found 1 activation_patterns using ctrl signal \wb_fwd_rs.
+      Activation pattern for cell $rtl/cpu5/picoMIPS5.sv:155$memrd$57$\regfile: \wb_fwd_rd = 1'0
+      Activation pattern for cell $rtl/cpu5/picoMIPS5.sv:156$memrd$58$\regfile: \wb_fwd_rs = 1'0
+      Size of SAT problem: 5 cells, 55 variables, 128 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { \wb_fwd_rd \wb_fwd_rs } = 2'00
+  Analyzing resource sharing options for $rtl/cpu5/picoMIPS5.sv:156$memrd$58$\regfile ($memrd):
+    Found 1 activation_patterns using ctrl signal \wb_fwd_rs.
+    No candidates found.
+
+9.14. Executing OPT pass (performing simple optimizations).
+
+9.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~2 debug messages>
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+<suppressed ~1 debug messages>
+
+9.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 150 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 12 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+9.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 150 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 12 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 8 unused cells and 14 unused wires.
+<suppressed ~11 debug messages>
+
+9.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+9.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 143 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 15 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 11 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.15. Executing MEMORY pass.
+
+9.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+9.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 6 transformations.
+
+9.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing picoMIPS5.regfile write port 0.
+  Analyzing picoMIPS5.regfile write port 1.
+  Analyzing picoMIPS5.regfile write port 2.
+  Analyzing picoMIPS5.regfile write port 3.
+  Analyzing picoMIPS5.regfile write port 4.
+
+9.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+9.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\regfile'[0] in module `\picoMIPS5':
+    merging output FF to cell.
+    Write port 0: don't care on collision.
+    Write port 1: don't care on collision.
+    Write port 2: don't care on collision.
+    Write port 3: don't care on collision.
+    Write port 4: transparent.
+Checking read port `\regfile'[1] in module `\picoMIPS5':
+    merging output FF to cell.
+    Write port 0: don't care on collision.
+    Write port 1: don't care on collision.
+    Write port 2: don't care on collision.
+    Write port 3: don't care on collision.
+    Write port 4: transparent.
+
+9.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 8 unused cells and 30 unused wires.
+<suppressed ~15 debug messages>
+
+9.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory picoMIPS5.regfile by address:
+Consolidating write ports of memory picoMIPS5.regfile by address:
+  Merging ports 0, 1 (address 2'00).
+  Merging ports 0, 2 (address 2'00).
+Consolidating write ports of memory picoMIPS5.regfile by address:
+Consolidating write ports of memory picoMIPS5.regfile using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 11: ports 1, 2.
+  Common input cone for all EN signals: 4 cells.
+  Size of unconstrained SAT problem: 29 variables, 66 clauses
+  Merging port 2 into port 1.
+
+9.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+9.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.17. Executing OPT pass (performing simple optimizations).
+
+9.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~13 debug messages>
+Optimizing module decoder.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+<suppressed ~1 debug messages>
+
+9.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 144 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 142 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\decoder'.
+Computing hashes of 10 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 21 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 2 cells.
+
+9.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 27 unused cells and 42 unused wires.
+<suppressed ~30 debug messages>
+
+9.17.5. Finished fast OPT passes.
+
+9.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \regfile in module \picoMIPS5:
+  created 4 $dff cells and 0 static cells of width 11.
+Extracted data FF from read port 0 of picoMIPS5.regfile: $\regfile$rdreg[0]
+Extracted data FF from read port 1 of picoMIPS5.regfile: $\regfile$rdreg[1]
+  read interface: 2 $dff and 6 $mux cells.
+  write interface: 8 write mux blocks.
+
+9.19. Executing OPT pass (performing simple optimizations).
+
+9.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~27 debug messages>
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 173 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 10 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 11 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $auto$memory_share.cc:454:consolidate_wr_using_sat$856: $0$memwr$\regfile$rtl/cpu5/picoMIPS5.sv:151$16_EN[10:0]$44 [0] -> 1'1
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+9.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:229$ternary$101:
+      Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs 6'000000 }, Y=\t6
+      New ports: A=11'00000000000, B=\fwd_rs, Y=\t6 [16:6]
+      New connections: { \t6 [18:17] \t6 [5:0] } = { \t6 [16] \t6 [16] 6'000000 }
+    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:228$ternary$99:
+      Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 5'00000 }, Y=\t5
+      New ports: A=11'00000000000, B=\fwd_rs, Y=\t5 [15:5]
+      New connections: { \t5 [18:16] \t5 [4:0] } = { \t5 [15] \t5 [15] \t5 [15] 5'00000 }
+    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:227$ternary$97:
+      Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 4'0000 }, Y=\t4
+      New ports: A=11'00000000000, B=\fwd_rs, Y=\t4 [14:4]
+      New connections: { \t4 [18:15] \t4 [3:0] } = { \t4 [14] \t4 [14] \t4 [14] \t4 [14] 4'0000 }
+    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:226$ternary$95:
+      Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 3'000 }, Y=\t3
+      New ports: A=11'00000000000, B=\fwd_rs, Y=\t3 [13:3]
+      New connections: { \t3 [18:14] \t3 [2:0] } = { \t3 [13] \t3 [13] \t3 [13] \t3 [13] \t3 [13] 3'000 }
+    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:225$ternary$93:
+      Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 2'00 }, Y=\t2
+      New ports: A=11'00000000000, B=\fwd_rs, Y=\t2 [12:2]
+      New connections: { \t2 [18:13] \t2 [1:0] } = { \t2 [12] \t2 [12] \t2 [12] \t2 [12] \t2 [12] \t2 [12] 2'00 }
+    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:224$ternary$91:
+      Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs 1'0 }, Y=\t1
+      New ports: A=11'00000000000, B=\fwd_rs, Y=\t1 [11:1]
+      New connections: { \t1 [18:12] \t1 [0] } = { \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] 1'0 }
+    Consolidated identical input bits for $mux cell $rtl/cpu5/picoMIPS5.sv:223$ternary$89:
+      Old ports: A=19'0000000000000000000, B={ \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs [10] \fwd_rs }, Y=\t0
+      New ports: A=11'00000000000, B=\fwd_rs, Y=\t0 [10:0]
+      New connections: \t0 [18:11] = { \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] }
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 7 changes.
+
+9.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 173 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 10 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 11 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.19.6. Executing OPT_SHARE pass.
+
+9.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 15 unused cells and 44 unused wires.
+<suppressed ~16 debug messages>
+
+9.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~1 debug messages>
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~70 debug messages>
+
+9.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 158 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 10 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 11 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.19.14. Executing OPT_SHARE pass.
+
+9.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\regfile[0]$911 ($dff) from module picoMIPS5 (D = $memory\regfile$wrmux[0][1][0]$y$982, Q = \regfile[0]).
+Adding EN signal on $memory\regfile[1]$913 ($dff) from module picoMIPS5 (D = $memory\regfile$wrmux[1][1][0]$y$994, Q = \regfile[1]).
+Adding EN signal on $memory\regfile[2]$915 ($dff) from module picoMIPS5 (D = $memory\regfile$wrmux[2][1][0]$y$1006, Q = \regfile[2]).
+Adding EN signal on $memory\regfile[3]$917 ($dff) from module picoMIPS5 (D = $auto$rtlil.cc:3334:Mux$854, Q = \regfile[3]).
+
+9.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+9.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~3 debug messages>
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~59 debug messages>
+
+9.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 157 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 10 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 11 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.19.22. Executing OPT_SHARE pass.
+
+9.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$1017 ($dffe) from module picoMIPS5 (D = $auto$rtlil.cc:3334:Mux$854, Q = \regfile[0], rval = 11'00000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$1020 ($dffe) from module picoMIPS5 (D = $auto$rtlil.cc:3334:Mux$854, Q = \regfile[1], rval = 11'00000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$1023 ($dffe) from module picoMIPS5 (D = $auto$rtlil.cc:3334:Mux$854, Q = \regfile[2], rval = 11'00000000000).
+
+9.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 3 unused cells and 6 unused wires.
+<suppressed ~4 debug messages>
+
+9.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.19.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.19.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \picoMIPS5..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod\alu\W=32'00000000000000000000000000001011..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~53 debug messages>
+
+9.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \picoMIPS5.
+  Optimizing cells in module \decoder.
+  Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
+Performed a total of 0 changes.
+
+9.19.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 154 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 10 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 11 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.19.30. Executing OPT_SHARE pass.
+
+9.19.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.19.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.19.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.19.34. Finished fast OPT passes. (There is nothing left to do.)
+
+9.20. Executing TECHMAP pass (map to technology primitives).
+
+9.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+9.20.2. Continuing TECHMAP pass.
+Using template $paramod$deafafb16fafe19a693b92dae5ac8d424ab0a93e\_90_alu for cells of type $alu.
+Using template $paramod$b7ff31e4d19bece1e1a9bba3357d709c0a70aa14\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$c262a9eba992bd375aee69244ae82bb2c8f55fe5\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { \t4 [14] \t4 [14] \t4 [14] \t4 [14] \t4 [14:4] 4'0000 } (19 bits, signed)
+  add { \t5 [15] \t5 [15] \t5 [15] \t5 [15:5] 5'00000 } (19 bits, signed)
+  add { \t6 [16] \t6 [16] \t6 [16:6] 6'000000 } (19 bits, signed)
+  add \t7 (19 bits, signed)
+  add { \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10] \t0 [10:0] } (19 bits, signed)
+  add { \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11] \t1 [11:1] 1'0 } (19 bits, signed)
+  add { \t2 [12] \t2 [12] \t2 [12] \t2 [12] \t2 [12] \t2 [12] \t2 [12:2] 2'00 } (19 bits, signed)
+  add { \t3 [13] \t3 [13] \t3 [13] \t3 [13] \t3 [13] \t3 [13:3] 3'000 } (19 bits, signed)
+  add \ex_mem_mul_lo (19 bits, signed)
+  add \ex_mem_mul_hi (19 bits, signed)
+  add 19'0000000000001000000 (19 bits, unsigned)
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$a187183e14213906248dd2c67fa1640ea1a8d288\_90_alu for cells of type $alu.
+Using template $paramod$c6d197d8767d5e7f567fab59c9b3b537bafbfd3f\_90_alu for cells of type $alu.
+Using template $paramod$af987c41eb15cea3e227fb6b88cf36e74f01ad31\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$d16a138d50c5473e76a26446ec9bb0a651b19901\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $sdffce.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010011 for cells of type $fa.
+Using template $paramod$4e6ee5eb737cf7428f8e246e911ae1dac9ae2979\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1846 debug messages>
+
+9.21. Executing OPT pass (performing simple optimizations).
+
+9.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~1043 debug messages>
+Optimizing module decoder.
+<suppressed ~14 debug messages>
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+<suppressed ~180 debug messages>
+
+9.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 1510 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1463 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1442 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1432 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1419 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1409 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1404 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1392 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1390 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1389 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+<suppressed ~363 debug messages>
+Finding identical cells in module `\decoder'.
+Computing hashes of 27 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Computing hashes of 24 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 167 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 157 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 154 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 153 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 152 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+<suppressed ~45 debug messages>
+Removed a total of 139 cells.
+
+9.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$1742 ($_SDFF_PN0_) from module picoMIPS5.
+
+9.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 154 unused cells and 856 unused wires.
+<suppressed ~157 debug messages>
+
+9.21.5. Rerunning OPT passes. (Removed registers in this run.)
+
+9.21.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~25 debug messages>
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.21.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 1246 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1245 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\decoder'.
+Computing hashes of 22 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 117 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 1 cells.
+
+9.21.8. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$1586 ($_SDFF_PN0_) from module picoMIPS5 (D = \fwd_rs [0], Q = \ex_mem_mul_lo [0], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1743 ($_SDFF_PN0_) from module picoMIPS5 (D = \fwd_rs [0], Q = \ex_mem_mul_hi [4], rval = 1'0).
+
+9.21.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 15 unused cells and 16 unused wires.
+<suppressed ~16 debug messages>
+
+9.21.10. Rerunning OPT passes. (Removed registers in this run.)
+
+9.21.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.21.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 1232 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Finding identical cells in module `\decoder'.
+Computing hashes of 22 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 117 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 0 cells.
+
+9.21.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.21.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+
+9.21.15. Finished fast OPT passes.
+
+9.22. Executing ABC pass (technology mapping using ABC).
+
+9.22.1. Summary of detected clock domains:
+  20 cells in clk=\clk, en=!\mul_use_hazard, arst={ }, srst=$auto$simple.cc:254:combine_resets$605
+  4 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$639
+  251 cells in clk=\clk, en={ }, arst={ }, srst=!\reset_n
+  100 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$630, arst={ }, srst=!\reset_n
+  13 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$634, arst={ }, srst=!\reset_n
+  3 cells in clk=\clk, en={ }, arst={ }, srst=!$auto$simple.cc:254:combine_resets$4528
+  455 cells in clk=\clk, en={ }, arst={ }, srst=!$auto$simple.cc:254:combine_resets$622
+  52 cells in clk=\clk, en=$procmux$397_CMP, arst={ }, srst=!\reset_n
+  7 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$737
+  36 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$619
+  228 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$647, arst={ }, srst=!\reset_n
+  14 cells in clk=\clk, en=$memory\regfile$wren[3][1][0]$y$1014, arst={ }, srst={ }
+  18 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1018, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$2201 [1]
+  14 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1021, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$2208 [1]
+  17 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1024, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$2215 [1]
+
+9.22.2. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by !\mul_use_hazard, synchronously reset by $auto$simple.cc:254:combine_resets$605
+
+9.22.2.1. Executed ABC.
+Extracted 19 gates and 33 wires to a netlist network with 14 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:        internal signals:       14
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+9.22.3. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$639
+
+9.22.3.1. Executed ABC.
+Extracted 3 gates and 8 wires to a netlist network with 5 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        5
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+9.22.4. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by !\reset_n
+
+9.22.4.1. Executed ABC.
+Extracted 229 gates and 321 wires to a netlist network with 90 inputs and 66 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       42
+ABC RESULTS:               MUX cells:       23
+ABC RESULTS:              NAND cells:       53
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       14
+ABC RESULTS:             ORNOT cells:        8
+ABC RESULTS:              XNOR cells:       16
+ABC RESULTS:               XOR cells:       23
+ABC RESULTS:        internal signals:      165
+ABC RESULTS:           input signals:       90
+ABC RESULTS:          output signals:       66
+Removing temp directory.
+
+9.22.5. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$630, synchronously reset by !\reset_n
+
+9.22.5.1. Executed ABC.
+Extracted 85 gates and 148 wires to a netlist network with 63 inputs and 38 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.5.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:       65
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:               XOR cells:        6
+ABC RESULTS:        internal signals:       47
+ABC RESULTS:           input signals:       63
+ABC RESULTS:          output signals:       38
+Removing temp directory.
+
+9.22.6. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$634, synchronously reset by !\reset_n
+
+9.22.6.1. Executed ABC.
+Extracted 9 gates and 16 wires to a netlist network with 7 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.6.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:        2
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+9.22.7. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by !$auto$simple.cc:254:combine_resets$4528
+
+9.22.7.1. Executed ABC.
+Extracted 2 gates and 7 wires to a netlist network with 5 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.7.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        5
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+9.22.8. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by !$auto$simple.cc:254:combine_resets$622
+
+9.22.8.1. Executed ABC.
+Extracted 426 gates and 545 wires to a netlist network with 119 inputs and 58 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.8.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       63
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:      117
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:       47
+ABC RESULTS:              XNOR cells:       53
+ABC RESULTS:               XOR cells:       81
+ABC RESULTS:        internal signals:      368
+ABC RESULTS:           input signals:      119
+ABC RESULTS:          output signals:       58
+Removing temp directory.
+
+9.22.9. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $procmux$397_CMP, synchronously reset by !\reset_n
+
+9.22.9.1. Executed ABC.
+Extracted 44 gates and 56 wires to a netlist network with 10 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               BUF cells:        1
+ABC RESULTS:              NAND cells:       16
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:       38
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+9.22.10. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$737
+
+9.22.10.1. Executed ABC.
+Extracted 4 gates and 13 wires to a netlist network with 9 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.10.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+9.22.11. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$619
+
+9.22.11.1. Executed ABC.
+Extracted 27 gates and 65 wires to a netlist network with 38 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:       19
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        5
+ABC RESULTS:           input signals:       38
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+9.22.12. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$647, synchronously reset by !\reset_n
+
+9.22.12.1. Executed ABC.
+Extracted 180 gates and 277 wires to a netlist network with 96 inputs and 134 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.12.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       99
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:               MUX cells:       40
+ABC RESULTS:              NAND cells:        9
+ABC RESULTS:                OR cells:       11
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:               XOR cells:        2
+ABC RESULTS:        internal signals:       47
+ABC RESULTS:           input signals:       96
+ABC RESULTS:          output signals:      134
+Removing temp directory.
+
+9.22.13. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $memory\regfile$wren[3][1][0]$y$1014
+
+9.22.13.1. Executed ABC.
+Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.13.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+9.22.14. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1018, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$2201 [1]
+
+9.22.14.1. Executed ABC.
+Extracted 7 gates and 15 wires to a netlist network with 8 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+9.22.15. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1021, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$2208 [1]
+
+9.22.15.1. Executed ABC.
+Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.15.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+9.22.16. Extracting gate netlist of module `\picoMIPS5' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1024, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$2215 [1]
+
+9.22.17. Summary of detected clock domains:
+  117 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+9.22.17.1. Executed ABC.
+Extracted 6 gates and 14 wires to a netlist network with 8 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.17.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+9.22.18. Extracting gate netlist of module `$paramod\alu\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+9.22.19. Summary of detected clock domains:
+  22 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+9.22.19.1. Executed ABC.
+Extracted 117 gates and 141 wires to a netlist network with 22 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:              NAND cells:       40
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:       10
+ABC RESULTS:              XNOR cells:        9
+ABC RESULTS:               XOR cells:       10
+ABC RESULTS:        internal signals:      108
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+9.22.20. Extracting gate netlist of module `\decoder' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+9.22.20.1. Executed ABC.
+Extracted 22 gates and 28 wires to a netlist network with 5 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.22.20.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       17
+ABC RESULTS:           input signals:        5
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+Removing global temp directory.
+
+9.23. Executing OPT pass (performing simple optimizations).
+
+9.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module picoMIPS5.
+<suppressed ~2 debug messages>
+Optimizing module decoder.
+Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
+
+9.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\picoMIPS5'.
+Computing hashes of 1075 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1070 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+Computing hashes of 1066 cells of `\picoMIPS5'.
+Finding duplicate cells in `\picoMIPS5'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\decoder'.
+Computing hashes of 11 cells of `\decoder'.
+Finding duplicate cells in `\decoder'.
+Finding identical cells in module `$paramod\alu\W=32'00000000000000000000000000001011'.
+Computing hashes of 73 cells of `$paramod\alu\W=32'00000000000000000000000000001011'.
+Finding duplicate cells in `$paramod\alu\W=32'00000000000000000000000000001011'.
+Removed a total of 9 cells.
+
+9.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \picoMIPS5..
+Finding unused cells or wires in module \decoder..
+Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
+Removed 1 unused cells and 1156 unused wires.
+<suppressed ~10 debug messages>
+
+9.23.5. Finished fast OPT passes.
+
+9.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `picoMIPS5'. Setting top module to picoMIPS5.
+
+9.24.1. Analyzing design hierarchy..
+Top module:  \picoMIPS5
+Used module:     $paramod\alu\W=32'00000000000000000000000000001011
+Used module:     \decoder
+
+9.24.2. Analyzing design hierarchy..
+Top module:  \picoMIPS5
+Used module:     $paramod\alu\W=32'00000000000000000000000000001011
+Used module:     \decoder
+Removed 0 unused modules.
+
+9.25. Printing statistics.
+
+=== picoMIPS5 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      710 wires
+     1349 wire bits
+       75 public wires
+      596 public wire bits
+        7 ports
+       38 port bits
+     1063 cells
+       14   $_ANDNOT_
+      221   $_AND_
+       11   $_DFFE_PP_
+      158   $_MUX_
+      197   $_NAND_
+        7   $_NOR_
+        7   $_NOT_
+       11   $_ORNOT_
+       85   $_OR_
+       33   $_SDFFCE_PN0P_
+       74   $_SDFFE_PN0P_
+        1   $_SDFFE_PP0N_
+       48   $_SDFF_PN0_
+       12   $_SDFF_PP0_
+       70   $_XNOR_
+      114   $_XOR_
+        2 submodules
+        1   $paramod\alu\W=32'00000000000000000000000000001011
+        1   decoder
+
+=== decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+       16 wire bits
+        9 public wires
+       11 public wire bits
+        9 ports
+       11 port bits
+       11 cells
+        2   $_ANDNOT_
+        4   $_AND_
+        1   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        1   $_XNOR_
+
+=== $paramod\alu\W=32'00000000000000000000000000001011 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       65 wires
+       95 wire bits
+        3 public wires
+       33 public wire bits
+        3 ports
+       33 port bits
+       73 cells
+        2   $_AND_
+       40   $_NAND_
+       10   $_ORNOT_
+        2   $_OR_
+        9   $_XNOR_
+       10   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1147 picoMIPS5
+       73 $paramod\alu\W=32'00000000000000000000000000001011
+       11 decoder
+
+        +----------Count including submodules.
+        | 
+      789 wires
+     1460 wire bits
+       87 public wires
+      640 public wire bits
+       19 ports
+       82 port bits
+        - memories
+        - memory bits
+        - processes
+     1147 cells
+       16   $_ANDNOT_
+      227   $_AND_
+       11   $_DFFE_PP_
+      158   $_MUX_
+      238   $_NAND_
+        9   $_NOR_
+        8   $_NOT_
+       21   $_ORNOT_
+       87   $_OR_
+       33   $_SDFFCE_PN0P_
+       74   $_SDFFE_PN0P_
+        1   $_SDFFE_PP0N_
+       48   $_SDFF_PN0_
+       12   $_SDFF_PP0_
+       80   $_XNOR_
+      124   $_XOR_
+        2 submodules
+        1   $paramod\alu\W=32'00000000000000000000000000001011
+        1   decoder
+
+9.26. Executing CHECK pass (checking for obvious problems).
+Checking module picoMIPS5...
+Checking module decoder...
+Checking module $paramod\alu\W=32'00000000000000000000000000001011...
+Found and reported 0 problems.
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module picoMIPS5...
+Checking module decoder...
+Checking module $paramod\alu\W=32'00000000000000000000000000001011...
+Found and reported 0 problems.
+
+11. Printing statistics.
+
+=== picoMIPS5 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      710 wires
+     1349 wire bits
+       75 public wires
+      596 public wire bits
+        7 ports
+       38 port bits
+     1063 cells
+       14   $_ANDNOT_
+      221   $_AND_
+       11   $_DFFE_PP_
+      158   $_MUX_
+      197   $_NAND_
+        7   $_NOR_
+        7   $_NOT_
+       11   $_ORNOT_
+       85   $_OR_
+       33   $_SDFFCE_PN0P_
+       74   $_SDFFE_PN0P_
+        1   $_SDFFE_PP0N_
+       48   $_SDFF_PN0_
+       12   $_SDFF_PP0_
+       70   $_XNOR_
+      114   $_XOR_
+        2 submodules
+        1   $paramod\alu\W=32'00000000000000000000000000001011
+        1   decoder
+
+=== decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+       16 wire bits
+        9 public wires
+       11 public wire bits
+        9 ports
+       11 port bits
+       11 cells
+        2   $_ANDNOT_
+        4   $_AND_
+        1   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        1   $_XNOR_
+
+=== $paramod\alu\W=32'00000000000000000000000000001011 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       65 wires
+       95 wire bits
+        3 public wires
+       33 public wire bits
+        3 ports
+       33 port bits
+       73 cells
+        2   $_AND_
+       40   $_NAND_
+       10   $_ORNOT_
+        2   $_OR_
+        9   $_XNOR_
+       10   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1147 picoMIPS5
+       73 $paramod\alu\W=32'00000000000000000000000000001011
+       11 decoder
+
+        +----------Count including submodules.
+        | 
+      789 wires
+     1460 wire bits
+       87 public wires
+      640 public wire bits
+       19 ports
+       82 port bits
+        - memories
+        - memory bits
+        - processes
+     1147 cells
+       16   $_ANDNOT_
+      227   $_AND_
+       11   $_DFFE_PP_
+      158   $_MUX_
+      238   $_NAND_
+        9   $_NOR_
+        8   $_NOT_
+       21   $_ORNOT_
+       87   $_OR_
+       33   $_SDFFCE_PN0P_
+       74   $_SDFFE_PN0P_
+        1   $_SDFFE_PP0N_
+       48   $_SDFF_PN0_
+       12   $_SDFF_PP0_
+       80   $_XNOR_
+      124   $_XOR_
+        2 submodules
+        1   $paramod\alu\W=32'00000000000000000000000000001011
+        1   decoder
+
+End of script. Logfile hash: 3202a36ac6, time: 1.01s, user: 1.01s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 76% 1x abc (0 sec), 4% 38x opt_expr (0 sec), ...
