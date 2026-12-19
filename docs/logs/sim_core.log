@@ -55,4 +55,4 @@ TRIAL 24 PASS: x1=41 y1=41 -> x2=71 y2=-10
 ======================================================================
 SIMULATION PASS: 24 trials, 0 errors (rounded+saturated Q9.2 model).
 ======================================================================
-tb/tb_picoMIPS.sv:325: $finish called at 14616000 (1ps)
+tb/tb_picoMIPS.sv:325: $finish called at 14376000 (1ps)

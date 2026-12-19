@@ -17,4 +17,4 @@ TOP TRIAL 6 PASS: x1=-128 y1=127 -> x2=-12 y2=127
 ======================================================================
 TOP-LEVEL SIMULATION PASS: 6 trials, 0 errors.
 ======================================================================
-tb/tb_picoMIPS4test.sv:246: $finish called at 17066000 (1ps)
+tb/tb_picoMIPS4test.sv:246: $finish called at 16586000 (1ps)

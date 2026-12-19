@@ -77,11 +77,11 @@ Used module:         \prog1
 Used module:     \sync_inputs
 Used module:     \tick_gen
 Used module:     \reset_sync
-Parameter \Psize = 5
+Parameter \Psize = 4
 
 12.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pc'.
-Parameter \Psize = 5
-Generating RTLIL representation for module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Parameter \Psize = 4
+Generating RTLIL representation for module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Parameter \W = 11
 
 12.3. Executing AST frontend in derive mode using pre-parsed AST for module `\mul_unit'.
@@ -97,13 +97,13 @@ Parameter \W = 11
 12.5. Executing AST frontend in derive mode using pre-parsed AST for module `\regs'.
 Parameter \W = 11
 Generating RTLIL representation for module `$paramod\regs\W=32'00000000000000000000000000001011'.
-Parameter \Psize = 5
+Parameter \Psize = 4
 Parameter \Isize = 15
 
 12.6. Executing AST frontend in derive mode using pre-parsed AST for module `\prog1'.
-Parameter \Psize = 5
+Parameter \Psize = 4
 Parameter \Isize = 15
-Generating RTLIL representation for module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Generating RTLIL representation for module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Parameter \DEBOUNCE_LOG2 = 19
 
 12.7. Executing AST frontend in derive mode using pre-parsed AST for module `\sync_inputs'.
@@ -118,12 +118,12 @@ Generating RTLIL representation for module `$paramod\tick_gen\DIV=32'00000000010
 12.9. Analyzing design hierarchy..
 Top module:  \picoMIPS4test
 Used module:     \picoMIPS
-Used module:         $paramod\pc\Psize=32'00000000000000000000000000000101
+Used module:         $paramod\pc\Psize=32'00000000000000000000000000000100
 Used module:         $paramod\mul_unit\W=32'00000000000000000000000000001011
 Used module:         $paramod\alu\W=32'00000000000000000000000000001011
 Used module:         $paramod\regs\W=32'00000000000000000000000000001011
 Used module:         \decoder
-Used module:         $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+Used module:         $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
 Used module:     $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
 Used module:     $paramod\tick_gen\DIV=32'00000000010011000100101101000000
 Used module:     \reset_sync
@@ -131,12 +131,12 @@ Used module:     \reset_sync
 12.10. Analyzing design hierarchy..
 Top module:  \picoMIPS4test
 Used module:     \picoMIPS
-Used module:         $paramod\pc\Psize=32'00000000000000000000000000000101
+Used module:         $paramod\pc\Psize=32'00000000000000000000000000000100
 Used module:         $paramod\mul_unit\W=32'00000000000000000000000000001011
 Used module:         $paramod\alu\W=32'00000000000000000000000000001011
 Used module:         $paramod\regs\W=32'00000000000000000000000000001011
 Used module:         \decoder
-Used module:         $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+Used module:         $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
 Used module:     $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
 Used module:     $paramod\tick_gen\DIV=32'00000000010011000100101101000000
 Used module:     \reset_sync
@@ -162,14 +162,15 @@ Marked 2 switch rules as full_case in process $rtl/tick_gen.sv:25$proc$186 in mo
 Marked 3 switch rules as full_case in process $rtl/sync_inputs.sv:44$proc$181 in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Marked 1 switch rules as full_case in process $rtl/sync_inputs.sv:26$proc$179 in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Marked 1 switch rules as full_case in process $rtl/reset_sync.sv:16$proc$67 in module reset_sync.
-Marked 1 switch rules as full_case in process $rtl/prog1.sv:59$proc$178 in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Removed 1 dead cases from process $rtl/prog1.sv:65$proc$178 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
+Marked 1 switch rules as full_case in process $rtl/prog1.sv:65$proc$178 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Marked 2 switch rules as full_case in process $rtl/regs.sv:26$proc$155 in module $paramod\regs\W=32'00000000000000000000000000001011.
 Marked 2 switch rules as full_case in process $rtl/alu.sv:28$proc$146 in module $paramod\alu\W=32'00000000000000000000000000001011.
 Marked 3 switch rules as full_case in process $rtl/mul_unit.sv:100$proc$140 in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Marked 3 switch rules as full_case in process $rtl/mul_unit.sv:66$proc$130 in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Marked 2 switch rules as full_case in process $rtl/decoder.sv:21$proc$5 in module decoder.
-Marked 1 switch rules as full_case in process $rtl/pc.sv:22$proc$117 in module $paramod\pc\Psize=32'00000000000000000000000000000101.
-Removed a total of 0 dead cases.
+Marked 1 switch rules as full_case in process $rtl/pc.sv:22$proc$117 in module $paramod\pc\Psize=32'00000000000000000000000000000100.
+Removed a total of 1 dead cases.
 
 13.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
 Removed 5 redundant assignments.
@@ -215,7 +216,7 @@ Creating decoders for process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000
      2/2: $0\sync_ff1[8:0]
 Creating decoders for process `\reset_sync.$rtl/reset_sync.sv:16$proc$67'.
      1/1: $0\sync_ff[1:0]
-Creating decoders for process `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.$rtl/prog1.sv:59$proc$178'.
+Creating decoders for process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:65$proc$178'.
      1/1: $1\I[14:0]
 Creating decoders for process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
      1/11: $2$memwr$\regfile$rtl/regs.sv:31$154_EN[10:0]$175
@@ -251,15 +252,15 @@ Creating decoders for process `\decoder.$rtl/decoder.sv:21$proc$5'.
      5/7: $1\is_mul[0:0]
      6/7: $1\op_b_imm[0:0]
      7/7: $1\pc_inc[0:0]
-Creating decoders for process `$paramod\pc\Psize=32'00000000000000000000000000000101.$rtl/pc.sv:22$proc$117'.
-     1/1: $0\pc_out[4:0]
+Creating decoders for process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$117'.
+     1/1: $0\pc_out[3:0]
 
 13.8. Executing PROC_DLATCH pass (convert process syncs to latches).
 No latch inferred for signal `\picoMIPS.\pc_inc' from process `\picoMIPS.$rtl/picoMIPS.sv:173$proc$94'.
 No latch inferred for signal `\picoMIPS.\pc_ce' from process `\picoMIPS.$rtl/picoMIPS.sv:173$proc$94'.
 No latch inferred for signal `\picoMIPS.\reg_we' from process `\picoMIPS.$rtl/picoMIPS.sv:155$proc$90'.
 No latch inferred for signal `\picoMIPS.\reg_wdata' from process `\picoMIPS.$rtl/picoMIPS.sv:155$proc$90'.
-No latch inferred for signal `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.\I' from process `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.$rtl/prog1.sv:59$proc$178'.
+No latch inferred for signal `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.\I' from process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:65$proc$178'.
 No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\result' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$146'.
 No latch inferred for signal `$paramod\alu\W=32'00000000000000000000000000001011.\sum' from process `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$146'.
 No latch inferred for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\result' from process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:100$proc$140'.
@@ -321,7 +322,7 @@ Creating register for signal `$paramod\mul_unit\W=32'000000000000000000000000000
   created $dff cell `$procdff$508' with positive edge clock.
 Creating register for signal `$paramod\mul_unit\W=32'00000000000000000000000000001011.\sign_q' using process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
   created $dff cell `$procdff$509' with positive edge clock.
-Creating register for signal `$paramod\pc\Psize=32'00000000000000000000000000000101.\pc_out' using process `$paramod\pc\Psize=32'00000000000000000000000000000101.$rtl/pc.sv:22$proc$117'.
+Creating register for signal `$paramod\pc\Psize=32'00000000000000000000000000000100.\pc_out' using process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$117'.
   created $dff cell `$procdff$510' with positive edge clock.
 
 13.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
@@ -340,8 +341,8 @@ Removing empty process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'000000000000000000
 Found and cleaned up 1 empty switch in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$179'.
 Removing empty process `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.$rtl/sync_inputs.sv:26$proc$179'.
 Removing empty process `reset_sync.$rtl/reset_sync.sv:16$proc$67'.
-Found and cleaned up 1 empty switch in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.$rtl/prog1.sv:59$proc$178'.
-Removing empty process `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.$rtl/prog1.sv:59$proc$178'.
+Found and cleaned up 1 empty switch in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:65$proc$178'.
+Removing empty process `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$rtl/prog1.sv:65$proc$178'.
 Found and cleaned up 2 empty switches in `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
 Removing empty process `$paramod\regs\W=32'00000000000000000000000000001011.$rtl/regs.sv:26$proc$155'.
 Found and cleaned up 2 empty switches in `$paramod\alu\W=32'00000000000000000000000000001011.$rtl/alu.sv:28$proc$146'.
@@ -352,8 +353,8 @@ Found and cleaned up 4 empty switches in `$paramod\mul_unit\W=32'000000000000000
 Removing empty process `$paramod\mul_unit\W=32'00000000000000000000000000001011.$rtl/mul_unit.sv:66$proc$130'.
 Found and cleaned up 2 empty switches in `\decoder.$rtl/decoder.sv:21$proc$5'.
 Removing empty process `decoder.$rtl/decoder.sv:21$proc$5'.
-Found and cleaned up 2 empty switches in `$paramod\pc\Psize=32'00000000000000000000000000000101.$rtl/pc.sv:22$proc$117'.
-Removing empty process `$paramod\pc\Psize=32'00000000000000000000000000000101.$rtl/pc.sv:22$proc$117'.
+Found and cleaned up 2 empty switches in `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$117'.
+Removing empty process `$paramod\pc\Psize=32'00000000000000000000000000000100.$rtl/pc.sv:22$proc$117'.
 Cleaned up 30 empty switches.
 
 13.12. Executing OPT_EXPR pass (perform const folding).
@@ -366,7 +367,7 @@ Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000000000000000000000
 <suppressed ~4 debug messages>
 Optimizing module reset_sync.
 <suppressed ~2 debug messages>
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 <suppressed ~11 debug messages>
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
@@ -374,7 +375,7 @@ Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 <suppressed ~9 debug messages>
 Optimizing module decoder.
 <suppressed ~2 debug messages>
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 <suppressed ~1 debug messages>
 
 14. Executing CHECK pass (checking for obvious problems).
@@ -383,12 +384,12 @@ Checking module picoMIPS...
 Checking module $paramod\tick_gen\DIV=32'00000000010011000100101101000000...
 Checking module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011...
 Checking module reset_sync...
-Checking module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1...
+Checking module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1...
 Checking module $paramod\regs\W=32'00000000000000000000000000001011...
 Checking module $paramod\alu\W=32'00000000000000000000000000001011...
 Checking module $paramod\mul_unit\W=32'00000000000000000000000000001011...
 Checking module decoder...
-Checking module $paramod\pc\Psize=32'00000000000000000000000000000101...
+Checking module $paramod\pc\Psize=32'00000000000000000000000000000100...
 Found and reported 0 problems.
 
 15. Printing statistics.
@@ -414,9 +415,9 @@ Found and reported 0 problems.
         +----------Local Count, excluding submodules.
         | 
       144 wires
-      716 wire bits
+      714 wire bits
        39 public wires
-      205 public wire bits
+      203 public wire bits
         6 ports
        20 port bits
        52 cells
@@ -428,10 +429,10 @@ Found and reported 0 problems.
         1   $lt
        32   $mux
         6 submodules
-        1   $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+        1   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
         1   $paramod\alu\W=32'00000000000000000000000000001011
         1   $paramod\mul_unit\W=32'00000000000000000000000000001011
-        1   $paramod\pc\Psize=32'00000000000000000000000000000101
+        1   $paramod\pc\Psize=32'00000000000000000000000000000100
         1   $paramod\regs\W=32'00000000000000000000000000001011
         1   decoder
 
@@ -484,18 +485,18 @@ Found and reported 0 problems.
         1   $logic_not
         1   $not
 
-=== $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1 ===
+=== $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1 ===
 
         +----------Local Count, excluding submodules.
         | 
         5 wires
-       65 wire bits
+       64 wire bits
         2 public wires
-       20 public wire bits
+       19 public wire bits
         2 ports
-       20 port bits
+       19 port bits
         1 memories
-      480 memory bits
+      240 memory bits
         2 cells
         1   $meminit
         1   $memrd_v2
@@ -574,16 +575,16 @@ Found and reported 0 problems.
         6   $mux
         2   $pmux
 
-=== $paramod\pc\Psize=32'00000000000000000000000000000101 ===
+=== $paramod\pc\Psize=32'00000000000000000000000000000100 ===
 
         +----------Local Count, excluding submodules.
         | 
        14 wires
-       42 wire bits
+       35 wire bits
         6 public wires
-       14 public wire bits
+       12 public wire bits
         6 ports
-       14 port bits
+       12 port bits
         6 cells
         1   $add
         1   $dff
@@ -598,10 +599,10 @@ Found and reported 0 problems.
        17 $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
         7 $paramod\tick_gen\DIV=32'00000000010011000100101101000000
        52 picoMIPS
-        2   $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+        2   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
         6   $paramod\alu\W=32'00000000000000000000000000001011
        52   $paramod\mul_unit\W=32'00000000000000000000000000001011
-        6   $paramod\pc\Psize=32'00000000000000000000000000000101
+        6   $paramod\pc\Psize=32'00000000000000000000000000000100
        30   $paramod\regs\W=32'00000000000000000000000000001011
        20   decoder
         3 reset_sync
@@ -609,13 +610,13 @@ Found and reported 0 problems.
         +----------Count including submodules.
         | 
       463 wires
-     2711 wire bits
+     2701 wire bits
       117 public wires
-      641 public wire bits
+      636 public wire bits
        58 ports
-      218 port bits
+      215 port bits
         2 memories
-      524 memory bits
+      284 memory bits
         - processes
       195 cells
        10   $add
@@ -648,12 +649,12 @@ Found and reported 0 problems.
 16.1.1. Analyzing design hierarchy..
 Top module:  \picoMIPS4test
 Used module:     \picoMIPS
-Used module:         $paramod\pc\Psize=32'00000000000000000000000000000101
+Used module:         $paramod\pc\Psize=32'00000000000000000000000000000100
 Used module:         $paramod\mul_unit\W=32'00000000000000000000000000001011
 Used module:         $paramod\alu\W=32'00000000000000000000000000001011
 Used module:         $paramod\regs\W=32'00000000000000000000000000001011
 Used module:         \decoder
-Used module:         $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+Used module:         $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
 Used module:     $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
 Used module:     $paramod\tick_gen\DIV=32'00000000010011000100101101000000
 Used module:     \reset_sync
@@ -661,12 +662,12 @@ Used module:     \reset_sync
 16.1.2. Analyzing design hierarchy..
 Top module:  \picoMIPS4test
 Used module:     \picoMIPS
-Used module:         $paramod\pc\Psize=32'00000000000000000000000000000101
+Used module:         $paramod\pc\Psize=32'00000000000000000000000000000100
 Used module:         $paramod\mul_unit\W=32'00000000000000000000000000001011
 Used module:         $paramod\alu\W=32'00000000000000000000000000001011
 Used module:         $paramod\regs\W=32'00000000000000000000000000001011
 Used module:         \decoder
-Used module:         $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+Used module:         $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
 Used module:     $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
 Used module:     $paramod\tick_gen\DIV=32'00000000010011000100101101000000
 Used module:     \reset_sync
@@ -708,12 +709,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.3. Executing OPT_EXPR pass (perform const folding).
 Optimizing module picoMIPS4test.
@@ -721,12 +722,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.4. Executing CHECK pass (checking for obvious problems).
 Checking module picoMIPS4test...
@@ -734,12 +735,12 @@ Checking module picoMIPS...
 Checking module $paramod\tick_gen\DIV=32'00000000010011000100101101000000...
 Checking module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011...
 Checking module reset_sync...
-Checking module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1...
+Checking module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1...
 Checking module $paramod\regs\W=32'00000000000000000000000000001011...
 Checking module $paramod\alu\W=32'00000000000000000000000000001011...
 Checking module $paramod\mul_unit\W=32'00000000000000000000000000001011...
 Checking module decoder...
-Checking module $paramod\pc\Psize=32'00000000000000000000000000000101...
+Checking module $paramod\pc\Psize=32'00000000000000000000000000000100...
 Found and reported 0 problems.
 
 16.5. Executing OPT_CLEAN pass (remove unused cells and wires).
@@ -748,12 +749,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 30 unused cells and 232 unused wires.
 <suppressed ~42 debug messages>
 
@@ -765,12 +766,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.6.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\picoMIPS4test'.
@@ -796,9 +797,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 20 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -817,9 +818,9 @@ Finding duplicate cells in `\decoder'.
 Computing hashes of 14 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
 <suppressed ~18 debug messages>
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 14 cells.
 
 16.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
@@ -850,7 +851,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Running muxtree optimizer on module $paramod\regs\W=32'00000000000000000000000000001011..
@@ -879,7 +880,7 @@ Running muxtree optimizer on module \decoder..
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
     dead port 2/2 on $mux $procmux$444.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -892,7 +893,7 @@ Removed 15 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
     Consolidated identical input bits for $mux cell $procmux$347:
       Old ports: A=11'11111111111, B=11'00000000000, Y=$0$memwr$\regfile$rtl/regs.sv:29$150_EN[10:0]$157
@@ -926,7 +927,7 @@ Removed 15 multiplexer ports.
     New ctrl vector for $pmux cell $procmux$455: $auto$opt_reduce.cc:137:opt_pmux$517
     New ctrl vector for $pmux cell $procmux$471: $auto$opt_reduce.cc:137:opt_pmux$519
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 8 changes.
 
 16.6.5. Executing OPT_MERGE pass (detect identical cells).
@@ -945,9 +946,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 17 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -963,9 +964,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 3 cells.
 
 16.6.6. Executing OPT_DFF pass (perform DFF optimizations).
@@ -976,12 +977,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 0 unused cells and 32 unused wires.
 <suppressed ~6 debug messages>
 
@@ -991,12 +992,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.6.9. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -1019,7 +1020,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Running muxtree optimizer on module $paramod\regs\W=32'00000000000000000000000000001011..
@@ -1038,7 +1039,7 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -1051,12 +1052,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.6.12. Executing OPT_MERGE pass (detect identical cells).
@@ -1075,9 +1076,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 14 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -1090,9 +1091,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.6.13. Executing OPT_DFF pass (perform DFF optimizations).
@@ -1103,12 +1104,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 
 16.6.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module picoMIPS4test.
@@ -1116,12 +1117,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.6.16. Finished fast OPT passes. (There is nothing left to do.)
 
@@ -1139,12 +1140,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 
 16.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
 
@@ -1162,12 +1163,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.8.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\picoMIPS4test'.
@@ -1185,9 +1186,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 14 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -1200,9 +1201,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
@@ -1224,7 +1225,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Running muxtree optimizer on module $paramod\regs\W=32'00000000000000000000000000001011..
@@ -1243,7 +1244,7 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -1256,12 +1257,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.8.5. Executing OPT_MERGE pass (detect identical cells).
@@ -1280,9 +1281,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 14 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -1295,9 +1296,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 5 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.8.6. Executing OPT_DFF pass (perform DFF optimizations).
@@ -1322,8 +1323,8 @@ Adding EN signal on $auto$ff.cc:337:slice$570 ($sdff) from module $paramod\mul_u
 Adding SRST signal on $procdff$507 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$402_Y, Q = \mplier, rval = 8'00000000).
 Adding EN signal on $auto$ff.cc:337:slice$580 ($sdff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$402_Y, Q = \mplier).
 Adding SRST signal on $procdff$504 ($dff) from module $paramod\mul_unit\W=32'00000000000000000000000000001011 (D = $procmux$435_Y, Q = \busy_q, rval = 1'0).
-Adding SRST signal on $procdff$510 ($dff) from module $paramod\pc\Psize=32'00000000000000000000000000000101 (D = $procmux$477_Y, Q = \pc_out, rval = 5'00000).
-Adding EN signal on $auto$ff.cc:337:slice$589 ($sdff) from module $paramod\pc\Psize=32'00000000000000000000000000000101 (D = $rtl/pc.sv:26$ternary$120_Y, Q = \pc_out).
+Adding SRST signal on $procdff$510 ($dff) from module $paramod\pc\Psize=32'00000000000000000000000000000100 (D = $procmux$477_Y, Q = \pc_out, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$589 ($sdff) from module $paramod\pc\Psize=32'00000000000000000000000000000100 (D = $rtl/pc.sv:26$ternary$120_Y, Q = \pc_out).
 
 16.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \picoMIPS4test..
@@ -1331,12 +1332,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 27 unused cells and 27 unused wires.
 <suppressed ~32 debug messages>
 
@@ -1346,13 +1347,13 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 <suppressed ~2 debug messages>
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.8.9. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -1373,7 +1374,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Running muxtree optimizer on module $paramod\regs\W=32'00000000000000000000000000001011..
@@ -1392,7 +1393,7 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -1405,12 +1406,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.8.12. Executing OPT_MERGE pass (detect identical cells).
@@ -1429,9 +1430,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 14 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -1449,9 +1450,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 11 cells.
 
 16.8.13. Executing OPT_DFF pass (perform DFF optimizations).
@@ -1462,12 +1463,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 0 unused cells and 11 unused wires.
 <suppressed ~1 debug messages>
 
@@ -1477,12 +1478,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.8.16. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -1503,7 +1504,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Running muxtree optimizer on module $paramod\regs\W=32'00000000000000000000000000001011..
@@ -1522,7 +1523,7 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -1535,12 +1536,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.8.19. Executing OPT_MERGE pass (detect identical cells).
@@ -1559,9 +1560,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 14 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -1574,9 +1575,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.8.20. Executing OPT_DFF pass (perform DFF optimizations).
@@ -1587,12 +1588,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 
 16.8.22. Executing OPT_EXPR pass (perform const folding).
 Optimizing module picoMIPS4test.
@@ -1600,12 +1601,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.8.23. Finished fast OPT passes. (There is nothing left to do.)
 
@@ -1618,7 +1619,7 @@ Removed top 6 bits (of 16) from port A of cell picoMIPS.$rtl/picoMIPS.sv:205$gt$
 Removed top 8 bits (of 16) from port B of cell picoMIPS.$rtl/picoMIPS.sv:205$gt$113 ($gt).
 Removed top 6 bits (of 16) from port A of cell picoMIPS.$rtl/picoMIPS.sv:207$lt$115 ($lt).
 Removed top 8 bits (of 16) from port B of cell picoMIPS.$rtl/picoMIPS.sv:207$lt$115 ($lt).
-Removed top 27 address bits (of 32) from memory init port $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.$auto$mem.cc:349:emit$194 ($auto$proc_rom.cc:155:do_switch$192).
+Removed top 28 address bits (of 32) from memory init port $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.$auto$mem.cc:349:emit$194 ($auto$proc_rom.cc:155:do_switch$192).
 Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$514 (regfile).
 Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$511 (regfile).
 Removed top 30 address bits (of 32) from memory init port $paramod\regs\W=32'00000000000000000000000000001011.$auto$proc_memwr.cc:46:proc_memwr$512 (regfile).
@@ -1656,12 +1657,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 0 unused cells and 3 unused wires.
 <suppressed ~1 debug messages>
 
@@ -1689,7 +1690,7 @@ Extracting $alu and $macc cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'
   created 1 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module reset_sync:
   created 0 $alu and 0 $macc cells.
-Extracting $alu and $macc cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1:
+Extracting $alu and $macc cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1:
   created 0 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module $paramod\regs\W=32'00000000000000000000000000001011:
   created 0 $alu and 0 $macc cells.
@@ -1728,7 +1729,7 @@ Extracting $alu and $macc cells in module $paramod\mul_unit\W=32'000000000000000
   created 8 $alu and 0 $macc cells.
 Extracting $alu and $macc cells in module decoder:
   created 0 $alu and 0 $macc cells.
-Extracting $alu and $macc cells in module $paramod\pc\Psize=32'00000000000000000000000000000101:
+Extracting $alu and $macc cells in module $paramod\pc\Psize=32'00000000000000000000000000000100:
   creating $macc model for $rtl/pc.sv:26$add$119 ($add).
   creating $alu model for $macc $rtl/pc.sv:26$add$119.
   creating $alu cell for $rtl/pc.sv:26$add$119: $auto$alumacc.cc:578:replace_alu$690
@@ -1745,14 +1746,14 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 <suppressed ~1 debug messages>
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 <suppressed ~1 debug messages>
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.14.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\picoMIPS4test'.
@@ -1770,9 +1771,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 14 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -1785,9 +1786,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
@@ -1807,7 +1808,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Running muxtree optimizer on module $paramod\regs\W=32'00000000000000000000000000001011..
@@ -1826,7 +1827,7 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -1839,12 +1840,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.14.5. Executing OPT_MERGE pass (detect identical cells).
@@ -1863,9 +1864,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 14 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -1878,9 +1879,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.14.6. Executing OPT_DFF pass (perform DFF optimizations).
@@ -1891,12 +1892,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 3 unused cells and 9 unused wires.
 <suppressed ~6 debug messages>
 
@@ -1906,12 +1907,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.14.9. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -1932,7 +1933,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   No muxes found in this module.
 Running muxtree optimizer on module $paramod\regs\W=32'00000000000000000000000000001011..
@@ -1951,7 +1952,7 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -1964,12 +1965,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.14.12. Executing OPT_MERGE pass (detect identical cells).
@@ -1988,9 +1989,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 2 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 2 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 14 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -2003,9 +2004,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 15 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.14.13. Executing OPT_DFF pass (perform DFF optimizations).
@@ -2016,12 +2017,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 
 16.14.15. Executing OPT_EXPR pass (perform const folding).
 Optimizing module picoMIPS4test.
@@ -2029,12 +2030,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.14.16. Finished fast OPT passes. (There is nothing left to do.)
 
@@ -2056,9 +2057,9 @@ Performed a total of 6 transformations.
 16.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
 
 16.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
-Checking read port `$auto$proc_rom.cc:155:do_switch$192'[0] in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1':
+Checking read port `$auto$proc_rom.cc:155:do_switch$192'[0] in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1':
     no output FF found.
-Checking read port address `$auto$proc_rom.cc:155:do_switch$192'[0] in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1':
+Checking read port address `$auto$proc_rom.cc:155:do_switch$192'[0] in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1':
     no address FF found.
 Checking read port `\regfile'[0] in module `$paramod\regs\W=32'00000000000000000000000000001011':
     no output FF found.
@@ -2075,12 +2076,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 
 16.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
 Consolidating read ports of memory $paramod\regs\W=32'00000000000000000000000000001011.regfile by address:
@@ -2103,12 +2104,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 
 16.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
 
@@ -2118,12 +2119,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 
 16.17. Executing OPT pass (performing simple optimizations).
 
@@ -2134,7 +2135,7 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 <suppressed ~8 debug messages>
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
@@ -2143,7 +2144,7 @@ Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 <suppressed ~9 debug messages>
 Optimizing module decoder.
 <suppressed ~6 debug messages>
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.17.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\picoMIPS4test'.
@@ -2161,9 +2162,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 1 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 1 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 6 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -2179,9 +2180,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 10 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 1 cells.
 
 16.17.3. Executing OPT_DFF pass (perform DFF optimizations).
@@ -2192,21 +2193,21 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 27 unused cells and 44 unused wires.
 <suppressed ~32 debug messages>
 
 16.17.5. Finished fast OPT passes.
 
 16.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
-Mapping memory $auto$proc_rom.cc:155:do_switch$192 in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1:
-  created 32 $dff cells and 0 static cells of width 15.
-  read interface: 0 $dff and 31 $mux cells.
+Mapping memory $auto$proc_rom.cc:155:do_switch$192 in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1:
+  created 16 $dff cells and 0 static cells of width 15.
+  read interface: 0 $dff and 15 $mux cells.
   write interface: 0 write mux blocks.
 Mapping memory \regfile in module $paramod\regs\W=32'00000000000000000000000000001011:
   created 4 $dff cells and 0 static cells of width 11.
@@ -2221,14 +2222,13 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
-<suppressed ~15 debug messages>
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 <suppressed ~13 debug messages>
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.19.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\picoMIPS4test'.
@@ -2246,9 +2246,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 16 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 15 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 32 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -2261,9 +2261,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 10 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
@@ -2283,7 +2283,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -2304,12 +2304,12 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~77 debug messages>
+<suppressed ~76 debug messages>
 
 16.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \picoMIPS4test.
@@ -2317,71 +2317,71 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][4][2]$812:
-      Old ports: A=15'000010000000000, B=15'100000010000101, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [14:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [9:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [0] 5'00000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [0] 4'0000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [0] 1'0 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][4][5]$821:
-      Old ports: A=15'100000000001010, B=15'011100011000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790
-      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [1] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [14:7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [5:2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [1] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [1] 2'00 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][4][6]$824:
-      Old ports: A=15'011110101100000, B=15'001101100000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792
-      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [5] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [14:10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [8:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [4:0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [5] 2'11 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [5] 2'10 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [5] 5'00000 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][4][7]$827:
-      Old ports: A=15'010101011101100, B=15'100000010001111, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [14:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [5] 2'01 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [5] 3'011 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [0] }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][4][1]$809:
-      Old ports: A=15'100000010000010, B=15'100000000000011, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$b$784
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$b$784 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$b$784 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$b$784 [14:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$b$784 [6:1] } = 13'1000000000001
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][4][4]$818:
-      Old ports: A=15'001101100000000, B=15'010101000010100, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789
-      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [2] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [14:9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [7:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [1:0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [8] 6'101000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [2] 3'000 }
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][4][0]$806:
-      Old ports: A=15'100000000000000, B=15'000000000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$a$783
-      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$a$783 [14]
-      New connections: $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$a$783 [13:0] = 14'00000000000000
-    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][4][3]$815:
-      Old ports: A=15'011100001100000, B=15'011110101000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787
-      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [5] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [14:9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [7:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [4:0] } = { 4'0111 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [8] 8'00100000 }
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][6]$800:
+      Old ports: A=15'011110101100000, B=15'001101100000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [14:10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [8:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [4:0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] 2'11 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] 2'10 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] 5'00000 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][5]$797:
+      Old ports: A=15'100000000001010, B=15'011100011000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [14:7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [5:2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [1] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][4]$794:
+      Old ports: A=15'001101100000000, B=15'010101000010100, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [14:9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [7:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [1:0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [8] 6'101000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] 3'000 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$791:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775
-      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [9] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$a$792 [5] 2'00 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [5] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][3]$b$793 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [11:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [14:12] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [7:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [4:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [0] }
+      Old ports: A=15'011100001100000, B=15'011110101000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [14:9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [7:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [4:0] } = { 4'0111 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] 8'00100000 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$788:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [8] 2'11 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [8] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$a$789 [2] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][2]$b$790 [1] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [13:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [9:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [2:1] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [5:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [2:1] 1'0 }
+      Old ports: A=15'000010000000000, B=15'100000010000101, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [14:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [9:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] 5'00000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] 4'0000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] 1'0 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$785:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [10] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$a$786 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [8] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][1]$b$787 [5] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [6:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [14:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] 1'0 }
+      Old ports: A=15'100000010000010, B=15'100000000000011, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [14:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [6:1] } = 13'1000000000001
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$782:
-      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$a$783, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$b$784, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$a$783 [14] 3'000 }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$b$784 [7] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][0]$b$784 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [1:0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [13:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [6:2] } = 11'00000000000
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+      Old ports: A=15'100000000000000, B=15'000000000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [14]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [13:0] = 14'00000000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][3][7]$803:
+      Old ports: A=15'010101011101100, B=15'100000010001111, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [14:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 2'01 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 3'011 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [0] }
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$779:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [9] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$a$780 [5] 2'00 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [5] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][3]$b$781 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [11:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [14:12] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [7:6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [4:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$776:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [8] 2'11 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [8] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$a$777 [2] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][2]$b$778 [1] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [13:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [9:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [2:1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [5:3] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [2:1] 1'0 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$773:
       Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [13:11] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [9:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [2:1] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [2:1] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [11:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [13:0]
-      New connections: $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [14] = $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [1]
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [10] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$a$774 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [8] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][1]$b$775 [5] 1'0 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [14:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] 1'0 }
     Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$770:
       Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765
-      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [14] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [7] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [6:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [8:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [2:0] }
-      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [13:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [4:3] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [6] 3'000 }
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$a$771 [14] 3'000 }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [7] 1'1 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][2][0]$b$772 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [7] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [13:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [6:2] } = 11'00000000000
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$767:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$b$763
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [13:11] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [9:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [6] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [2:1] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$a$768 [2:1] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [11:8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [5] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [2] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][1]$b$769 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$b$763 [13:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$b$763 [14] = $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$b$763 [1]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$764:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765, B=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766, Y=$memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [14] 2'00 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [7] 3'000 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$a$765 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [8] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [6:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][1][0]$b$766 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [14] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [10] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [8:5] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [2:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [13:11] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [9] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [4:3] } = { $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [6] $memory$auto$proc_rom.cc:155:do_switch$192$rdmux[0][0][0]$a$762 [6] 3'000 }
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 14 changes.
 
 16.19.5. Executing OPT_MERGE pass (detect identical cells).
@@ -2400,11 +2400,11 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 16 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 11 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 15 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 10 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 <suppressed ~15 debug messages>
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 32 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -2418,9 +2418,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 10 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 5 cells.
 
 16.19.6. Executing OPT_SHARE pass.
@@ -2433,13 +2433,13 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
-Removed 0 unused cells and 71 unused wires.
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
+Removed 0 unused cells and 40 unused wires.
 <suppressed ~2 debug messages>
 
 16.19.9. Executing OPT_EXPR pass (perform const folding).
@@ -2448,14 +2448,14 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 <suppressed ~1 debug messages>
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 <suppressed ~1 debug messages>
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.19.10. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -2476,7 +2476,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -2496,12 +2496,12 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~78 debug messages>
+<suppressed ~77 debug messages>
 
 16.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \picoMIPS4test.
@@ -2509,12 +2509,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.19.13. Executing OPT_MERGE pass (detect identical cells).
@@ -2533,9 +2533,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 11 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 10 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 32 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -2548,18 +2548,18 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 10 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.19.14. Executing OPT_SHARE pass.
 
 16.19.15. Executing OPT_DFF pass (perform DFF optimizations).
-Adding EN signal on $memory\regfile[0]$854 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[0][1][0]$y$895, Q = \regfile[0]).
-Adding EN signal on $memory\regfile[1]$856 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[1][1][0]$y$907, Q = \regfile[1]).
-Adding EN signal on $memory\regfile[2]$858 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[2][1][0]$y$919, Q = \regfile[2]).
-Adding EN signal on $memory\regfile[3]$860 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[3]).
+Adding EN signal on $memory\regfile[0]$806 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[0][1][0]$y$847, Q = \regfile[0]).
+Adding EN signal on $memory\regfile[1]$808 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[1][1][0]$y$859, Q = \regfile[1]).
+Adding EN signal on $memory\regfile[2]$810 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $memory\regfile$wrmux[2][1][0]$y$871, Q = \regfile[2]).
+Adding EN signal on $memory\regfile[3]$812 ($dff) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[3]).
 
 16.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \picoMIPS4test..
@@ -2567,12 +2567,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 1 unused cells and 1 unused wires.
 <suppressed ~2 debug messages>
 
@@ -2582,13 +2582,13 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 <suppressed ~3 debug messages>
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.19.18. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -2609,7 +2609,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -2629,12 +2629,12 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~69 debug messages>
+<suppressed ~68 debug messages>
 
 16.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \picoMIPS4test.
@@ -2642,12 +2642,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.19.21. Executing OPT_MERGE pass (detect identical cells).
@@ -2666,9 +2666,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 11 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 10 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 31 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -2681,17 +2681,17 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 10 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.19.22. Executing OPT_SHARE pass.
 
 16.19.23. Executing OPT_DFF pass (perform DFF optimizations).
-Adding SRST signal on $auto$ff.cc:337:slice$930 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[0], rval = 11'00000000000).
-Adding SRST signal on $auto$ff.cc:337:slice$933 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[1], rval = 11'00000000000).
-Adding SRST signal on $auto$ff.cc:337:slice$936 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[2], rval = 11'00000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$882 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[0], rval = 11'00000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$885 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[1], rval = 11'00000000000).
+Adding SRST signal on $auto$ff.cc:337:slice$888 ($dffe) from module $paramod\regs\W=32'00000000000000000000000000001011 (D = $auto$rtlil.cc:3334:Mux$704, Q = \regfile[2], rval = 11'00000000000).
 
 16.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
 Finding unused cells or wires in module \picoMIPS4test..
@@ -2699,12 +2699,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 3 unused cells and 6 unused wires.
 <suppressed ~4 debug messages>
 
@@ -2714,12 +2714,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.19.26. Rerunning OPT passes. (Maybe there is more to do..)
 
@@ -2740,7 +2740,7 @@ Running muxtree optimizer on module $paramod\sync_inputs\DEBOUNCE_LOG2=32'000000
 Running muxtree optimizer on module \reset_sync..
   Creating internal representation of mux trees.
   No muxes found in this module.
-Running muxtree optimizer on module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Running muxtree optimizer on module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
@@ -2760,12 +2760,12 @@ Running muxtree optimizer on module \decoder..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
-Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Running muxtree optimizer on module $paramod\pc\Psize=32'00000000000000000000000000000100..
   Creating internal representation of mux trees.
   Evaluating internal representation of mux trees.
   Analyzing evaluation results.
 Removed 0 multiplexer ports.
-<suppressed ~63 debug messages>
+<suppressed ~62 debug messages>
 
 16.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
   Optimizing cells in module \picoMIPS4test.
@@ -2773,12 +2773,12 @@ Removed 0 multiplexer ports.
   Optimizing cells in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
   Optimizing cells in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
   Optimizing cells in module \reset_sync.
-  Optimizing cells in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+  Optimizing cells in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
   Optimizing cells in module $paramod\regs\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\alu\W=32'00000000000000000000000000001011.
   Optimizing cells in module $paramod\mul_unit\W=32'00000000000000000000000000001011.
   Optimizing cells in module \decoder.
-  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000101.
+  Optimizing cells in module $paramod\pc\Psize=32'00000000000000000000000000000100.
 Performed a total of 0 changes.
 
 16.19.29. Executing OPT_MERGE pass (detect identical cells).
@@ -2797,9 +2797,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 1 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 11 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 10 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 28 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -2812,9 +2812,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 10 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 3 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.19.30. Executing OPT_SHARE pass.
@@ -2827,12 +2827,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 
 16.19.33. Executing OPT_EXPR pass (perform const folding).
 Optimizing module picoMIPS4test.
@@ -2840,12 +2840,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.19.34. Finished fast OPT passes. (There is nothing left to do.)
 
@@ -2882,12 +2882,12 @@ Successfully finished Verilog frontend.
 
 16.20.2. Continuing TECHMAP pass.
 Using extmapper simplemap for cells of type $sdffe.
-Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
 Using extmapper simplemap for cells of type $mux.
 Using extmapper simplemap for cells of type $xor.
 Using extmapper simplemap for cells of type $not.
-Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
-Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
 Using extmapper simplemap for cells of type $pos.
 Using extmapper simplemap for cells of type $or.
 Using extmapper simplemap for cells of type $and.
@@ -2937,7 +2937,7 @@ Using template $paramod$af987c41eb15cea3e227fb6b88cf36e74f01ad31\_90_alu for cel
 Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
 Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
 No more expansions possible.
-<suppressed ~2520 debug messages>
+<suppressed ~2516 debug messages>
 
 16.21. Executing OPT pass (performing simple optimizations).
 
@@ -2950,7 +2950,7 @@ Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 <suppressed ~180 debug messages>
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 <suppressed ~6 debug messages>
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 <suppressed ~6 debug messages>
@@ -2960,8 +2960,8 @@ Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 <suppressed ~689 debug messages>
 Optimizing module decoder.
 <suppressed ~14 debug messages>
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
-<suppressed ~40 debug messages>
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
+<suppressed ~33 debug messages>
 
 16.21.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\picoMIPS4test'.
@@ -2992,13 +2992,13 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 2 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 76 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 67 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 64 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 61 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 52 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 49 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 <suppressed ~36 debug messages>
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 142 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -3036,11 +3036,11 @@ Finding duplicate cells in `\decoder'.
 Computing hashes of 24 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
 <suppressed ~9 debug messages>
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 25 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 24 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 20 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 19 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 <suppressed ~3 debug messages>
 Removed a total of 97 cells.
 
@@ -3052,12 +3052,12 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
 Removed 150 unused cells and 1086 unused wires.
 <suppressed ~159 debug messages>
 
@@ -3066,13 +3066,13 @@ Removed 150 unused cells and 1086 unused wires.
 16.22. Executing ABC pass (technology mapping using ABC).
 
 16.22.1. Summary of detected clock domains:
-  153 cells in clk=\clk, en=$auto$simplemap.cc:271:simplemap_eqne$1130 [0], arst={ }, srst=!\reset_n
+  153 cells in clk=\clk, en=$auto$simplemap.cc:271:simplemap_eqne$1067 [0], arst={ }, srst=!\reset_n
   6 cells in clk=\clk, en={ }, arst={ }, srst=!\reset_n
   163 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$549, arst={ }, srst=$auto$simple.cc:254:combine_resets$544
   126 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$556, arst={ }, srst=!\reset_n
 
 16.22.2. Extracting gate netlist of module `$paramod\mul_unit\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simplemap.cc:271:simplemap_eqne$1130 [0], synchronously reset by !\reset_n
+Found matching posedge clock domain: \clk, enabled by $auto$simplemap.cc:271:simplemap_eqne$1067 [0], synchronously reset by !\reset_n
 
 16.22.2.1. Executed ABC.
 Extracted 152 gates and 177 wires to a netlist network with 23 inputs and 13 outputs.
@@ -3180,10 +3180,10 @@ Removing temp directory.
 Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$556, synchronously reset by !\reset_n
 
 16.22.6. Summary of detected clock domains:
-  27 cells in clk=\clk, en=$memory\regfile$wren[3][1][0]$y$927, arst={ }, srst={ }
-  48 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$931, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3239 [1]
-  16 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$934, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3246 [1]
-  48 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$937, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3253 [1]
+  27 cells in clk=\clk, en=$memory\regfile$wren[3][1][0]$y$879, arst={ }, srst={ }
+  48 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$883, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3176 [1]
+  16 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$886, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3183 [1]
+  48 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$889, arst={ }, srst=!$auto$simplemap.cc:271:simplemap_eqne$3190 [1]
 
 16.22.6.1. Executed ABC.
 Extracted 107 gates and 149 wires to a netlist network with 41 inputs and 31 outputs.
@@ -3220,7 +3220,7 @@ ABC RESULTS:          output signals:       31
 Removing temp directory.
 
 16.22.7. Extracting gate netlist of module `$paramod\regs\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $memory\regfile$wren[3][1][0]$y$927
+Found matching posedge clock domain: \clk, enabled by $memory\regfile$wren[3][1][0]$y$879
 
 16.22.7.1. Executed ABC.
 Extracted 16 gates and 36 wires to a netlist network with 19 inputs and 15 outputs.
@@ -3252,7 +3252,7 @@ ABC RESULTS:          output signals:       15
 Removing temp directory.
 
 16.22.8. Extracting gate netlist of module `$paramod\regs\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$931, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3239 [1]
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$883, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3176 [1]
 
 16.22.8.1. Executed ABC.
 Extracted 37 gates and 79 wires to a netlist network with 41 inputs and 26 outputs.
@@ -3285,7 +3285,7 @@ ABC RESULTS:          output signals:       26
 Removing temp directory.
 
 16.22.9. Extracting gate netlist of module `$paramod\regs\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$934, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3246 [1]
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$886, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3183 [1]
 
 16.22.9.1. Executed ABC.
 Extracted 5 gates and 11 wires to a netlist network with 5 inputs and 4 outputs.
@@ -3318,7 +3318,7 @@ ABC RESULTS:          output signals:        4
 Removing temp directory.
 
 16.22.10. Extracting gate netlist of module `$paramod\regs\W=32'00000000000000000000000000001011' to `<abc-temp-dir>/input.blif'..
-Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$937, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3253 [1]
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$889, synchronously reset by !$auto$simplemap.cc:271:simplemap_eqne$3190 [1]
 
 16.22.11. Summary of detected clock domains:
   137 cells in clk=\clk, en=\led_update, arst={ }, srst=!\reset_n
@@ -3541,7 +3541,7 @@ Removing temp directory.
 No matching clock domain found. Not extracting any FF cells.
 
 16.22.21. Summary of detected clock domains:
-  64 cells in clk={ }, en={ }, arst={ }, srst={ }
+  49 cells in clk={ }, en={ }, arst={ }, srst={ }
 
 16.22.21.1. Executed ABC.
 Extracted 117 gates and 141 wires to a netlist network with 22 inputs and 11 outputs.
@@ -3575,14 +3575,14 @@ ABC RESULTS:           input signals:       22
 ABC RESULTS:          output signals:       11
 Removing temp directory.
 
-16.22.22. Extracting gate netlist of module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1' to `<abc-temp-dir>/input.blif'..
+16.22.22. Extracting gate netlist of module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1' to `<abc-temp-dir>/input.blif'..
 No matching clock domain found. Not extracting any FF cells.
 
 16.22.23. Summary of detected clock domains:
   22 cells in clk={ }, en={ }, arst={ }, srst={ }
 
 16.22.23.1. Executed ABC.
-Extracted 64 gates and 71 wires to a netlist network with 5 inputs and 15 outputs.
+Extracted 49 gates and 55 wires to a netlist network with 4 inputs and 15 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
@@ -3602,16 +3602,17 @@ ABC: + &put
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 16.22.23.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:       18
-ABC RESULTS:            ANDNOT cells:        9
-ABC RESULTS:               MUX cells:        3
-ABC RESULTS:              NAND cells:       10
-ABC RESULTS:               NOR cells:        9
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:       12
+ABC RESULTS:               NOR cells:        5
 ABC RESULTS:                OR cells:        4
-ABC RESULTS:             ORNOT cells:        3
-ABC RESULTS:              XNOR cells:        2
-ABC RESULTS:        internal signals:       51
-ABC RESULTS:           input signals:        5
+ABC RESULTS:             ORNOT cells:        8
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       36
+ABC RESULTS:           input signals:        4
 ABC RESULTS:          output signals:       15
 Removing temp directory.
 
@@ -3619,7 +3620,7 @@ Removing temp directory.
 No matching clock domain found. Not extracting any FF cells.
 
 16.22.25. Summary of detected clock domains:
-  19 cells in clk=\clk, en=\ce, arst={ }, srst=!\reset_n
+  14 cells in clk=\clk, en=\ce, arst={ }, srst=!\reset_n
 
 16.22.25.1. Executed ABC.
 Extracted 22 gates and 28 wires to a netlist network with 5 inputs and 6 outputs.
@@ -3653,14 +3654,14 @@ ABC RESULTS:           input signals:        5
 ABC RESULTS:          output signals:        6
 Removing temp directory.
 
-16.22.26. Extracting gate netlist of module `$paramod\pc\Psize=32'00000000000000000000000000000101' to `<abc-temp-dir>/input.blif'..
+16.22.26. Extracting gate netlist of module `$paramod\pc\Psize=32'00000000000000000000000000000100' to `<abc-temp-dir>/input.blif'..
 Found matching posedge clock domain: \clk, enabled by \ce, synchronously reset by !\reset_n
 
 16.22.27. Summary of detected clock domains:
   4 cells in clk={ }, en={ }, arst={ }, srst={ }
 
 16.22.27.1. Executed ABC.
-Extracted 14 gates and 25 wires to a netlist network with 11 inputs and 5 outputs.
+Extracted 10 gates and 19 wires to a netlist network with 9 inputs and 4 outputs.
 Running ABC script: <abc-temp-dir>/abc.script
 ABC: + read_blif <abc-temp-dir>/input.blif 
 ABC: + read_library <abc-temp-dir>/stdcells.genlib 
@@ -3680,15 +3681,15 @@ ABC: + &put
 ABC: + write_blif <abc-temp-dir>/output.blif 
 
 16.22.27.2. Re-integrating ABC results.
-ABC RESULTS:               AND cells:        2
-ABC RESULTS:               MUX cells:        5
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        4
 ABC RESULTS:              NAND cells:        1
 ABC RESULTS:               NOT cells:        1
 ABC RESULTS:              XNOR cells:        1
-ABC RESULTS:               XOR cells:        3
-ABC RESULTS:        internal signals:        9
-ABC RESULTS:           input signals:       11
-ABC RESULTS:          output signals:        5
+ABC RESULTS:               XOR cells:        2
+ABC RESULTS:        internal signals:        6
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        4
 Removing temp directory.
 
 16.22.28. Extracting gate netlist of module `\picoMIPS4test' to `<abc-temp-dir>/input.blif'..
@@ -3719,12 +3720,12 @@ Optimizing module picoMIPS.
 Optimizing module $paramod\tick_gen\DIV=32'00000000010011000100101101000000.
 Optimizing module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011.
 Optimizing module reset_sync.
-Optimizing module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1.
+Optimizing module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1.
 Optimizing module $paramod\regs\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\alu\W=32'00000000000000000000000000001011.
 Optimizing module $paramod\mul_unit\W=32'00000000000000000000000000001011.
 Optimizing module decoder.
-Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000101.
+Optimizing module $paramod\pc\Psize=32'00000000000000000000000000000100.
 
 16.23.2. Executing OPT_MERGE pass (detect identical cells).
 Finding identical cells in module `\picoMIPS4test'.
@@ -3742,9 +3743,9 @@ Finding duplicate cells in `$paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000
 Finding identical cells in module `\reset_sync'.
 Computing hashes of 2 cells of `\reset_sync'.
 Finding duplicate cells in `\reset_sync'.
-Finding identical cells in module `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Computing hashes of 58 cells of `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
-Finding duplicate cells in `$paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1'.
+Finding identical cells in module `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Computing hashes of 45 cells of `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
+Finding duplicate cells in `$paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1'.
 Finding identical cells in module `$paramod\regs\W=32'00000000000000000000000000001011'.
 Computing hashes of 139 cells of `$paramod\regs\W=32'00000000000000000000000000001011'.
 Finding duplicate cells in `$paramod\regs\W=32'00000000000000000000000000001011'.
@@ -3757,9 +3758,9 @@ Finding duplicate cells in `$paramod\mul_unit\W=32'00000000000000000000000000001
 Finding identical cells in module `\decoder'.
 Computing hashes of 11 cells of `\decoder'.
 Finding duplicate cells in `\decoder'.
-Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Computing hashes of 18 cells of `$paramod\pc\Psize=32'00000000000000000000000000000101'.
-Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000101'.
+Finding identical cells in module `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Computing hashes of 14 cells of `$paramod\pc\Psize=32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\pc\Psize=32'00000000000000000000000000000100'.
 Removed a total of 0 cells.
 
 16.23.3. Executing OPT_DFF pass (perform DFF optimizations).
@@ -3770,13 +3771,13 @@ Finding unused cells or wires in module \picoMIPS..
 Finding unused cells or wires in module $paramod\tick_gen\DIV=32'00000000010011000100101101000000..
 Finding unused cells or wires in module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011..
 Finding unused cells or wires in module \reset_sync..
-Finding unused cells or wires in module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1..
+Finding unused cells or wires in module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1..
 Finding unused cells or wires in module $paramod\regs\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\alu\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module $paramod\mul_unit\W=32'00000000000000000000000000001011..
 Finding unused cells or wires in module \decoder..
-Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000101..
-Removed 0 unused cells and 896 unused wires.
+Finding unused cells or wires in module $paramod\pc\Psize=32'00000000000000000000000000000100..
+Removed 0 unused cells and 891 unused wires.
 <suppressed ~11 debug messages>
 
 16.23.5. Finished fast OPT passes.
@@ -3788,11 +3789,11 @@ Attribute `top' found on module `picoMIPS4test'. Setting top module to picoMIPS4
 Top module:  \picoMIPS4test
 Used module:     \picoMIPS
 Used module:         $paramod\mul_unit\W=32'00000000000000000000000000001011
-Used module:         $paramod\pc\Psize=32'00000000000000000000000000000101
+Used module:         $paramod\pc\Psize=32'00000000000000000000000000000100
 Used module:         $paramod\alu\W=32'00000000000000000000000000001011
 Used module:         $paramod\regs\W=32'00000000000000000000000000001011
 Used module:         \decoder
-Used module:         $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+Used module:         $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
 Used module:     $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
 Used module:     $paramod\tick_gen\DIV=32'00000000010011000100101101000000
 Used module:     \reset_sync
@@ -3801,11 +3802,11 @@ Used module:     \reset_sync
 Top module:  \picoMIPS4test
 Used module:     \picoMIPS
 Used module:         $paramod\mul_unit\W=32'00000000000000000000000000001011
-Used module:         $paramod\pc\Psize=32'00000000000000000000000000000101
+Used module:         $paramod\pc\Psize=32'00000000000000000000000000000100
 Used module:         $paramod\alu\W=32'00000000000000000000000000001011
 Used module:         $paramod\regs\W=32'00000000000000000000000000001011
 Used module:         \decoder
-Used module:         $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+Used module:         $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
 Used module:     $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
 Used module:     $paramod\tick_gen\DIV=32'00000000010011000100101101000000
 Used module:     \reset_sync
@@ -3834,9 +3835,9 @@ Removed 0 unused modules.
         +----------Local Count, excluding submodules.
         | 
        98 wires
-      239 wire bits
+      237 wire bits
        35 public wires
-      169 public wire bits
+      167 public wire bits
         6 ports
        20 port bits
       105 cells
@@ -3850,10 +3851,10 @@ Removed 0 unused modules.
         8   $_SDFFE_PN0P_
         7   $_XNOR_
         6 submodules
-        1   $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+        1   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
         1   $paramod\alu\W=32'00000000000000000000000000001011
         1   $paramod\mul_unit\W=32'00000000000000000000000000001011
-        1   $paramod\pc\Psize=32'00000000000000000000000000000101
+        1   $paramod\pc\Psize=32'00000000000000000000000000000100
         1   $paramod\regs\W=32'00000000000000000000000000001011
         1   decoder
 
@@ -3913,25 +3914,26 @@ Removed 0 unused modules.
         2 cells
         2   $_DFF_PN0_
 
-=== $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1 ===
+=== $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1 ===
 
         +----------Local Count, excluding submodules.
         | 
-       45 wires
-       63 wire bits
+       32 wires
+       49 wire bits
         2 public wires
-       20 public wire bits
+       19 public wire bits
         2 ports
-       20 port bits
-       58 cells
-        9   $_ANDNOT_
-       18   $_AND_
-        3   $_MUX_
-       10   $_NAND_
-        9   $_NOR_
-        3   $_ORNOT_
+       19 port bits
+       45 cells
+        3   $_ANDNOT_
+        9   $_AND_
+        2   $_MUX_
+       12   $_NAND_
+        5   $_NOR_
+        8   $_ORNOT_
         4   $_OR_
-        2   $_XNOR_
+        1   $_XNOR_
+        1   $_XOR_
 
 === $paramod\regs\W=32'00000000000000000000000000001011 ===
 
@@ -4014,69 +4016,69 @@ Removed 0 unused modules.
         1   $_NOT_
         1   $_XNOR_
 
-=== $paramod\pc\Psize=32'00000000000000000000000000000101 ===
+=== $paramod\pc\Psize=32'00000000000000000000000000000100 ===
 
         +----------Local Count, excluding submodules.
         | 
-       19 wires
-       27 wire bits
+       16 wires
+       22 wire bits
         6 public wires
-       14 public wire bits
+       12 public wire bits
         6 ports
-       14 port bits
-       18 cells
-        2   $_AND_
-        5   $_MUX_
+       12 port bits
+       14 cells
+        1   $_AND_
+        4   $_MUX_
         1   $_NAND_
         1   $_NOT_
-        5   $_SDFFE_PN0P_
+        4   $_SDFFE_PN0P_
         1   $_XNOR_
-        3   $_XOR_
+        2   $_XOR_
 
 === design hierarchy ===
 
         +----------Count including submodules.
         | 
-      927 picoMIPS4test
+      910 picoMIPS4test
       114 $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
        85 $paramod\tick_gen\DIV=32'00000000010011000100101101000000
       105 picoMIPS
-       58   $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+       45   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
        73   $paramod\alu\W=32'00000000000000000000000000001011
       322   $paramod\mul_unit\W=32'00000000000000000000000000001011
-       18   $paramod\pc\Psize=32'00000000000000000000000000000101
+       14   $paramod\pc\Psize=32'00000000000000000000000000000100
       139   $paramod\regs\W=32'00000000000000000000000000001011
        11   decoder
         2 reset_sync
 
         +----------Count including submodules.
         | 
-      705 wires
-     1354 wire bits
+      689 wires
+     1333 wire bits
       116 public wires
-      637 public wire bits
+      632 public wire bits
        58 ports
-      218 port bits
+      215 port bits
         - memories
         - memory bits
         - processes
-      927 cells
-       35   $_ANDNOT_
-      160   $_AND_
+      910 cells
+       29   $_ANDNOT_
+      150   $_AND_
        11   $_DFFE_PP_
         2   $_DFF_PN0_
-      109   $_MUX_
-      177   $_NAND_
-       30   $_NOR_
+      107   $_MUX_
+      179   $_NAND_
+       26   $_NOR_
        27   $_NOT_
-       21   $_ORNOT_
+       26   $_ORNOT_
        51   $_OR_
        33   $_SDFFCE_PN0P_
-       34   $_SDFFE_PN0P_
+       33   $_SDFFE_PN0P_
        28   $_SDFFE_PP0P_
        19   $_SDFF_PN0_
        42   $_SDFF_PP0_
-       82   $_XNOR_
+       81   $_XNOR_
        66   $_XOR_
         4 submodules
         1   $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
@@ -4090,12 +4092,12 @@ Checking module picoMIPS...
 Checking module $paramod\tick_gen\DIV=32'00000000010011000100101101000000...
 Checking module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011...
 Checking module reset_sync...
-Checking module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1...
+Checking module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1...
 Checking module $paramod\regs\W=32'00000000000000000000000000001011...
 Checking module $paramod\alu\W=32'00000000000000000000000000001011...
 Checking module $paramod\mul_unit\W=32'00000000000000000000000000001011...
 Checking module decoder...
-Checking module $paramod\pc\Psize=32'00000000000000000000000000000101...
+Checking module $paramod\pc\Psize=32'00000000000000000000000000000100...
 Found and reported 0 problems.
 
 17. Executing CHECK pass (checking for obvious problems).
@@ -4104,12 +4106,12 @@ Checking module picoMIPS...
 Checking module $paramod\tick_gen\DIV=32'00000000010011000100101101000000...
 Checking module $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011...
 Checking module reset_sync...
-Checking module $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1...
+Checking module $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1...
 Checking module $paramod\regs\W=32'00000000000000000000000000001011...
 Checking module $paramod\alu\W=32'00000000000000000000000000001011...
 Checking module $paramod\mul_unit\W=32'00000000000000000000000000001011...
 Checking module decoder...
-Checking module $paramod\pc\Psize=32'00000000000000000000000000000101...
+Checking module $paramod\pc\Psize=32'00000000000000000000000000000100...
 Found and reported 0 problems.
 
 18. Printing statistics.
@@ -4135,9 +4137,9 @@ Found and reported 0 problems.
         +----------Local Count, excluding submodules.
         | 
        98 wires
-      239 wire bits
+      237 wire bits
        35 public wires
-      169 public wire bits
+      167 public wire bits
         6 ports
        20 port bits
       105 cells
@@ -4151,10 +4153,10 @@ Found and reported 0 problems.
         8   $_SDFFE_PN0P_
         7   $_XNOR_
         6 submodules
-        1   $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+        1   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
         1   $paramod\alu\W=32'00000000000000000000000000001011
         1   $paramod\mul_unit\W=32'00000000000000000000000000001011
-        1   $paramod\pc\Psize=32'00000000000000000000000000000101
+        1   $paramod\pc\Psize=32'00000000000000000000000000000100
         1   $paramod\regs\W=32'00000000000000000000000000001011
         1   decoder
 
@@ -4214,25 +4216,26 @@ Found and reported 0 problems.
         2 cells
         2   $_DFF_PN0_
 
-=== $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1 ===
+=== $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1 ===
 
         +----------Local Count, excluding submodules.
         | 
-       45 wires
-       63 wire bits
+       32 wires
+       49 wire bits
         2 public wires
-       20 public wire bits
+       19 public wire bits
         2 ports
-       20 port bits
-       58 cells
-        9   $_ANDNOT_
-       18   $_AND_
-        3   $_MUX_
-       10   $_NAND_
-        9   $_NOR_
-        3   $_ORNOT_
+       19 port bits
+       45 cells
+        3   $_ANDNOT_
+        9   $_AND_
+        2   $_MUX_
+       12   $_NAND_
+        5   $_NOR_
+        8   $_ORNOT_
         4   $_OR_
-        2   $_XNOR_
+        1   $_XNOR_
+        1   $_XOR_
 
 === $paramod\regs\W=32'00000000000000000000000000001011 ===
 
@@ -4315,69 +4318,69 @@ Found and reported 0 problems.
         1   $_NOT_
         1   $_XNOR_
 
-=== $paramod\pc\Psize=32'00000000000000000000000000000101 ===
+=== $paramod\pc\Psize=32'00000000000000000000000000000100 ===
 
         +----------Local Count, excluding submodules.
         | 
-       19 wires
-       27 wire bits
+       16 wires
+       22 wire bits
         6 public wires
-       14 public wire bits
+       12 public wire bits
         6 ports
-       14 port bits
-       18 cells
-        2   $_AND_
-        5   $_MUX_
+       12 port bits
+       14 cells
+        1   $_AND_
+        4   $_MUX_
         1   $_NAND_
         1   $_NOT_
-        5   $_SDFFE_PN0P_
+        4   $_SDFFE_PN0P_
         1   $_XNOR_
-        3   $_XOR_
+        2   $_XOR_
 
 === design hierarchy ===
 
         +----------Count including submodules.
         | 
-      927 picoMIPS4test
+      910 picoMIPS4test
       114 $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
        85 $paramod\tick_gen\DIV=32'00000000010011000100101101000000
       105 picoMIPS
-       58   $paramod$ed6283db80251ce31094b6e428b32416c608a138\prog1
+       45   $paramod$edc311f381db9fd0d0674c91f0acc28cf58e2586\prog1
        73   $paramod\alu\W=32'00000000000000000000000000001011
       322   $paramod\mul_unit\W=32'00000000000000000000000000001011
-       18   $paramod\pc\Psize=32'00000000000000000000000000000101
+       14   $paramod\pc\Psize=32'00000000000000000000000000000100
       139   $paramod\regs\W=32'00000000000000000000000000001011
        11   decoder
         2 reset_sync
 
         +----------Count including submodules.
         | 
-      705 wires
-     1354 wire bits
+      689 wires
+     1333 wire bits
       116 public wires
-      637 public wire bits
+      632 public wire bits
        58 ports
-      218 port bits
+      215 port bits
         - memories
         - memory bits
         - processes
-      927 cells
-       35   $_ANDNOT_
-      160   $_AND_
+      910 cells
+       29   $_ANDNOT_
+      150   $_AND_
        11   $_DFFE_PP_
         2   $_DFF_PN0_
-      109   $_MUX_
-      177   $_NAND_
-       30   $_NOR_
+      107   $_MUX_
+      179   $_NAND_
+       26   $_NOR_
        27   $_NOT_
-       21   $_ORNOT_
+       26   $_ORNOT_
        51   $_OR_
        33   $_SDFFCE_PN0P_
-       34   $_SDFFE_PN0P_
+       33   $_SDFFE_PN0P_
        28   $_SDFFE_PP0P_
        19   $_SDFF_PN0_
        42   $_SDFF_PP0_
-       82   $_XNOR_
+       81   $_XNOR_
        66   $_XOR_
         4 submodules
         1   $paramod\sync_inputs\DEBOUNCE_LOG2=32'00000000000000000000000000010011
@@ -4385,6 +4388,6 @@ Found and reported 0 problems.
         1   picoMIPS
         1   reset_sync
 
-End of script. Logfile hash: 59f17de735, time: 1.13s, user: 1.14s, system: 0.00s
+End of script. Logfile hash: 3a0ef4cc1b, time: 1.03s, user: 1.03s, system: 0.00s
 Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
-Time spent: 77% 1x abc (0 sec), 5% 1x techmap (0 sec), ...
+Time spent: 76% 1x abc (0 sec), 5% 1x techmap (0 sec), ...

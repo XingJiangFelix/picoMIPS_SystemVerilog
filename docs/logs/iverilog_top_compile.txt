@@ -21,7 +21,7 @@ mVerilog\rtl\picoMIPS.sv:31
        :   -- module picoMIPS4test declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_
 SystemVerilog\rtl\picoMIPS4test.sv:26
        :   -- module prog1 declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVe
-rilog\rtl\prog1.sv:30
+rilog\rtl\prog1.sv:36
        :   -- module regs declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_SystemVer
 ilog\rtl\regs.sv:11
        :   -- module reset_sync declared here: C:\Users\14015\Documents\deepseek-harness\default-workspace\picoMIPS_Sys

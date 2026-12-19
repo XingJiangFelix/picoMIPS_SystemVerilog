@@ -9,7 +9,7 @@
 > | F1 LED 锁存器 | P0 | 已改为带同步复位的 `always_ff` 输出寄存器，只在 `ADDI` 提交拍更新；Quartus/Verilator/Yosys 均不再推断锁存器 | [`rtl/picoMIPS.sv`](../rtl/picoMIPS.sv) `q_to_led` / LED 寄存器 |
 > | F2 counter.sv 坏桩 / 无顶层 | P0 | 删除 `counter.sv`，新增 `tick_gen.sv`（50 MHz / 5,000,000 = 10 Hz 单周期 `ce`）；恢复 DE0 顶层 `picoMIPS4test.sv`，内含 `reset_sync`、`sync_inputs`、`tick_gen`、`picoMIPS` | [`rtl/tick_gen.sv`](../rtl/tick_gen.sv)、[`rtl/picoMIPS4test.sv`](../rtl/picoMIPS4test.sv)、[`rtl/reset_sync.sv`](../rtl/reset_sync.sv) |
 > | F3 截断偏差 + 回绕 | P0 | 数据通路加宽为有符号 11 位 Q9.2；示范程序中所有中间值都是 0.25 的整数倍，Q9.2 可精确表示，不再有中间舍入；仅 LED 输出时做一次"四舍五入（half-up）+ 饱和到 int8"。穷举 65,536 组：范围内输出最大误差 0.50 LSB（旧 255 LSB 符号翻转 / 1.25 偏小）；11.7% 越界输入现在正确钳位到 +127/−128 而不是回绕 | [`rtl/picoMIPS.sv`](../rtl/picoMIPS.sv)、[`rtl/alu.sv`](../rtl/alu.sv)、[`tb/golden_model.py`](../tb/golden_model.py) |
-> | F4 无复位 / 清零无效 | P1 | `regs.sv`、LED、PC、乘加器、分频/去抖全部同步复位；删除冗余的第 0 条 `MULI %0,%0,0`（18→17 条指令，HOLD 目标重排）。`reset_sync` 异步置位、同步释放 | [`rtl/regs.sv`](../rtl/regs.sv)、[`rtl/prog1.sv`](../rtl/prog1.sv)、[`rtl/reset_sync.sv`](../rtl/reset_sync.sv) |
+> | F4 无复位 / 清零无效 | P1 | `regs.sv`、LED、PC、乘加器、分频/去抖全部同步复位；删除冗余的第 0 条 `MULI %0,%0,0`（首轮 18→17 条）；后续进一步把重启 HOLD 合并进 4 位 PC 回绕，最终 **16 条指令 / 4 位 PC**（见 `VERIFICATION.md` §2.4）。`reset_sync` 异步置位、同步释放 | [`rtl/regs.sv`](../rtl/regs.sv)、[`rtl/prog1.sv`](../rtl/prog1.sv)、[`rtl/reset_sync.sv`](../rtl/reset_sync.sv) |
 > | F5 异步开关无同步去抖 | P1 | 新增 `sync_inputs.sv`：SW[8]/SW[7:0] 两级触发器同步；SW[8] 再做 2^19 拍（约 10.5 ms @50 MHz）去抖；顶层 TB 验证 4 拍毛刺被忽略 | [`rtl/sync_inputs.sv`](../rtl/sync_inputs.sv) |
 > | F6 单周期乘法关键路径 | P1 | 组合乘法器替换为 8 拍移位加迭代乘法器 `mul_unit.sv`（50 MHz 下 160 ns，10 Hz 节拍下不可见）；关键路径只剩 11 位饱和加法；MULI 编码/语义不变，原程序二进制兼容（除删除的第 0 条外） | [`rtl/mul_unit.sv`](../rtl/mul_unit.sv)、[`rtl/picoMIPS.sv`](../rtl/picoMIPS.sv) |
 > | F7 验证/工程缺失 | P1 | 新增自检 TB（核心 24 组向量 + 顶层 6 组 + 毛刺测试 + 乘法中途复位）、黄金模型穷举、Verilator/Yosys 一键脚本、日志；README 重写；清理 `progMem` 与死文件 | [`tb/`](../tb/)、[`sim/run_verification.ps1`](../sim/run_verification.ps1)、[`docs/logs/`](logs/)、[`README.md`](../README.md) |
@@ -17,7 +17,7 @@
 > | F9 prog1 魔数 / 未用数组 | P2 | 用 localparam 拼接 `{opcode,Rd,Rs,imm}` 编码并逐条注释；删除未用 `progMem`；修正文件头；单一数据源（不再有手写 hex） | [`rtl/prog1.sv`](../rtl/prog1.sv) |
 > | F10 注释 / 报告不一致 | P2 | 所有命名与注释重写；`decoder`/`pc`/`MULI` 注释错误已消除；README 明确记录原报告 `(40,40)→X2=80` 应为 `(70,−10)` 并解释 80 的来源 | [`README.md`](../README.md)、各 RTL 文件头 |
 >
-> **未改变 / 诚实说明**：Quartus 不在本机，故未重新跑 Quartus 的 126 LE 数字或 Fmax；Yosys 通用门统计见 `VERIFICATION.md`（新设计通用门数略增：核心 634→726，主要来自更宽的寄存器堆与移位加寄存器；ALU 从 433→73，`$mul` 消失，触发器 37→106，无锁存器）。面积已 <1%，本提交优先正确性、时序与可靠性，而非追求最小门数。
+> **未改变 / 诚实说明**：Quartus 不在本机，故未重新跑 Quartus 的 126 LE 数字或 Fmax；Yosys 通用门统计见 `VERIFICATION.md`（相对原始 RTL：核心 634→**709**，其中首轮优化后为 726、程序压缩 17→16 条/PC 5→4 位后再省 17 gates；ALU 从 433→73，`$mul` 消失，触发器 37→**105**，无锁存器）。面积已 <1%，本提交优先正确性、时序、可靠性与程序紧凑性，而非追求最小门数。
 
 
 > 审查对象：<https://github.com/XingJiangFelix/picoMIPS_SystemVerilog>（默认分支 `main`，commit `262493c`，2022-05-05，Unlicense）

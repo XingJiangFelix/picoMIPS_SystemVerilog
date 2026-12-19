@@ -9,7 +9,7 @@
 //   pc_inc = 0 : absolute branch / hold, PC <= branch_addr
 //-----------------------------------------------------------------------------
 module pc #(
-    parameter int unsigned Psize = 5
+    parameter int unsigned Psize = 4
 ) (
     input  logic             clk,
     input  logic             reset_n,

@@ -221,7 +221,7 @@ module tb_picoMIPS;
                 end
             end
 
-            // --- release y2: SW8 falls; wrap PC15 -> PC16 -> PC0 and idle ---
+            // --- release y2: SW8 falls; 4-bit PC increments and wraps PC15 -> PC0 ---
             @(negedge clk);
             sw8 = 1'b0;
             wait_pc(5'd0, 20, "wrap back to PC0");

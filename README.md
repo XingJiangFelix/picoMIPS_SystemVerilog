@@ -18,7 +18,7 @@ This repository has been **reviewed, hardened and re-verified**. The original co
 | F1 | `LED` assigned only on ADDI inside `always_comb` → inferred 8-bit latch, no reset, power-up X, transparent-period glitches | LED is a reset flip-flop updated only when ADDI commits (`rtl/picoMIPS.sv`) |
 | F2 | `counter.sv` was a broken stub (`count` 1 bit, divider commented out, `clk = fastclk`), never instantiated; `n=24` is 2.98 Hz at 50 MHz, not 10 Hz; main had no board top | Deleted `counter.sv`; added `tick_gen.sv` (50 MHz / 5,000,000 = 10 Hz single-cycle `ce`) and restored `picoMIPS4test.sv` top with `reset_sync`, `sync_inputs`, `tick_gen`, core |
 | F3 | `mulResult[14:7]` truncated toward −∞ (no rounding; up to 1.25 LSB low, 43 in-range sign flips) and 8-bit ADD/ADDI wrapped (`x2` wrapped to negative for 22.2% of non-negative inputs) | Datapath widened to signed 11-bit **Q9.2**; all program intermediates are exact multiples of 0.25; only the final LED conversion rounds half-up and saturates to int8. In-range error ≤ 0.50 LSB (mean 0.25); out-of-range values clamp to +127/−128 |
-| F4 | Register file / LED had no reset; `MULI %0,%0,0` cannot clear X (`X*0=X`) and is redundant | Synchronous reset on `regs`, LED, PC, multiplier, tick, debounce; the dead clear instruction removed (18 → 17 instructions, HOLD targets re-indexed) |
+| F4 | Register file / LED had no reset; `MULI %0,%0,0` cannot clear X (`X*0=X`) and is redundant | Synchronous reset on `regs`, LED, PC, multiplier, tick, debounce; the dead clear instruction removed and the restart HOLD folded into a 4-bit PC wrap (18 → **16 instructions**, HOLD targets re-indexed) |
 | F5 | Raw mechanical switches fed the FSM (`SW[8]`), data path (`SW[7:0]`) and async reset | `sync_inputs.sv`: 2-FF synchronizers for SW[8]/SW[7:0] + 2^19-clock (~10.5 ms) debounce for SW[8]; `reset_sync.sv`: async assert / sync deassert of SW[9] |
 | F6 | Combinational 8×8 multiplier on the single-cycle path; multiplier toggled every cycle | 8-step shift-add `mul_unit.sv` (160 ns at 50 MHz, invisible at 10 Hz); single-cycle path now only 11-bit saturating add; no `$mul`, ALU 433 → 73 generic cells |
 | F7 | No testbench, Quartus files, constraints or CI in `main`; old `master` TB was non-self-checking with inconsistent timing/comments | Self-checking core + board-level TBs, golden model, one-command verification script, logs and reports (see below) |
@@ -26,7 +26,11 @@ This repository has been **reviewed, hardened and re-verified**. The original co
 | F9 | Hand-written 15-bit magic numbers, unused 32×16 `progMem`, stale 2012 file header, inconsistent `master` `prog.hex` | `prog1.sv` built from named `localparam` fields with per-instruction comments; unused array removed; single source of truth |
 | F10 | Wrong comments (`top 2 bits`, `sync reset`, `MULI` operand), thin README, report vector `(40,40)→(80,−10)` | All RTL rewritten with comments; this README; erratum documented below |
 
-Trade-off, stated honestly: Yosys generic gate count for the core rises 634 → 726 (11-bit register file, saturating adder, 49 flip-flops in the iterative multiplier, plus synchronisers in the top). Quartus was not available here, so the original 126 LE / <1% figure and Fmax were **not** re-measured; see [`docs/VERIFICATION.md`](docs/VERIFICATION.md) §4 and §6.
+### Follow-up: 16-instruction program in a 4-bit PC
+
+The program was then tightened from 17 to **16 instructions**, which exactly fills a **4-bit PC** (`Psize = 4`, 16-entry ROM). The former PC16 `HOLD a=0 -> 0` restart instruction is gone: the last instruction, PC15 `HOLD a=1 -> 15`, holds y2 while SW8 is high, and when SW8 is released the 4-bit PC simply increments and wraps `15 -> 0`, landing back at the idle `HOLD` at PC0. All HOLD targets (0, 2, 3, 5, 10, 15) fit in four bits; ISA, LED values and the user-facing switch sequence are unchanged. Measured effect (same testbenches, unchanged): 17 → 16 instruction executions per pair (HOLD wait cycles not counted), ROM 17/32 → 16/16 entries used, Yosys core 726 → **709** generic cells (`prog1` 58 → 45, `pc` 18 → 14), FFs 106 → **105**, top 927 → **910**; all 24 core + 6 top trials and Verilator `-Wall` still pass.
+
+Trade-off, stated honestly: versus the original RTL, Yosys generic gate count for the core rises 634 → **709** (11-bit register file, saturating adder, 49 flip-flops in the iterative multiplier, plus synchronisers in the top; partly offset by the 16-entry ROM and 4-bit PC). Quartus was not available here, so the original 126 LE / <1% figure and Fmax were **not** re-measured; see [`docs/VERIFICATION.md`](docs/VERIFICATION.md) §4 and §6.
 
 ---
 
@@ -41,8 +45,8 @@ rtl/
   alu.sv            11-bit saturating adder (ADD / ADDI)
   mul_unit.sv       8-step shift-add multiplier (MULI)
   regs.sv           4 x 11-bit register file with reset
-  pc.sv             5-bit PC with clock enable and reset
-  prog1.sv          17-instruction program ROM
+  pc.sv             4-bit PC with clock enable and reset (16-entry program; wraps 15 -> 0)
+  prog1.sv          16-instruction program ROM (all 16 addresses used)
   tick_gen.sv       50 MHz -> 10 Hz single-cycle tick
   sync_inputs.sv    2-FF synchronizers + SW8 debounce
   reset_sync.sv     async-assert / sync-deassert reset bridge
@@ -75,7 +79,7 @@ LICENSE             Unlicense
 | `001` | `ADD` | `gpr[Rd] <- sat(Rs + Rd)` (Q9.2) |
 | `010` | `ADDI` | `gpr[Rd] <- sat(Rs + imm8)`; also `LED <- sat8(round(result))` |
 | `011` | `MULI` | `gpr[Rd] <- sat(round(Rs * imm8 / 128))`; `imm8` is a signed Q0.7 coefficient (`0x60`=+0.75, `0x40`=+0.5, `0xC0`=−0.5); executed by the iterative shift-add unit |
-| `100` | `HOLD` | `imm8 = {a, 2'b00, target[4:0]}`. While `a == sw8`: `PC <- target` (hold); when `a != sw8`: `PC <- PC+1` |
+| `100` | `HOLD` | `imm8 = {a, 2'b00, target[4:0]}`. While `a == sw8`: `PC <- target` (hold); when `a != sw8`: `PC <- PC+1`. With the 4-bit PC only `target[3:0]` is used (all targets are ≤ 15); when PC=15 passes it wraps to 0 |
 | `101/110/111` | — | reserved, behave as NOP |
 
 External behaviour is unchanged for the demo program, except that results are now correctly rounded and saturated instead of floored/wrapped. `(40,40)` still gives `(70, -10)`.
@@ -99,8 +103,9 @@ External behaviour is unchanged for the demo program, except that results are no
 | 12 | `MULI %3,%1,0.75` | `%3 <- 0.75*y1` |
 | 13 | `ADD %2,%3` | `%2 <- %2+%3` |
 | 14 | `ADDI %2,%2,-20` | `%2 <- %2-20`; `LED <- y2` |
-| 15 | `HOLD a=1 -> 15` | hold y2 on LED; wait for SW8=0 |
-| 16 | `HOLD a=0 -> 0` | SW8=0 -> restart at PC0 |
+| 15 | `HOLD a=1 -> 15` | hold y2 on LED while SW8=1; when SW8 falls, the 4-bit PC increments and wraps `15 -> 0`, restarting at PC0 |
+
+The 16 instructions occupy **all 16 addresses** of the 4-bit PC; there is no unused ROM slot and no separate restart HOLD. A full x1,y1 → x2,y2 pair commits 16 instructions (1.6 s of instruction ticks at 10 Hz, excluding HOLD wait ticks and user think/press time).
 
 ---
 
@@ -123,7 +128,7 @@ Sequence (each SW8 level must be held longer than the ~10.5 ms debounce):
 3. Toggle `SW_HANDSHAKE` down (0).
 4. Set `SW_DATA[7:0] = y1`, toggle `SW_HANDSHAKE` up, then down again. The core computes `x2`; it appears on `LED[7:0]` and is held.
 5. Toggle `SW_HANDSHAKE` up: `y2` is computed and shown on `LED[7:0]`.
-6. Toggle `SW_HANDSHAKE` down: returns to PC0; ready for the next pair (no reset needed).
+6. Toggle `SW_HANDSHAKE` down: PC15 passes and the 4-bit PC wraps to PC0; LED keeps y2 and the core is ready for the next pair (no reset needed).
 
 Example: `x1 = 40 (0x28)`, `y1 = 40 (0x28)` → LED shows `0x46` (70) for x2, then `0xF6` (−10) for y2. Fractions are rounded and out-of-range results saturate (e.g. `x1=y1=127` → x2 `0x7F` = 127 instead of a wrapped negative value).
 
@@ -147,7 +152,7 @@ Latest results (raw logs in [`docs/logs/`](docs/logs/)):
 | Board-level simulation `tb/tb_picoMIPS4test.sv` | **6 trials + glitch test, 0 errors** — full reset-sync → sync/debounce → tick → core path with scaled dividers (`TICK_DIV=8`, `DEBOUNCE_LOG2=3`); a 4-clock SW8 pulse is rejected |
 | Golden model `tb/golden_model.py` | 65,536 pairs: in-range max error **0.50 LSB**, mean **0.250 LSB**; 7,670 out-of-range outputs correctly saturated; old RTL differed on 94.4% of pairs |
 | Verilator `--lint-only -Wall` | **0 warnings, 0 errors** (old RTL: 8 warnings incl. LATCH) |
-| Yosys synthesis | no latches (`$_DLATCH_*` = 0), no `$mul`; `check` reports 0 problems. Core 726 generic cells / 106 FFs; top 927 cells / 169 FFs |
+| Yosys synthesis | no latches (`$_DLATCH_*` = 0), no `$mul`; `check` reports 0 problems. Core **709** generic cells / **105** FFs; top **910** cells / 168 FFs; `prog1` 45 cells, `pc` 14 cells |
 | Not run | Quartus synthesis/P&R, TimeQuest Fmax, gate-level simulation (no Altera tools on this machine) |
 
 Details, limits and the full old-vs-new tables are in [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Baseline evidence for the original RTL (latch inference by Yosys/Verilator, 11-trial simulation, floor/wrap statistics) is archived under [`docs/verification/original_rtl/`](docs/verification/original_rtl/).

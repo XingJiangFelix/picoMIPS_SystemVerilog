@@ -40,7 +40,7 @@ module picoMIPS #(
     output logic [7:0]       LED      // registered, rounded, saturated output
 );
 
-    localparam int unsigned Psize = 5;
+    localparam int unsigned Psize = 4; // 16-instruction program: PC wraps 15 -> 0
     localparam int unsigned Isize = 15;
 
     // ------------------------------------------------------------------
