@@ -1,0 +1,150 @@
+======================================================================
+picoMIPS simulation -- tb_picoMIPS.sv
+clk period 10 ns; reset SW[9] active low; handshake switch SW[8]; data SW[7:0]
+======================================================================
+PROBE0 t=1000 (before first clock edge): PCout=00000 LED=xxxxxxxx gpr[0]=xxxxxxxx gpr[1]=xxxxxxxx gpr[2]=xxxxxxxx gpr[3]=xxxxxxxx
+PROBE1 t=6000 after first posedge with SW9=0: PCout=00000 LED=xxxxxxxx gpr[0]=xxxxxxxx
+PROBE2 t=16000 after reset held: PCout=00000 LED=xxxxxxxx gpr[0]=xxxxxxxx
+PROBE3 t=26000 after instruction 0 (MULI %0,%0,0) at PC=0 -> PCout=1: gpr[0]=xxxxxxxx LED=xxxxxxxx (LED not yet driven by an ADDI)
+
+TRIALS (handshake: SW8 low at reset release; data on SW[7:0] before each INPUT):
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1100101000)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1000101000)
+  x1=40 (0x28) y1=40 (0x28): gpr[0]=00101000 gpr[1]=00101000
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1100101000)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1000101000)
+  x2: LED=01000110 0x46 (70 signed)  gpr[2]=01000110 0x46 (70 signed) | model(floor)=70 (0x46) | ideal real formula=70.00
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1100101000)
+  y2: LED=11110110 0xf6 (-10 signed)  gpr[2]=11110110 0xf6 (-10 signed) | model(floor)=246 (0xf6) | ideal real formula=-10.00
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 246 (y2) after wrap; ready for next pair at PC=1
+TRIAL 1 RESULT: x1=40 y1=40 -> x2=70 (0x46) y2=246 (0xf6)                                 
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1100110000)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1000110000)
+  x1=48 (0x30) y1=48 (0x30): gpr[0]=00110000 gpr[1]=00110000
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1100110000)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1000110000)
+  x2: LED=01010000 0x50 (80 signed)  gpr[2]=01010000 0x50 (80 signed) | model(floor)=80 (0x50) | ideal real formula=80.00
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1100110000)
+  y2: LED=11111000 0xf8 (-8 signed)  gpr[2]=11111000 0xf8 (-8 signed) | model(floor)=248 (0xf8) | ideal real formula=-8.00
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 248 (y2) after wrap; ready for next pair at PC=1
+TRIAL 2 RESULT: x1=48 y1=48 -> x2=80 (0x50) y2=248 (0xf8)                                 
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1100101001)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1000101001)
+  x1=41 (0x29) y1=41 (0x29): gpr[0]=00101001 gpr[1]=00101001
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1100101001)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1000101001)
+  x2: LED=01000110 0x46 (70 signed)  gpr[2]=01000110 0x46 (70 signed) | model(floor)=70 (0x46) | ideal real formula=71.25
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1100101001)
+  y2: LED=11110101 0xf5 (-11 signed)  gpr[2]=11110101 0xf5 (-11 signed) | model(floor)=245 (0xf5) | ideal real formula=-9.75
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 245 (y2) after wrap; ready for next pair at PC=1
+TRIAL 3 RESULT: x1=41 y1=41 -> x2=70 (0x46) y2=245 (0xf5)                                 
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1100000001)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1000000001)
+  x1=1 (0x01) y1=1 (0x01): gpr[0]=00000001 gpr[1]=00000001
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1100000001)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1000000001)
+  x2: LED=00010100 0x14 (20 signed)  gpr[2]=00010100 0x14 (20 signed) | model(floor)=20 (0x14) | ideal real formula=21.25
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1100000001)
+  y2: LED=11101011 0xeb (-21 signed)  gpr[2]=11101011 0xeb (-21 signed) | model(floor)=235 (0xeb) | ideal real formula=-19.75
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 235 (y2) after wrap; ready for next pair at PC=1
+TRIAL 4 RESULT: x1=1 y1=1 -> x2=20 (0x14) y2=235 (0xeb)                                 
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1101111111)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1001111111)
+  x1=127 (0x7f) y1=127 (0x7f): gpr[0]=01111111 gpr[1]=01111111
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1101111111)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1001111111)
+  x2: LED=10110010 0xb2 (-78 signed)  gpr[2]=10110010 0xb2 (-78 signed) | model(floor)=178 (0xb2) | ideal real formula=178.75
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1101111111)
+  y2: LED=00001011 0x0b (11 signed)  gpr[2]=00001011 0x0b (11 signed) | model(floor)=11 (0x0b) | ideal real formula=11.75
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 11 (y2) after wrap; ready for next pair at PC=1
+TRIAL 5 RESULT: x1=127 y1=127 -> x2=178 (0xb2) y2=11 (0x0b)                                 
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1110000000)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1010000000)
+  x1=-128 (0x80) y1=-128 (0x80): gpr[0]=10000000 gpr[1]=10000000
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1110000000)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1010000000)
+  x2: LED=01110100 0x74 (116 signed)  gpr[2]=01110100 0x74 (116 signed) | model(floor)=116 (0x74) | ideal real formula=-140.00
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1110000000)
+  y2: LED=11001100 0xcc (-52 signed)  gpr[2]=11001100 0xcc (-52 signed) | model(floor)=204 (0xcc) | ideal real formula=-52.00
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 204 (y2) after wrap; ready for next pair at PC=1
+TRIAL 6 RESULT: x1=-128 y1=-128 -> x2=116 (0x74) y2=204 (0xcc)                                 
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1110000000)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1010000000)
+  x1=-128 (0x80) y1=127 (0x7f): gpr[0]=10000000 gpr[1]=01111111
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1101111111)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1001111111)
+  x2: LED=11110011 0xf3 (-13 signed)  gpr[2]=11110011 0xf3 (-13 signed) | model(floor)=243 (0xf3) | ideal real formula=-12.50
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1101111111)
+  y2: LED=10001011 0x8b (-117 signed)  gpr[2]=10001011 0x8b (-117 signed) | model(floor)=139 (0x8b) | ideal real formula=139.25
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 139 (y2) after wrap; ready for next pair at PC=1
+TRIAL 7 RESULT: x1=-128 y1=127 -> x2=243 (0xf3) y2=139 (0x8b)                                 
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1101100100)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1001100100)
+  x1=100 (0x64) y1=-100 (0x9c): gpr[0]=01100100 gpr[1]=10011100
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1110011100)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1010011100)
+  x2: LED=00101101 0x2d (45 signed)  gpr[2]=00101101 0x2d (45 signed) | model(floor)=45 (0x2d) | ideal real formula=45.00
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1110011100)
+  y2: LED=01101111 0x6f (111 signed)  gpr[2]=01101111 0x6f (111 signed) | model(floor)=111 (0x6f) | ideal real formula=-145.00
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 111 (y2) after wrap; ready for next pair at PC=1
+TRIAL 8 RESULT: x1=100 y1=-100 -> x2=45 (0x2d) y2=111 (0x6f)                                 
+----------------------------------------------------------------------
+  [hold] PC stayed at 1 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1100000000)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1000000000)
+  x1=0 (0x00) y1=0 (0x00): gpr[0]=00000000 gpr[1]=00000000
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1100000000)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1000000000)
+  x2: LED=00010100 0x14 (20 signed)  gpr[2]=00010100 0x14 (20 signed) | model(floor)=20 (0x14) | ideal real formula=20.00
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1100000000)
+  y2: LED=11101100 0xec (-20 signed)  gpr[2]=11101100 0xec (-20 signed) | model(floor)=236 (0xec) | ideal real formula=-20.00
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 236 (y2) after wrap; ready for next pair at PC=1
+TRIAL 9 RESULT: x1=0 y1=0 -> x2=20 (0x14) y2=236 (0xec)                                 
+----------------------------------------------------------------------
+  [high-release] SW8 held high: PC=3 reached, gpr[0]=00101000 (x1=00101000) sampled without pause at PC=1
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1100101000)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1000101000)
+  x1=40 (0x28) y1=40 (0x28): gpr[0]=00101000 gpr[1]=00101000
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1100101000)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1000101000)
+  x2: LED=01000110 0x46 (70 signed)  gpr[2]=01000110 0x46 (70 signed) | model(floor)=70 (0x46) | ideal real formula=70.00
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1100101000)
+  y2: LED=11110110 0xf6 (-10 signed)  gpr[2]=11110110 0xf6 (-10 signed) | model(floor)=246 (0xf6) | ideal real formula=-10.00
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 246 (y2) after wrap; ready for next pair at PC=1
+TRIAL 10 RESULT: x1=40 y1=40 -> x2=70 (0x46) y2=246 (0xf6) [SW8 high through reset release]
+----------------------------------------------------------------------
+TRIALS (extra high-at-release run):
+----------------------------------------------------------------------
+  [high-release] SW8 held high: PC=3 reached, gpr[0]=10000000 (x1=10000000) sampled without pause at PC=1
+  [hold] PC stayed at 3 for 2 extra clock edge(s) with SW8=1 (SW=1110000000)
+  [hold] PC stayed at 4 for 2 extra clock edge(s) with SW8=0 (SW=1010000000)
+  x1=-128 (0x80) y1=127 (0x7f): gpr[0]=10000000 gpr[1]=01111111
+  [hold] PC stayed at 6 for 2 extra clock edge(s) with SW8=1 (SW=1101111111)
+  [hold] PC stayed at 11 for 3 extra clock edge(s) with SW8=0 (SW=1001111111)
+  x2: LED=11110011 0xf3 (-13 signed)  gpr[2]=11110011 0xf3 (-13 signed) | model(floor)=243 (0xf3) | ideal real formula=-12.50
+  [hold] PC stayed at 16 for 2 extra clock edge(s) with SW8=1 (SW=1101111111)
+  y2: LED=10001011 0x8b (-117 signed)  gpr[2]=10001011 0x8b (-117 signed) | model(floor)=139 (0x8b) | ideal real formula=139.25
+  wrap: PC=17 --SW8=0--> PC=0 -> PC=1; LED retained 139 (y2) after wrap; ready for next pair at PC=1
+TRIAL 11 RESULT: x1=-128 y1=127 -> x2=243 (0xf3) y2=139 (0x8b) [SW8 high through reset release]
+----------------------------------------------------------------------
+======================================================================
+SIMULATION PASS: all checked values matched the floor-truncation RTL model.
+Total errors: 0
+======================================================================
+sim\tb_picoMIPS.sv:335: $finish called at 3817000 (1ps)

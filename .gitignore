@@ -1,0 +1,16 @@
+# Simulation / build outputs
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.o
+*.d
+obj_dir/
+__pycache__/
+*.pyc
+sim/tb_core.vvp
+sim/tb_top.vvp
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db

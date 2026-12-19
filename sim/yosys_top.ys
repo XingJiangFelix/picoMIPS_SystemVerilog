@@ -1,0 +1,13 @@
+# Yosys synthesis check: full DE0 top level with default dividers
+# (TICK_DIV=5,000,000, DEBOUNCE_LOG2=19). Run from the repository root.
+read_verilog -sv -I rtl \
+    rtl/alu.sv rtl/decoder.sv rtl/mul_unit.sv rtl/pc.sv rtl/prog1.sv \
+    rtl/regs.sv rtl/reset_sync.sv rtl/sync_inputs.sv rtl/tick_gen.sv \
+    rtl/picoMIPS.sv rtl/picoMIPS4test.sv
+hierarchy -check -top picoMIPS4test
+proc
+check
+stat
+synth -top picoMIPS4test
+check
+stat

@@ -1,0 +1,285 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `sim\yosys_check.ys' --
+
+1. Executing Verilog-2005 frontend: picoMIPS_SystemVerilog/alu.sv
+Parsing SystemVerilog input from `picoMIPS_SystemVerilog/alu.sv' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: picoMIPS_SystemVerilog/decoder.sv
+Parsing SystemVerilog input from `picoMIPS_SystemVerilog/decoder.sv' to AST representation.
+Generating RTLIL representation for module `\decoder'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: picoMIPS_SystemVerilog/pc.sv
+Parsing SystemVerilog input from `picoMIPS_SystemVerilog/pc.sv' to AST representation.
+Generating RTLIL representation for module `\pc'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: picoMIPS_SystemVerilog/prog1.sv
+Parsing SystemVerilog input from `picoMIPS_SystemVerilog/prog1.sv' to AST representation.
+Generating RTLIL representation for module `\prog1'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: picoMIPS_SystemVerilog/regs.sv
+Parsing SystemVerilog input from `picoMIPS_SystemVerilog/regs.sv' to AST representation.
+Generating RTLIL representation for module `\regs'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: picoMIPS_SystemVerilog/picoMIPS.sv
+Parsing SystemVerilog input from `picoMIPS_SystemVerilog/picoMIPS.sv' to AST representation.
+Generating RTLIL representation for module `\picoMIPS'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \picoMIPS
+Used module:     \alu
+Used module:     \regs
+Used module:     \decoder
+Used module:     \prog1
+Used module:     \pc
+Parameter \n = 8
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\alu'.
+Parameter \n = 8
+Generating RTLIL representation for module `$paramod\alu\n=s32'00000000000000000000000000001000'.
+Parameter \n = 8
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\regs'.
+Parameter \n = 8
+Generating RTLIL representation for module `$paramod\regs\n=s32'00000000000000000000000000001000'.
+Parameter \Psize = 5
+Parameter \Isize = 15
+
+7.4. Executing AST frontend in derive mode using pre-parsed AST for module `\prog1'.
+Parameter \Psize = 5
+Parameter \Isize = 15
+Generating RTLIL representation for module `$paramod$b8964a1e2ad81bdde56d18f50c2874c78731c6a4\prog1'.
+Parameter \Psize = 5
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\pc'.
+Parameter \Psize = 5
+Generating RTLIL representation for module `$paramod\pc\Psize=s32'00000000000000000000000000000101'.
+
+7.6. Analyzing design hierarchy..
+Top module:  \picoMIPS
+Used module:     $paramod\alu\n=s32'00000000000000000000000000001000
+Used module:     $paramod\regs\n=s32'00000000000000000000000000001000
+Used module:     \decoder
+Used module:     $paramod$b8964a1e2ad81bdde56d18f50c2874c78731c6a4\prog1
+Used module:     $paramod\pc\Psize=s32'00000000000000000000000000000101
+
+7.7. Analyzing design hierarchy..
+Top module:  \picoMIPS
+Used module:     $paramod\alu\n=s32'00000000000000000000000000001000
+Used module:     $paramod\regs\n=s32'00000000000000000000000000001000
+Used module:     \decoder
+Used module:     $paramod$b8964a1e2ad81bdde56d18f50c2874c78731c6a4\prog1
+Used module:     $paramod\pc\Psize=s32'00000000000000000000000000000101
+Removing unused module `\regs'.
+Removing unused module `\prog1'.
+Removing unused module `\pc'.
+Removing unused module `\alu'.
+Removed 4 unused modules.
+
+8. Printing statistics.
+
+=== picoMIPS ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+      143 wire bits
+       16 public wires
+       89 public wire bits
+        3 ports
+       19 port bits
+        1 processes
+        3 cells
+        1   $eq
+        2   $mux
+        5 submodules
+        1   $paramod$b8964a1e2ad81bdde56d18f50c2874c78731c6a4\prog1
+        1   $paramod\alu\n=s32'00000000000000000000000000001000
+        1   $paramod\pc\Psize=s32'00000000000000000000000000000101
+        1   $paramod\regs\n=s32'00000000000000000000000000001000
+        1   decoder
+
+=== $paramod\pc\Psize=s32'00000000000000000000000000000101 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+       25 wire bits
+        5 public wires
+       13 public wire bits
+        5 ports
+       13 port bits
+        1 processes
+        3 cells
+        1   $add
+        2   $logic_not
+
+=== $paramod$b8964a1e2ad81bdde56d18f50c2874c78731c6a4\prog1 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       50 wire bits
+        2 public wires
+       20 public wire bits
+        2 ports
+       20 port bits
+        1 memories
+      512 memory bits
+        1 processes
+
+=== $paramod\regs\n=s32'00000000000000000000000000001000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       20 wires
+      116 wire bits
+        7 public wires
+       30 public wire bits
+        7 ports
+       30 port bits
+        1 memories
+       32 memory bits
+        2 processes
+        2 cells
+        2   $memrd
+
+=== decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       20 wires
+       22 wire bits
+        8 public wires
+       10 public wire bits
+        8 ports
+       10 port bits
+        1 processes
+        1 cells
+        1   $eq
+
+=== $paramod\alu\n=s32'00000000000000000000000000001000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+      139 wire bits
+        6 public wires
+       49 public wire bits
+        4 ports
+       25 port bits
+        2 processes
+        4 cells
+        1   $add
+        2   $eq
+        1   $mul
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       13 picoMIPS
+        4 $paramod\alu\n=s32'00000000000000000000000000001000
+        3 $paramod\pc\Psize=s32'00000000000000000000000000000101
+        2 $paramod\regs\n=s32'00000000000000000000000000001000
+        1 decoder
+
+        +----------Count including submodules.
+        | 
+       93 wires
+      495 wire bits
+       44 public wires
+      211 public wire bits
+       29 ports
+      117 port bits
+        2 memories
+      544 memory bits
+        8 processes
+       13 cells
+        2   $add
+        4   $eq
+        2   $logic_not
+        2   $memrd
+        1   $mul
+        2   $mux
+        5 submodules
+        1   $paramod$b8964a1e2ad81bdde56d18f50c2874c78731c6a4\prog1
+        1   $paramod\alu\n=s32'00000000000000000000000000001000
+        1   $paramod\pc\Psize=s32'00000000000000000000000000000101
+        1   $paramod\regs\n=s32'00000000000000000000000000001000
+        1   decoder
+
+9. Executing PROC pass (convert processes to netlists).
+
+9.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $picoMIPS_SystemVerilog/picoMIPS.sv:56$proc$25 in module picoMIPS.
+Marked 2 switch rules as full_case in process $picoMIPS_SystemVerilog/pc.sv:7$proc$47 in module $paramod\pc\Psize=s32'00000000000000000000000000000101.
+Marked 1 switch rules as full_case in process $picoMIPS_SystemVerilog/prog1.sv:16$proc$46 in module $paramod$b8964a1e2ad81bdde56d18f50c2874c78731c6a4\prog1.
+Marked 1 switch rules as full_case in process $picoMIPS_SystemVerilog/regs.sv:10$proc$36 in module $paramod\regs\n=s32'00000000000000000000000000001000.
+Marked 2 switch rules as full_case in process $picoMIPS_SystemVerilog/decoder.sv:23$proc$7 in module decoder.
+Removed 1 dead cases from process $picoMIPS_SystemVerilog/alu.sv:25$proc$34 in module $paramod\alu\n=s32'00000000000000000000000000001000.
+Marked 1 switch rules as full_case in process $picoMIPS_SystemVerilog/alu.sv:25$proc$34 in module $paramod\alu\n=s32'00000000000000000000000000001000.
+Marked 2 switch rules as full_case in process $picoMIPS_SystemVerilog/alu.sv:11$proc$29 in module $paramod\alu\n=s32'00000000000000000000000000001000.
+Removed a total of 1 dead cases.
+
+9.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 18 assignments to connections.
+
+9.4. Executing PROC_INIT pass (extract init attributes).
+
+9.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \reset in `$paramod\pc\Psize=s32'00000000000000000000000000000101.$picoMIPS_SystemVerilog/pc.sv:7$proc$47'.
+
+9.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~9 debug messages>
+
+9.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\picoMIPS.$picoMIPS_SystemVerilog/picoMIPS.sv:56$proc$25'.
+     1/1: $1\LED[7:0]
+Creating decoders for process `$paramod\pc\Psize=s32'00000000000000000000000000000101.$picoMIPS_SystemVerilog/pc.sv:7$proc$47'.
+     1/1: $0\PCout[4:0]
+Creating decoders for process `$paramod$b8964a1e2ad81bdde56d18f50c2874c78731c6a4\prog1.$picoMIPS_SystemVerilog/prog1.sv:16$proc$46'.
+     1/1: $1\I[14:0]
+Creating decoders for process `$paramod\regs\n=s32'00000000000000000000000000001000.$picoMIPS_SystemVerilog/regs.sv:16$proc$43'.
+Creating decoders for process `$paramod\regs\n=s32'00000000000000000000000000001000.$picoMIPS_SystemVerilog/regs.sv:10$proc$36'.
+     1/3: $1$memwr$\gpr$picoMIPS_SystemVerilog/regs.sv:13$35_EN[7:0]$42
+     2/3: $1$memwr$\gpr$picoMIPS_SystemVerilog/regs.sv:13$35_DATA[7:0]$41
+     3/3: $1$memwr$\gpr$picoMIPS_SystemVerilog/regs.sv:13$35_ADDR[1:0]$40
+Creating decoders for process `\decoder.$picoMIPS_SystemVerilog/decoder.sv:23$proc$7'.
+     1/6: $2\PCup[0:0]
+     2/6: $1\writeSelect[0:0]
+     3/6: $1\w[0:0]
+     4/6: $1\imm[0:0]
+     5/6: $1\PCup[0:0]
+     6/6: $1\func[0:0]
+Creating decoders for process `$paramod\alu\n=s32'00000000000000000000000000001000.$picoMIPS_SystemVerilog/alu.sv:25$proc$34'.
+     1/1: $1\result[7:0]
+Creating decoders for process `$paramod\alu\n=s32'00000000000000000000000000001000.$picoMIPS_SystemVerilog/alu.sv:11$proc$29'.
+     1/2: $1\addResult[7:0]
+     2/2: $1\mulResult[15:0]
+
+9.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+ERROR: Latch inferred for signal `\picoMIPS.\LED' from always_comb process `\picoMIPS.$picoMIPS_SystemVerilog/picoMIPS.sv:56$proc$25'.
+No latch inferred for signal `\picoMIPS.\BranchAddress' from process `\picoMIPS.$picoMIPS_SystemVerilog/picoMIPS.sv:56$proc$25'.
+No latch inferred for signal `\picoMIPS.\Wdata' from process `\picoMIPS.$picoMIPS_SystemVerilog/picoMIPS.sv:56$proc$25'.
+No latch inferred for signal `\picoMIPS.\alub' from process `\picoMIPS.$picoMIPS_SystemVerilog/picoMIPS.sv:56$proc$25'.

@@ -1,2 +1,171 @@
 # picoMIPS_SystemVerilog
-A microprocessor was designed using the picoMIPS architecture and run on an FPGA.
+
+A small 8-bit picoMIPS-style microprocessor, originally designed as a University of Southampton ELEC6234 coursework project and run on a Terasic DE0 FPGA. The processor executes an affine transformation on two switched-in signed 8-bit coordinates:
+
+```
+x2 =  0.75*x1 + 0.5*y1 + 20
+y2 = -0.5*x1  + 0.75*y1 - 20
+```
+
+This repository has been **reviewed, hardened and re-verified**. The original course report (`6234Report_xj.pdf`) is kept unchanged for provenance; its `X2=80` figure for input `(40,40)` is an erratum (actual `(70, -10)`, see [Errata](#errata)). All review findings and their resolutions are in [`docs/REVIEW.md`](docs/REVIEW.md), the independent second review in [`docs/ALT_REVIEW.md`](docs/ALT_REVIEW.md), and the measured verification results in [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+
+---
+
+## What changed (review findings → fixes)
+
+| # | Original issue (upstream `main` @ `262493c`) | Fix in this commit |
+|---|---|---|
+| F1 | `LED` assigned only on ADDI inside `always_comb` → inferred 8-bit latch, no reset, power-up X, transparent-period glitches | LED is a reset flip-flop updated only when ADDI commits (`rtl/picoMIPS.sv`) |
+| F2 | `counter.sv` was a broken stub (`count` 1 bit, divider commented out, `clk = fastclk`), never instantiated; `n=24` is 2.98 Hz at 50 MHz, not 10 Hz; main had no board top | Deleted `counter.sv`; added `tick_gen.sv` (50 MHz / 5,000,000 = 10 Hz single-cycle `ce`) and restored `picoMIPS4test.sv` top with `reset_sync`, `sync_inputs`, `tick_gen`, core |
+| F3 | `mulResult[14:7]` truncated toward −∞ (no rounding; up to 1.25 LSB low, 43 in-range sign flips) and 8-bit ADD/ADDI wrapped (`x2` wrapped to negative for 22.2% of non-negative inputs) | Datapath widened to signed 11-bit **Q9.2**; all program intermediates are exact multiples of 0.25; only the final LED conversion rounds half-up and saturates to int8. In-range error ≤ 0.50 LSB (mean 0.25); out-of-range values clamp to +127/−128 |
+| F4 | Register file / LED had no reset; `MULI %0,%0,0` cannot clear X (`X*0=X`) and is redundant | Synchronous reset on `regs`, LED, PC, multiplier, tick, debounce; the dead clear instruction removed (18 → 17 instructions, HOLD targets re-indexed) |
+| F5 | Raw mechanical switches fed the FSM (`SW[8]`), data path (`SW[7:0]`) and async reset | `sync_inputs.sv`: 2-FF synchronizers for SW[8]/SW[7:0] + 2^19-clock (~10.5 ms) debounce for SW[8]; `reset_sync.sv`: async assert / sync deassert of SW[9] |
+| F6 | Combinational 8×8 multiplier on the single-cycle path; multiplier toggled every cycle | 8-step shift-add `mul_unit.sv` (160 ns at 50 MHz, invisible at 10 Hz); single-cycle path now only 11-bit saturating add; no `$mul`, ALU 433 → 73 generic cells |
+| F7 | No testbench, Quartus files, constraints or CI in `main`; old `master` TB was non-self-checking with inconsistent timing/comments | Self-checking core + board-level TBs, golden model, one-command verification script, logs and reports (see below) |
+| F8 | Redundant ALU double decode, dead default, fake `n` parameterisation, dead `alucodes.sv` macros | Clean `alu.sv` saturating adder, truly `W`-parameterised `mul_unit.sv`, `alucodes.sv` removed |
+| F9 | Hand-written 15-bit magic numbers, unused 32×16 `progMem`, stale 2012 file header, inconsistent `master` `prog.hex` | `prog1.sv` built from named `localparam` fields with per-instruction comments; unused array removed; single source of truth |
+| F10 | Wrong comments (`top 2 bits`, `sync reset`, `MULI` operand), thin README, report vector `(40,40)→(80,−10)` | All RTL rewritten with comments; this README; erratum documented below |
+
+Trade-off, stated honestly: Yosys generic gate count for the core rises 634 → 726 (11-bit register file, saturating adder, 49 flip-flops in the iterative multiplier, plus synchronisers in the top). Quartus was not available here, so the original 126 LE / <1% figure and Fmax were **not** re-measured; see [`docs/VERIFICATION.md`](docs/VERIFICATION.md) §4 and §6.
+
+---
+
+## Repository layout
+
+```
+rtl/
+  opcodes.sv        instruction encoding + datapath format constants (guarded `include)
+  picoMIPS.sv       optimized core (Q9.2, registered LED, mul handshake)
+  picoMIPS4test.sv  DE0 top: reset_sync + sync_inputs + tick_gen + core
+  decoder.sv        combinational decoder
+  alu.sv            11-bit saturating adder (ADD / ADDI)
+  mul_unit.sv       8-step shift-add multiplier (MULI)
+  regs.sv           4 x 11-bit register file with reset
+  pc.sv             5-bit PC with clock enable and reset
+  prog1.sv          17-instruction program ROM
+  tick_gen.sv       50 MHz -> 10 Hz single-cycle tick
+  sync_inputs.sv    2-FF synchronizers + SW8 debounce
+  reset_sync.sv     async-assert / sync-deassert reset bridge
+tb/
+  tb_picoMIPS.sv       self-checking core testbench (24 trials)
+  tb_picoMIPS4test.sv  self-checking board-level testbench (6 trials + glitch test)
+  golden_model.py      exhaustive 65,536-pair golden model / statistics
+sim/
+  run_verification.ps1  one-command reproduction (Icarus + Verilator + Yosys + Python)
+  yosys_core.ys, yosys_top.ys
+docs/
+  REVIEW.md             accepted review report + resolution table
+  ALT_REVIEW.md         independent second review (historical record)
+  VERIFICATION.md       verification report for the optimized RTL
+  logs/                 raw logs from the latest run
+  verification/original_rtl/  baseline evidence for upstream main (old TB, old model, old logs)
+6234Report_xj.pdf   original coursework report (unchanged)
+LICENSE             Unlicense
+```
+
+---
+
+## Instruction set
+
+15-bit instruction word: `[14:12]` opcode, `[11:10]` Rd, `[9:8]` Rs, `[7:0]` imm8.
+
+| Opcode | Mnemonic | Behaviour (optimized RTL) |
+|---|---|---|
+| `000` | `INPUT` | `gpr[Rd] <- SW[7:0]` (signed integer, stored in Q9.2) |
+| `001` | `ADD` | `gpr[Rd] <- sat(Rs + Rd)` (Q9.2) |
+| `010` | `ADDI` | `gpr[Rd] <- sat(Rs + imm8)`; also `LED <- sat8(round(result))` |
+| `011` | `MULI` | `gpr[Rd] <- sat(round(Rs * imm8 / 128))`; `imm8` is a signed Q0.7 coefficient (`0x60`=+0.75, `0x40`=+0.5, `0xC0`=−0.5); executed by the iterative shift-add unit |
+| `100` | `HOLD` | `imm8 = {a, 2'b00, target[4:0]}`. While `a == sw8`: `PC <- target` (hold); when `a != sw8`: `PC <- PC+1` |
+| `101/110/111` | — | reserved, behave as NOP |
+
+External behaviour is unchanged for the demo program, except that results are now correctly rounded and saturated instead of floored/wrapped. `(40,40)` still gives `(70, -10)`.
+
+### Program (`rtl/prog1.sv`)
+
+| PC | Instruction | Effect |
+|---:|---|---|
+| 0 | `HOLD a=0 -> 0` | wait for SW8=1 |
+| 1 | `INPUT %0` | `%0 <- x1` |
+| 2 | `HOLD a=1 -> 2` | wait for SW8=0 |
+| 3 | `HOLD a=0 -> 3` | wait for SW8=1 |
+| 4 | `INPUT %1` | `%1 <- y1` |
+| 5 | `HOLD a=1 -> 5` | wait for SW8=0 |
+| 6 | `MULI %2,%0,0.75` | `%2 <- 0.75*x1` |
+| 7 | `MULI %3,%1,0.5` | `%3 <- 0.5*y1` |
+| 8 | `ADD %2,%3` | `%2 <- %2+%3` |
+| 9 | `ADDI %2,%2,20` | `%2 <- %2+20`; `LED <- x2` |
+| 10 | `HOLD a=0 -> 10` | hold x2 on LED; wait for SW8=1 |
+| 11 | `MULI %2,%0,-0.5` | `%2 <- -0.5*x1` |
+| 12 | `MULI %3,%1,0.75` | `%3 <- 0.75*y1` |
+| 13 | `ADD %2,%3` | `%2 <- %2+%3` |
+| 14 | `ADDI %2,%2,-20` | `%2 <- %2-20`; `LED <- y2` |
+| 15 | `HOLD a=1 -> 15` | hold y2 on LED; wait for SW8=0 |
+| 16 | `HOLD a=0 -> 0` | SW8=0 -> restart at PC0 |
+
+---
+
+## Using it on the DE0 board
+
+Top module: `picoMIPS4test` (default `TICK_DIV = 5_000_000`, `DEBOUNCE_LOG2 = 19`).
+
+| DE0 resource | Top-level port | Function |
+|---|---|---|
+| 50 MHz clock | `fastclk` | single system clock for everything |
+| SW[9] | `SW_RESET_N` | reset, active low (up = run) |
+| SW[8] | `SW_HANDSHAKE` | debounced handshake / "next" switch |
+| SW[7:0] | `SW_DATA[7:0]` | signed data switches |
+| LED[7:0] | `LED` | signed result (two's complement), 0 after reset |
+
+Sequence (each SW8 level must be held longer than the ~10.5 ms debounce):
+
+1. `SW_RESET_N = 1` (SW9 up). LED reads `00`.
+2. Set `SW_DATA[7:0] = x1`, toggle `SW_HANDSHAKE` up (1). `x1` is captured on the rising level.
+3. Toggle `SW_HANDSHAKE` down (0).
+4. Set `SW_DATA[7:0] = y1`, toggle `SW_HANDSHAKE` up, then down again. The core computes `x2`; it appears on `LED[7:0]` and is held.
+5. Toggle `SW_HANDSHAKE` up: `y2` is computed and shown on `LED[7:0]`.
+6. Toggle `SW_HANDSHAKE` down: returns to PC0; ready for the next pair (no reset needed).
+
+Example: `x1 = 40 (0x28)`, `y1 = 40 (0x28)` → LED shows `0x46` (70) for x2, then `0xF6` (−10) for y2. Fractions are rounded and out-of-range results saturate (e.g. `x1=y1=127` → x2 `0x7F` = 127 instead of a wrapped negative value).
+
+No Quartus project is included; create a project with top `picoMIPS4test`, assign the DE0 pins to the ports above, and use a single 50 MHz clock constraint. `rtl/picoMIPS.sv` can be synthesised alone to measure the core.
+
+---
+
+## Verification
+
+Everything below was actually run with Icarus Verilog 13.0, Verilator 5.050 and Yosys 0.72 (open-source, installed under `../tools/` during this review). Reproduce from the repository root:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File sim/run_verification.ps1
+```
+
+Latest results (raw logs in [`docs/logs/`](docs/logs/)):
+
+| Check | Result |
+|---|---|
+| Core simulation `tb/tb_picoMIPS.sv` | **24 trials, 0 errors** — rounding, saturation, HOLD dwell, wrap, SW8-high-at-reset, reset-during-multiply recovery |
+| Board-level simulation `tb/tb_picoMIPS4test.sv` | **6 trials + glitch test, 0 errors** — full reset-sync → sync/debounce → tick → core path with scaled dividers (`TICK_DIV=8`, `DEBOUNCE_LOG2=3`); a 4-clock SW8 pulse is rejected |
+| Golden model `tb/golden_model.py` | 65,536 pairs: in-range max error **0.50 LSB**, mean **0.250 LSB**; 7,670 out-of-range outputs correctly saturated; old RTL differed on 94.4% of pairs |
+| Verilator `--lint-only -Wall` | **0 warnings, 0 errors** (old RTL: 8 warnings incl. LATCH) |
+| Yosys synthesis | no latches (`$_DLATCH_*` = 0), no `$mul`; `check` reports 0 problems. Core 726 generic cells / 106 FFs; top 927 cells / 169 FFs |
+| Not run | Quartus synthesis/P&R, TimeQuest Fmax, gate-level simulation (no Altera tools on this machine) |
+
+Details, limits and the full old-vs-new tables are in [`docs/VERIFICATION.md`](docs/VERIFICATION.md). Baseline evidence for the original RTL (latch inference by Yosys/Verilator, 11-trial simulation, floor/wrap statistics) is archived under [`docs/verification/original_rtl/`](docs/verification/original_rtl/).
+
+---
+
+## Errata in the original report
+
+`6234Report_xj.pdf` (kept unchanged) states that input `X1=40, Y1=40` produces `X2=80, Y2=-10`. The correct result is **`X2=70, Y2=-10`**:
+
+- exact: `0.75*40 + 0.5*40 + 20 = 70`; `-0.5*40 + 0.75*40 - 20 = -10`;
+- the original RTL also produced `(70, -10)` on the LED (confirmed by 4-state simulation);
+- `80` is exactly what the combinational ALU computes during the `HOLD` at PC=11 (`func` defaults to ADD, `Rd=Rs=0` → `%0 + %0 = 40 + 40 = 80`). The LED latch holds 70, so the report most likely recorded the internal ALU result rather than the LED. (With input `(48,48)` the result is `(80,-8)`.)
+
+Other documentation corrections: `MULI` is `%d = %s * imm` (not `%d = %d * imm`), the opcode field is 3 bits (not 2), and the PC reset in the original was asynchronous (the comment said synchronous).
+
+---
+
+## License
+
+[Unlicense](LICENSE) — public domain, as in the original repository.

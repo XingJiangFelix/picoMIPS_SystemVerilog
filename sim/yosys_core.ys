@@ -1,0 +1,11 @@
+# Yosys synthesis check: optimized core (run from the repository root)
+read_verilog -sv -I rtl \
+    rtl/alu.sv rtl/decoder.sv rtl/mul_unit.sv rtl/pc.sv rtl/prog1.sv \
+    rtl/regs.sv rtl/picoMIPS.sv
+hierarchy -check -top picoMIPS
+proc
+check
+stat
+synth -top picoMIPS
+check
+stat

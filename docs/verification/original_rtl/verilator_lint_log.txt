@@ -1,0 +1,48 @@
+%Warning-EOFNEWLINE: picoMIPS_SystemVerilog\decoder.sv:68:60: Missing newline at end of file (POSIX 3.206).
+                                                            : ... Suggest add newline.
+   68 | endmodule //module decoder --------------------------------
+      |                                                            ^
+                     ... For warning description see https://verilator.org/warn/EOFNEWLINE?v=5.050
+                     ... Use "/* verilator lint_off EOFNEWLINE */" and lint_on around source to disable this message.
+%Warning-EOFNEWLINE: picoMIPS_SystemVerilog\pc.sv:19:23: Missing newline at end of file (POSIX 3.206).
+                                                       : ... Suggest add newline.
+   19 | endmodule // module pc
+      |                       ^
+%Warning-EOFNEWLINE: picoMIPS_SystemVerilog\regs.sv:23:25: Missing newline at end of file (POSIX 3.206).
+                                                         : ... Suggest add newline.
+   23 | endmodule // module regs
+      |                         ^
+%Warning-VARHIDDEN: picoMIPS_SystemVerilog\regs.sv:7:15: Declaration of signal hides declaration in upper scope: 'gpr'
+    7 | logic [n-1:0] gpr [3:0];
+      |               ^~~
+                    picoMIPS_SystemVerilog\picoMIPS.sv:45:16: ... Location of original declaration
+   45 |  regs #(.n(8)) gpr (.clk(clk),.w(w),
+      |                ^~~
+                    ... For warning description see https://verilator.org/warn/VARHIDDEN?v=5.050
+                    ... Use "/* verilator lint_off VARHIDDEN */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: picoMIPS_SystemVerilog\alu.sv:9:21: Bits of signal are not used: 'mulResult'[15,6:0]
+                                                         : ... note: In instance 'picoMIPS.al'
+    9 | logic signed [15:0] mulResult;  
+      |                     ^~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.050
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: picoMIPS_SystemVerilog\prog1.sv:12:17: Signal is not driven, nor used: 'progMem'
+                                                            : ... note: In instance 'picoMIPS.progMemory'
+   12 | logic [Isize:0] progMem[ (1<<Psize)-1:0];
+      |                 ^~~~~~~
+%Warning-LATCH: picoMIPS_SystemVerilog\picoMIPS.sv:56:2: Latch inferred for signal 'LED' (not all control paths of combinational always assign a value)
+                                                       : ... Suggest use of always_latch for intentional latches
+   56 |  always_comb
+      |  ^~~~~~~~~~~
+                ... For warning description see https://verilator.org/warn/LATCH?v=5.050
+                ... Use "/* verilator lint_off LATCH */" and lint_on around source to disable this message.
+%Warning-SYNCASYNCNET: picoMIPS_SystemVerilog\picoMIPS.sv:3:22: Signal flopped as both synchronous and async: 'SW'
+                       picoMIPS_SystemVerilog\picoMIPS.sv:3:22: ... Location of async usage
+    3 |     input logic[9:0] SW,  
+      |                      ^~
+                       picoMIPS_SystemVerilog\picoMIPS.sv:3:22: ... Location of sync usage
+    3 |     input logic[9:0] SW,  
+      |                      ^~
+                       ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.050
+                       ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.
+%Error: Exiting due to 8 warning(s)

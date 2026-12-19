@@ -1,0 +1,14 @@
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module alu declared here: picoMIPS_SystemVerilog\alu.sv:3
+       :   -- module decoder declared here: picoMIPS_SystemVerilog\decoder.sv:7
+       :   -- module pc declared here: picoMIPS_SystemVerilog\pc.sv:2
+       :   -- module picoMIPS declared here: picoMIPS_SystemVerilog\picoMIPS.sv:1
+       :   -- module prog1 declared here: picoMIPS_SystemVerilog\prog1.sv:7
+       :   -- module regs declared here: picoMIPS_SystemVerilog\regs.sv:2
+picoMIPS_SystemVerilog\alu.sv:36: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in '+mulResult[15:0]').
+picoMIPS_SystemVerilog\picoMIPS.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'SW[9:0]').
+picoMIPS_SystemVerilog\picoMIPS.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'I[14:0]').
+picoMIPS_SystemVerilog\picoMIPS.sv:61: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'I[14:0]').
+picoMIPS_SystemVerilog\picoMIPS.sv:63: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'I[14:0]').

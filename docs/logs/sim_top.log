@@ -1,0 +1,20 @@
+﻿======================================================================
+picoMIPS4test board-level simulation (scaled TICK_DIV=8, DEBOUNCE_LOG2=3)
+======================================================================
+GLITCH TEST PASS: 4-clock SW8 pulse ignored (debounce=8 clocks)
+TOP TRIAL 1: x1=40 y1=40 expect x2=70 y2=-10                                    
+TOP TRIAL 1 PASS: x1=40 y1=40 -> x2=70 y2=-10
+TOP TRIAL 2: x1=41 y1=41 expect x2=71 y2=-10                                    
+TOP TRIAL 2 PASS: x1=41 y1=41 -> x2=71 y2=-10
+TOP TRIAL 3: x1=127 y1=127 expect x2=127 y2=12                                    
+TOP TRIAL 3 PASS: x1=127 y1=127 -> x2=127 y2=12
+TOP TRIAL 4: x1=-128 y1=-128 expect x2=-128 y2=-52                                    
+TOP TRIAL 4 PASS: x1=-128 y1=-128 -> x2=-128 y2=-52
+TOP TRIAL 5: x1=48 y1=48 expect x2=80 y2=-8 [SW8 already high at reset release]
+TOP TRIAL 5 PASS: x1=48 y1=48 -> x2=80 y2=-8
+TOP TRIAL 6: x1=-128 y1=127 expect x2=-12 y2=127 [SW8 already high at reset release]
+TOP TRIAL 6 PASS: x1=-128 y1=127 -> x2=-12 y2=127
+======================================================================
+TOP-LEVEL SIMULATION PASS: 6 trials, 0 errors.
+======================================================================
+tb/tb_picoMIPS4test.sv:246: $finish called at 17066000 (1ps)
